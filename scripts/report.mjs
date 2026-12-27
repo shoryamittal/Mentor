@@ -1,28 +1,47 @@
 import mentors from "../server/canon.json" with { type: "json" };
 import notes from "../server/sources.json" with { type: "json" };
 import catalog from "../server/catalog.json" with { type: "json" };
+import models from "../training/weights.json" with { type: "json" };
+import records from "../training/manifest.json" with { type: "json" };
 import { writeFileSync } from "node:fs";
 
 const distinct = (pages) => new Set(pages.map((p) => p.url)).size;
+const format = (n) => n.toLocaleString("en-US");
+const sum = (field) => format(models.reduce((n, m) => n + m[field], 0));
 const lines = [
-  "# Source coverage",
+  "# Source coverage and training",
   "",
-  "The Council has " +
+  "The Mentor Council has " +
     notes.length +
     " checked passages from " +
     distinct(notes) +
     " URLs. Its further reading index contains " +
-    catalog.length +
-    " pages. They overlap, with " +
-    distinct([...notes, ...catalog]) +
-    " distinct URLs in total.",
+    format(catalog.length) +
+    " pages. Across the two sets there are " +
+    format(distinct([...notes, ...catalog])) +
+    " distinct URLs.",
   "",
-  "A page can be a chapter, abstract, official overview, company publication, interview transcript, commentary or an entire collection. Page counts do not measure years of coverage, complete books read or hours of instruction. Some mentors have much more material than others. The list does not establish 30 years or 1,000 works per mentor.",
+  "The training collection includes " +
+    format(records.length) +
+    " selections from " +
+    format(distinct(records)) +
+    " URLs, totaling " +
+    sum("words") +
+    " words before filtering and splitting. Training used " +
+    sum("examples") +
+    " examples. The validation sets used " +
+    sum("validation") +
+    " and the held-out sets used " +
+    sum("heldOut") +
+    ". Each example predicts one vocabulary word from six previous content words. Windows within a block overlap.",
   "",
-  "| Mentor | Checked passages | Cited URLs | Indexed pages |",
-  "| --- | ---: | ---: | ---: |",
+  "A selection can be a single article, letter, lecture, abstract, interview segment, newsletter section or book. A source can occur in multiple columns. Some works span multiple pages and a single document can contain separately signed sections. Coverage falls short of 1,000 verified works and 30 years of material per person. The data is particularly limited for Frankl, whose two translated excerpts share one PBS page.",
+  "",
+  "| Mentor | Checked passages | Cited URLs | Indexed pages | Training selections | Words | Training examples | Held-out examples | Baseline loss | Model loss |",
+  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ...mentors.map((m) => {
     const owned = (s) => s.slug === m.slug;
+    const model = models.find(owned);
     return (
       "| " +
       [
@@ -30,25 +49,44 @@ const lines = [
         notes.filter(owned).length,
         distinct(notes.filter(owned)),
         catalog.filter(owned).length,
+        model.documents,
+        format(model.words),
+        format(model.examples),
+        format(model.heldOut),
+        model.baseline.toFixed(4),
+        model.loss.toFixed(4),
       ].join(" | ") +
       " |"
     );
   }),
   "",
-  "## How evidence reaches the screen",
+  "## What the models learn",
   "",
-  "The source file records an anchor, title, locator, publication type, editorial summary, question and practice for each passage. Each application is an interpretation. Interviews may include other speakers. Translations and edited compilations reflect editorial choices. In particular, the Frankl cards use institute commentary. The Tesla technical plan is a corporate example. The Munger reading in the 2014 Berkshire letter points to his separately signed section.",
+  "Each mentor has an independent continuous bag-of-words network trained from scratch with Adam. A 32-dimensional embedding layer averages the last six recognized content words. A linear layer predicts the next word relative to its training frequency. The 150 to 1,536 word vocabularies are learned on the training split. Parameters ship as signed 8-bit arrays with a scale per array.",
   "",
-  "At startup the server fits a small text classifier for each mentor. Each class is a checked passage. The classifier uses weighted topic labels, concept names, summaries, exercises and secondary keywords from matching URLs. A pinned passage bypasses ranking after an ownership check. Off-topic questions can produce an indirect reading with a reflection prompt. Related links are selected separately. No model weights are changed.",
+  "Text is filtered and split into blocks of up to 96 content words. The trainer drops blocks with duplicate opening sequences. A deterministic shuffle reserves approximately 10% of blocks for testing and another 10% for validation. Training selects the epoch and weight scale on up to 3,072 validation examples per person. Documents can contribute different blocks to different splits. These scores cannot establish generalization to entirely new works.",
   "",
-  "The broader index was assembled by extracting public HTML and PDF text and ranking terms by frequency within each page and rarity across pages, with extra weight for titles. It retains titles, publication categories, links and keywords. It includes material about mentors and their organizations. Search and related links use these terms. The app never treats an indexed page as a verified quotation or sends page text to a language model.",
+  "Loss is mean cross-entropy in nats on held-out windows. Lower is better within a row. Both scores use the same training frequency prior. Model loss uses the decoded 8-bit embedding and prediction matrices. " +
+    models.filter((m) => m.loss < m.baseline).length +
+    " of " +
+    models.length +
+    " models improved on this baseline. This test measures word prediction. It cannot verify accuracy, personality, intent or what a person would say today.",
+  "",
+  "## How evidence reaches an answer",
+  "",
+  "1. A classifier scores the selected mentor’s checked readings from topic labels, concepts, summaries, exercises and keywords. The trained network helps rank close matches. A pinned reading must belong to the selected mentor.",
+  "2. The app attaches the chosen title, locator, short search phrase and link. It limits the network’s vocabulary suggestions to words already present in that reading’s editorial notes. Local generation can boost single-token words from this list. OpenAI receives the list as context. Neither generator has its base weights modified.",
+  "3. Checks reject common impersonation, mismatched topics, unsupported figures and some contradictions. A weak match or failed check can produce an exercise instead of generated prose. These rules can miss errors. Compare the interpretation to the original, especially when making high-stakes decisions.",
+  "",
+  "## Provenance and limits",
+  "",
+  "The [training manifest](../training/manifest.json) records the mentor, URL, extraction method, source type, selected word count and SHA-256 digest. Training uses selected bylines, translations, coauthored lectures and research, speeches, letters, course transcripts and attributed interview turns. The 2014 Berkshire letter contains separate Buffett and Munger sections. Newsletter selections use Clear’s own ideas. Extraction rules cannot guarantee perfect speaker identification. Quoted material, editorial additions, transcription errors or boilerplate may remain.",
+  "",
+  "The broader [index](../server/catalog.json) stores titles, categories, URLs and search terms. Some entries are institutional commentary or third-party profiles, including Forbes. Those profiles are for exploration only. The [checked readings](../server/sources.json) separately identify primary and secondary sources. For example, several Frankl cards use institute commentary and Tesla’s technical plan is a corporate example. Finding a phrase on a page verifies its presence, not the associated interpretation.",
   "",
   "## Review and extend",
   "",
-  "1. For a new reading, review the original context and speaker, record a short searchable phrase and a precise locator in server/sources.json. Give it a stable ID under its mentor. Label third-party explanations and coauthors explicitly. Keep the first note aligned with that mentor’s introductory lesson.",
-  "2. Run the anchor checker described in the README. It detects missing phrases and inaccessible URLs. It cannot decide who was speaking, validate an interpretation or guarantee future availability.",
-  "3. Keep additional search metadata in server/catalog.json. Only add material you can lawfully access. Avoid raw book text and private data. Run node scripts/report.mjs to regenerate this table.",
-  "4. Check routing against new questions, inspect fallback frequency and compare outputs after changes. Run the build, browser tests and optional model tests documented in the README. Tests cannot certify how a real person would respond.",
+  "Review speaker attribution and context before adding a source. Use material you have permission to process. Record a stable reading ID, locator and searchable phrase. Preserve the first reading as the introductory lesson. For a training selection, review the extracted text and pin its digest before retraining the affected model. Keep full texts and private user data outside Git. See the [README](../README.md) for verification and training commands. Regenerate this report with `node scripts/report.mjs`.",
   "",
 ];
 writeFileSync(

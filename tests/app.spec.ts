@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function navigate(page: Page, name: string) {
+  await expect(page.getByLabel("Toggle sidebar")).toBeVisible();
   if (!(await page.locator("aside").isVisible()))
     await page.getByLabel("Toggle sidebar").click();
   await page
@@ -12,6 +13,17 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => {
     throw error;
   });
+  if (process.env.TEST_STATIC === "1") {
+    page.on("request", (req) => {
+      const url = new URL(req.url());
+      if (
+        url.pathname.startsWith("/api/") ||
+        req.method() !== "GET" ||
+        url.hostname !== "127.0.0.1"
+      )
+        throw Error("Unexpected request from browser version: " + url.pathname);
+    });
+  }
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "Ask the Council" }),
@@ -51,8 +63,8 @@ test("journal recall, routing, saved action, history and deletion", async ({
 test("founder profiles, mentor lock and tagged roundtable", async ({
   page,
 }) => {
-  await page.getByText("View all 23").click();
-  await expect(page.locator(".card")).toHaveCount(23);
+  await page.getByText("View all mentors").click();
+  await expect(page.locator(".card")).toHaveCount(24);
   await page.getByText("Bill Gates").click();
   await page.getByText("Chat directly").click();
   await page.getByLabel("Ask the Council").fill("How can we expand access?");
@@ -129,6 +141,17 @@ test("an unsuccessful action update restores the previous value", async ({
   await page.getByText("Add", { exact: true }).click();
   const task = page.getByRole("checkbox");
   await expect(task).toBeEnabled();
+  if (process.env.TEST_STATIC === "1") {
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("Full", "QuotaExceededError");
+      };
+    });
+    await task.click();
+    await expect(page.getByRole("status")).toContainText("Couldn’t save");
+    await expect(task).not.toBeChecked();
+    return;
+  }
   await page.route("**/api/change", (route) =>
     route.fulfill({ status: 409, json: { error: "Please refresh" } }),
   );
@@ -150,7 +173,7 @@ test("search the index, study a pinned reading and compare answers", async ({
   );
   await page.getByLabel("Search ideas and works").fill("");
   await page.getByText("Checked passages").click();
-  await expect(page.locator(".reading-list details")).toHaveCount(4);
+  await expect(page.locator(".reading-list details")).toHaveCount(5);
   await page.getByText("Physical constraints on AI", { exact: true }).click();
   await page
     .getByRole("button", { name: "Ask about this", exact: true })
@@ -184,16 +207,105 @@ test("search the index, study a pinned reading and compare answers", async ({
     page.locator("main").evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).resolves.toBe(true);
 });
-test("practice has four choices, explains the answer and resets", async ({
+test("practice has five choices, explains the answer and resets", async ({
   page,
 }) => {
   await navigate(page, "Academy");
   await page.getByText("Test yourself").click();
-  await expect(page.locator(".recall>button")).toHaveCount(4);
+  await expect(page.locator(".recall>button")).toHaveCount(5);
   await page.locator(".recall>button").first().click();
   await expect(page.locator(".recall>.right")).toHaveCount(1);
   await expect(page.locator(".recall summary")).toHaveCount(1);
   await page.getByText("Next exercise").click();
-  await expect(page.locator(".recall>button:enabled")).toHaveCount(4);
+  await expect(page.locator(".recall>button:enabled")).toHaveCount(5);
   await expect(page.locator(".recall")).toContainText("/ 1 correct");
+});
+test("inspect training data and isolate a mentor's sources", async ({
+  page,
+}) => {
+  await expect(page).toHaveTitle("The Mentor Council");
+  await navigate(page, "Academy");
+  await page.getByRole("button", { name: "Sources", exact: true }).click();
+  await page.getByText("Training sources", { exact: true }).click();
+  const filter = page.getByLabel("Filter by mentor");
+  await filter.selectOption("jensen-huang");
+  await page.getByText("How this mentor was trained").click();
+  await expect(page.locator(".training-summary")).toContainText(
+    "prediction examples",
+  );
+  const items = page.locator(".further a");
+  await expect(items).toHaveCount(12);
+  await page.getByText("Show more", { exact: true }).click();
+  await expect(items).toHaveCount(36);
+  await filter.selectOption("viktor-frankl");
+  await expect(items).toHaveCount(1);
+  await expect(items.first()).toContainText("Viktor Frankl");
+  await expect(page.locator(".training-summary")).toContainText(
+    "1 source with",
+  );
+  await filter.selectOption("bill-gates");
+  await expect(items).toHaveCount(12);
+  await expect(items.first()).toContainText("Bill Gates");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBeTruthy();
+});
+
+test("Rockefeller guide, private text, progress and memoir attribution", async ({
+  page,
+}) => {
+  await navigate(page, "Mentors");
+  await page.getByText("John D. Rockefeller", { exact: true }).first().click();
+  await page.getByText("Explore the 38 Letters").click();
+  const choice = page.getByLabel("Choose letter");
+  await expect(choice.locator("option")).toHaveCount(38);
+  await expect(
+    page.getByText("The starting line", { exact: true }),
+  ).toBeVisible();
+  await page.getByText("Read alongside your own copy").click();
+  await page.getByLabel("Open your letters file").setInputFiles({
+    name: "letters.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from(
+      "Letter 1\nA private first entry.\nLetter 38\nPrivate final entry.",
+    ),
+  });
+  await expect(page.locator(".copy")).toContainText("A private first entry.");
+  await choice.selectOption("37");
+  await expect(page.locator(".copy")).toContainText("Private final entry.");
+  await expect(page.getByLabel("Next letter")).toBeDisabled();
+  await page.getByText("Mark studied").click();
+  await expect(page.getByLabel("Letter progress")).toHaveAttribute(
+    "value",
+    "1",
+  );
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
+    "Private final entry.",
+  );
+  await page.reload();
+  await navigate(page, "Academy");
+  await page.getByRole("button", { name: "38 Letters", exact: true }).click();
+  await expect(choice).toHaveValue("37");
+  await expect(page.locator(".copy")).toHaveCount(0);
+  await expect(page.getByLabel("Letter progress")).toHaveAttribute(
+    "value",
+    "1",
+  );
+  await page.getByRole("button", { name: "Ledger A", exact: true }).click();
+  await page.getByLabel("Ask the Council").fill("How should I track spending?");
+  await page.getByLabel("Send question").click();
+  await expect(page.locator(".reply")).toContainText("Random Reminiscences");
+  await page.getByLabel("Ask the Council").fill("What is letter 6 about?");
+  await page.getByLabel("Send question").click();
+  await expect(choice).toHaveValue("5");
+  await expect(page.locator(".letters article h2")).toHaveText(
+    "Borrowing from tomorrow",
+  );
+  expect(
+    await page
+      .locator("main")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
 });

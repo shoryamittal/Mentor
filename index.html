@@ -4,11 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta name="theme-color" content="#f9f8f3" />
-    <title>The Council of 23</title>
+    <title>The Mentor Council</title>
     <link rel="icon" href="/temple.svg" />
   </head>
   <body style="margin: 0">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        role="status"
+        style="
+          display: grid;
+          min-height: 100dvh;
+          place-content: center;
+          justify-items: center;
+          gap: 14px;
+          background: #f9f8f3;
+          color: #214c3b;
+          font:
+            24px Georgia,
+            serif;
+        "
+      >
+        <img src="/temple.svg" width="42" height="42" alt="" />
+        The Mentor Council
+        <span style="font: 14px system-ui; color: #5a675f"
+          >Loading mentors and sources…</span
+        >
+        <noscript>Enable JavaScript to use the Council.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

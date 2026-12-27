@@ -3,5 +3,9 @@ export function generate(
   data: unknown,
   fields: string[],
   maxTokens: number,
-  options?: { signal?: AbortSignal; onChunk?: (value: string) => void },
+  options?: {
+    bias?: { word: string; logit: number }[];
+    signal?: AbortSignal;
+    onChunk?: (value: string) => void;
+  },
 ): Promise<Record<string, string>>;

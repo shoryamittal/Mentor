@@ -1,0 +1,12 @@
+.env*
+data/
+training/cache/
+local-ai/node_modules/
+node_modules/
+dist/
+dist-static/
+docs/
+test-results/
+playwright-report/
+*.sqlite*
+*.log

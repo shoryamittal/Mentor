@@ -1,3 +1,5 @@
+import { change, applyChange } from "./changes.ts";
+import { training } from "./models.ts";
 import { forReading } from "../src/shared.ts";
 import { searchCatalog } from "./catalog.ts";
 import { readings } from "./library.ts";
@@ -37,36 +39,6 @@ const question = z
       (q.mode === "Direct" &&
         readings.some((r) => r.id === q.sourceId && r.slug === q.slug)),
   );
-const change = z.discriminatedUnion("op", [
-  z.object({
-    op: z.literal("journal"),
-    entry: z.object({
-      id,
-      type: z.enum(["Goal", "Setback", "Lesson"]),
-      date,
-      text: line,
-    }),
-  }),
-  z.object({
-    op: z.literal("delete"),
-    key: z.enum(["entries", "chats", "actions"]),
-    id,
-  }),
-  z.object({
-    op: z.literal("add"),
-    text: line,
-    source: z.string().max(120),
-    date,
-  }),
-  z.object({ op: z.literal("check"), id, date, checked: z.boolean() }),
-  z.object({ op: z.literal("learn"), slug: slugSchema }),
-  z.object({ op: z.literal("daily"), date }),
-  z.object({
-    op: z.literal("profile"),
-    name: line.max(48),
-    memory: z.boolean(),
-  }),
-]);
 export async function createApp(path: string, dev = false) {
   const app = express(),
     store = openStore(path);
@@ -115,7 +87,8 @@ export async function createApp(path: string, dev = false) {
       .object({
         query: z.string().max(200).default(""),
         slug: z.union([slugSchema, z.literal("")]).default(""),
-        limit: z.coerce.number().int().min(1).max(2000).default(12),
+        set: z.enum(["all", "training"]).default("all"),
+        limit: z.coerce.number().int().min(1).max(5000).default(12),
         related: z.string().max(120).optional(),
       })
       .safeParse(req.query);
@@ -133,13 +106,16 @@ export async function createApp(path: string, dev = false) {
         ),
       );
     }
-    res.json(searchCatalog(query, slug, limit));
+    res.json(
+      searchCatalog(query, slug, limit, "", parsed.data.set === "training"),
+    );
   });
   app.get("/api/data", (_, res) =>
     res.json({
       state: store.read(res.locals.owner).state,
       mentors: store.mentors,
       readings,
+      training,
       live,
       local,
     }),
@@ -215,43 +191,7 @@ export async function createApp(path: string, dev = false) {
     const owner = res.locals.owner,
       { state: s, revision } = store.read(owner),
       c = change.parse(req.body);
-    switch (c.op) {
-      case "journal":
-        s.entries = [c.entry, ...s.entries.filter((e) => e.id !== c.entry.id)];
-        break;
-      case "delete":
-        if (c.key === "entries")
-          s.entries = s.entries.filter((e) => e.id !== c.id);
-        if (c.key === "chats") s.chats = s.chats.filter((e) => e.id !== c.id);
-        if (c.key === "actions")
-          s.actions = s.actions.filter((e) => e.id !== c.id);
-        break;
-      case "add":
-        if (!s.actions.some((a) => a.text === c.text && !a.done))
-          s.actions.unshift({
-            id: crypto.randomUUID(),
-            text: c.text,
-            source: c.source,
-            done: "",
-            created: c.date,
-          });
-        break;
-      case "check": {
-        const a = s.actions.find((a) => a.id === c.id);
-        if (a) a.done = c.checked ? c.date : "";
-        break;
-      }
-      case "learn":
-        if (!s.lessons.includes(c.slug)) s.lessons.push(c.slug);
-        break;
-      case "daily":
-        if (!s.days.includes(c.date)) s.days.push(c.date);
-        break;
-      case "profile":
-        s.name = c.name;
-        s.memory = c.memory;
-        break;
-    }
+    applyChange(s, c);
     store.update(
       owner,
       s,

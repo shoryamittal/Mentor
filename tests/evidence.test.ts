@@ -25,10 +25,10 @@ const q: Question = {
 test("complete roster with unique notes, meaningful locators and HTTPS links", () => {
   assert.equal(new Set(readings.map((s) => s.id)).size, readings.length);
   assert.equal(new Set(readings.map((s) => s.probe)).size, readings.length);
-  assert.equal(new Set(profiles.map((m) => m.voice)).size, 23);
+  assert.equal(new Set(profiles.map((m) => m.voice)).size, 24);
   for (const m of profiles) {
     const notes = forMentor(m.slug);
-    assert.ok(notes.length >= 4);
+    assert.ok(notes.length >= 5);
     assert.equal(m.framework, notes[0].concept);
     assert.equal(m.idea, notes[0].claim);
   }
@@ -92,9 +92,9 @@ test("all mentor and reading combinations enforce ownership before inference", a
       }
     }
 });
-test("23 distinct domain questions select the intended concepts", () => {
+test("24 distinct domain questions select the intended concepts", () => {
   const expected = [
-    0, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 2, 2, 1, 1, 2,
+    0, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1,
   ];
   for (const [i, m] of profiles.entries()) {
     const query = { ...q, question: questions[i] };
@@ -163,7 +163,7 @@ test("roundtable previews preserve each source and cancellation interrupts gener
     /abort/i,
   );
 });
-test("the daily schedule covers all 92 source notes once before repeating", async () => {
+test("the daily schedule covers all 120 source notes once before repeating", async () => {
   const { dailyReading, forReading } = await import("../src/shared.ts");
   const cycle = Array.from({ length: readings.length + 1 }, (_, i) =>
     dailyReading(
@@ -222,4 +222,25 @@ test("numerical examples must respect the user's figures and source", async () =
     ),
     true,
   );
+});
+
+import { scenarios } from "./scenarios.ts";
+test("every curriculum reading can be found with a practical question", async () => {
+  const seen = new Set<string>();
+  for (const m of profiles) {
+    const expected = forMentor(m.slug);
+    assert.equal(scenarios[m.slug].length, expected.length);
+    for (const [i, question] of scenarios[m.slug].entries()) {
+      const query = { ...q, slug: m.slug, question };
+      const source = selectReading(m, query, []);
+      assert.equal(source.id, expected[i].id, question);
+      assert.ok(isRelevant(m, source, query, []), question);
+      const turn = await answer(query, []);
+      assert.equal(turn.replies[0].sourceId, source.id);
+      assert.equal(turn.replies[0].limited, false);
+      assert.equal(turn.replies[0].step, source.action);
+      seen.add(source.id);
+    }
+  }
+  assert.equal(seen.size, readings.length);
 });

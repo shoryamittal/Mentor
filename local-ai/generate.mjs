@@ -1,6 +1,7 @@
 // Optional CPU runtime. Only imported when a local model has been installed.
 import {
   getLlama,
+  TokenBias,
   LlamaCompletion,
   LlamaText,
   SpecialTokensText,
@@ -14,7 +15,7 @@ const model = await llama.loadModel({
 });
 const context = await model.createContext({
   contextSize: 8192,
-  threads: Math.min(6, availableParallelism()),
+  threads: Math.min(3, availableParallelism()),
 });
 const special = (s) => new SpecialTokensText(s);
 let pending = 0;
@@ -51,7 +52,14 @@ export async function generate(task, data, fields, maxTokens, options = {}) {
       const signal = options.signal
         ? AbortSignal.any([options.signal, deadline])
         : deadline;
+      const tokenBias = TokenBias.for(model);
+      for (const { word, logit } of options.bias ?? []) {
+        const tokens = model.tokenize(" " + word);
+        // Avoid boosting common fragments of unrelated words.
+        if (tokens.length === 1) tokenBias.set(tokens[0], { logit });
+      }
       const text = await completion.generateCompletion(input, {
+        tokenBias,
         seed: 42,
         temperature: 0.35,
         topP: 0.88,

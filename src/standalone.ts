@@ -1,0 +1,102 @@
+import mentors from "../server/canon.json";
+import { answer } from "../server/engine.ts";
+import { readings } from "../server/library.ts";
+import { training } from "../server/models.ts";
+import { searchCatalog } from "../server/catalog.ts";
+import { applyChange, change } from "../server/changes.ts";
+import type { Question, State, Entry } from "./shared";
+
+const key = "mentor-council.workspace.v1";
+function read(): State {
+  const raw = localStorage.getItem(key);
+  return raw
+    ? JSON.parse(raw)
+    : {
+        name: "My workspace",
+        entries: [],
+        actions: [],
+        chats: [],
+        lessons: [],
+        days: [],
+        memory: true,
+      };
+}
+function save(state: State) {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    throw Error(
+      "Couldn’t save to this browser. Export your workspace and free up storage.",
+    );
+  }
+  return state;
+}
+export function request(path: string, payload?: unknown) {
+  const state = read();
+  if (path === "data")
+    return { mentors, state, readings, training, local: false, live: false };
+  if (path !== "change") throw Error("This action needs a server.");
+  applyChange(state, change.parse(payload));
+  return save(state);
+}
+function recall(entries: Entry[], question: string) {
+  const ignore = new Set(
+    "this that with from have want what when where which will would should about your just help more need make better".split(
+      " ",
+    ),
+  );
+  const tokens = (s: string) =>
+    new Set(
+      (s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? [])
+        .filter((w) => !ignore.has(w))
+        .map((w) => w.replace(/s$/, "")),
+    );
+  const terms = tokens(question);
+  let hit: Entry | undefined,
+    best = 0;
+  for (const entry of entries) {
+    const matches = [...tokens(entry.text)].filter((w) => terms.has(w)).length;
+    if (matches > best) {
+      best = matches;
+      hit = entry;
+    }
+  }
+  return hit;
+}
+export async function chat(payload: object, signal: AbortSignal) {
+  signal.throwIfAborted();
+  const q = payload as Question;
+  const before = localStorage.getItem(key);
+  const state = read();
+  const thread = state.chats.find((c) => c.id === q.chatId) ?? {
+    id: q.chatId,
+    turns: [],
+  };
+  const entry = state.memory ? recall(state.entries, q.question) : undefined;
+  const turn = await answer(q, thread.turns, entry);
+  signal.throwIfAborted();
+  if (localStorage.getItem(key) !== before)
+    throw Error(
+      "This workspace changed in another tab. Refresh and try again.",
+    );
+  thread.turns.push(turn);
+  state.chats = [thread, ...state.chats.filter((c) => c.id !== q.chatId)];
+  return save(state);
+}
+export function findPages(params: URLSearchParams) {
+  const note = readings.find((r) => r.id === params.get("related"));
+  if (note)
+    return searchCatalog(
+      note.concept + " " + note.tags,
+      note.slug,
+      3,
+      note.url,
+    );
+  return searchCatalog(
+    params.get("query") ?? "",
+    params.get("slug") ?? "",
+    Number(params.get("limit")),
+    "",
+    params.get("set") === "training",
+  );
+}

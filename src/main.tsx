@@ -1,4 +1,11 @@
-import { Citation, Library, ReadingList, Recall } from "./Sources";
+import { Letters } from "./LetterReader";
+import {
+  TrainingSummary,
+  Citation,
+  Library,
+  ReadingList,
+  Recall,
+} from "./Sources";
 import { Practice } from "./Practice";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -52,6 +59,8 @@ import { day, streak, forReading, dailyReading } from "./shared";
 import "./style.css";
 
 async function api<T>(path: string, payload?: unknown): Promise<T> {
+  if (import.meta.env.MODE === "standalone")
+    return (await import("./standalone")).request(path, payload) as T;
   const response = await fetch(
     "/api/" + path,
     payload
@@ -102,6 +111,17 @@ function portraitName(m: Mentor) {
     .replace(" B. ", " ");
 }
 function Portrait({ m }: { m: Mentor }) {
+  if (m.slug === "john-d-rockefeller")
+    return (
+      <span
+        aria-hidden
+        className="portrait"
+        style={{
+          backgroundImage: "url(/rockefeller.webp)",
+          backgroundSize: "cover",
+        }}
+      />
+    );
   const i = mentors.findIndex((x) => x.slug === m.slug);
   return (
     <span
@@ -219,6 +239,7 @@ function App({ data }: { data: Data }) {
       key: "actions" | "entries" | "chats";
       id: string;
     }>();
+  const [letterIndex, openLetter] = useState<number>();
   const [section, sectionTo] = useState("Lessons");
   const [pin, setPin] = useState<Reading>();
   const [compare, comparing] = useState("");
@@ -333,6 +354,25 @@ function App({ data }: { data: Data }) {
     }
     if (selected && mode === "Direct" && selected.slug !== direct.slug) {
       notify("Select the new mentor from the @ list or switch to Auto first.");
+      return;
+    }
+    const requested = question.match(/\bletter\s*#?\s*(\d+)\b/i);
+    if (
+      (mode === "Direct"
+        ? direct.slug === "john-d-rockefeller"
+        : selected?.slug === "john-d-rockefeller" ||
+          /\brockefeller\b/i.test(question)) &&
+      (requested ||
+        /\b38\s+letters\b|\bletters to (?:his|your) son\b/i.test(question))
+    ) {
+      if (requested && (+requested[1] < 1 || +requested[1] > 38)) {
+        notify("Choose a letter from 1 to 38.");
+        return;
+      }
+      openLetter(requested ? +requested[1] - 1 : undefined);
+      sectionTo("38 Letters");
+      navigate("Academy");
+      write("");
       return;
     }
     const targeted = selected && mode !== "Roundtable" ? "Direct" : mode;
@@ -614,7 +654,7 @@ function App({ data }: { data: Data }) {
               <h1>
                 Ask the <em>Council</em>
               </h1>
-              <p>23 extraordinary minds. One personal board of advisors.</p>
+              <p>Bring a decision. Explore the thinking behind each answer.</p>
             </div>
             <div className="center">
               {composer()}
@@ -636,7 +676,7 @@ function App({ data }: { data: Data }) {
                 <div className="row between">
                   <h2>Featured mentors</h2>
                   <button className="text" onClick={() => navigate("Mentors")}>
-                    View all 23 <ArrowRight />
+                    View all mentors <ArrowRight />
                   </button>
                 </div>
                 {cards(featured.map((i) => mentors[i]))}
@@ -766,7 +806,10 @@ function App({ data }: { data: Data }) {
         return (
           <>
             <h1>Meet the Council</h1>
-            <p>Explore 23 perspectives or choose a mentor for a direct chat.</p>
+            <p>
+              Explore different perspectives or choose a mentor for a direct
+              chat.
+            </p>
             {searchbox("Search by mentor, topic or framework")}
             {cards(filtered(search))}
             {!filtered(search).length && empty("No mentors match that search.")}
@@ -777,18 +820,30 @@ function App({ data }: { data: Data }) {
           <>
             <h1>Academy</h1>
             <div className="tabs">
-              {["Lessons", "Sources", "Test yourself"].map((label) => (
-                <button
-                  key={label}
-                  aria-pressed={section === label}
-                  onClick={() => sectionTo(label)}
-                >
-                  {label}
-                </button>
-              ))}
+              {["Lessons", "Sources", "Test yourself", "38 Letters"].map(
+                (label) => (
+                  <button
+                    key={label}
+                    aria-pressed={section === label}
+                    onClick={() => sectionTo(label)}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
             </div>
-            {section === "Sources" ? (
+            {section === "38 Letters" ? (
+              <Letters
+                initial={letterIndex}
+                onOpen={() => openLetter(undefined)}
+                study={study}
+                notes={data.readings.filter(
+                  (r) => r.slug === "john-d-rockefeller",
+                )}
+              />
+            ) : section === "Sources" ? (
               <Library
+                training={data.training}
                 study={study}
                 sources={data.readings}
                 mentors={mentors}
@@ -798,10 +853,10 @@ function App({ data }: { data: Data }) {
             ) : (
               <>
                 <p>
-                  Practice one mental model at a time. {state.lessons.length} of
-                  23 lessons complete.
+                  Practice one mental model at a time. {state.lessons.length} of{" "}
+                  {mentors.length} lessons complete.
                 </p>
-                <progress max={23} value={state.lessons.length} />
+                <progress max={mentors.length} value={state.lessons.length} />
                 {searchbox("Search lessons")}
                 {filtered(search).map((m) => (
                   <button
@@ -1130,7 +1185,7 @@ function App({ data }: { data: Data }) {
               <input
                 type="search"
                 autoFocus
-                placeholder="Search 23 mentors"
+                placeholder="Search mentors"
                 value={focus}
                 onChange={(e) => setFocus(e.target.value)}
               />
@@ -1172,7 +1227,23 @@ function App({ data }: { data: Data }) {
                 Open lesson
               </button>
             </div>
+            {active.slug === "john-d-rockefeller" && (
+              <button
+                className="text letters-link"
+                onClick={() => {
+                  navigate("Academy");
+                  sectionTo("38 Letters");
+                }}
+              >
+                <BookOpen />
+                Explore the 38 Letters
+                <ArrowRight />
+              </button>
+            )}
             <p className="reflect">{active.signature}</p>
+            <TrainingSummary
+              report={data.training.find((t) => t.slug === active.slug)!}
+            />
             <h4>Explore the sources</h4>
             <ReadingList
               sources={data.readings.filter((s) => s.slug === active.slug)}
@@ -1223,16 +1294,19 @@ function App({ data }: { data: Data }) {
               Use relevant journal entries in chats
             </label>
             <p>
-              {data.local
-                ? "Local AI runs Qwen3 1.7B on this server. Your chats and journal context stay on this server."
-                : data.live
-                  ? "AI mode sends questions, recent conversation context and matching journal entries (when enabled) to OpenAI."
-                  : "Guide mode uses local topic matching and curated exercises. Run npm run setup:local or set OPENAI_API_KEY in .env and restart the server to enable AI."}
+              {import.meta.env.MODE === "standalone"
+                ? "Guide mode runs the trained word models and selects checked readings in your browser."
+                : data.local
+                  ? "Local AI runs Qwen3 1.7B on this server. Your chats and journal context stay on this server."
+                  : data.live
+                    ? "AI mode sends questions, recent conversation context and matching journal entries (when enabled) to OpenAI."
+                    : "Guide mode uses local topic matching and curated exercises. Run npm run setup:local or set OPENAI_API_KEY in .env and restart the server to enable AI."}
             </p>
             <p>
-              Data is stored on this server for this browser. Clearing cookies
-              disconnects your workspace. Removing an entry does not erase past
-              replies.
+              {import.meta.env.MODE === "standalone"
+                ? "Your workspace stays in this browser on this site. Export it before clearing site data or changing addresses."
+                : "Data is stored on this server for this browser. Clearing cookies disconnects your workspace."}{" "}
+              Removing an entry does not erase past replies.
             </p>
             <div className="row between">
               <button
@@ -1379,7 +1453,7 @@ function App({ data }: { data: Data }) {
       <aside>
         <button className="brand" disabled={busy} onClick={() => start()}>
           <img alt="" width="35" height="35" src="/temple.svg" />
-          Council of 23
+          The Mentor Council
         </button>
         <button className="primary new" disabled={busy} onClick={() => start()}>
           <Plus />
@@ -1400,9 +1474,7 @@ function App({ data }: { data: Data }) {
                 >
                   <Icon />
                   {n}
-                  {n === "Mentors" ? (
-                    <span>23</span>
-                  ) : n === "Action list" && openTasks ? (
+                  {n === "Action list" && openTasks ? (
                     <span>{openTasks}</span>
                   ) : null}
                 </button>

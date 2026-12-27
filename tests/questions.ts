@@ -22,4 +22,5 @@ export const questions = [
   "How do I estimate factory capacity and production volume?",
   "How should a rural school support its teachers?",
   "How can we reduce downtime in a cloud cluster?",
+  "How do I find buyers for waste from my factory?",
 ];

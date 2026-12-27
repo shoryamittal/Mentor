@@ -1,3 +1,4 @@
+import { trainedWords } from "./models.ts";
 import { z } from "zod";
 import { applicationPrompt, type contextFor } from "./library.ts";
 import type { Reply, Mentor } from "../src/shared.ts";
@@ -11,7 +12,7 @@ async function infer(
   input: unknown,
   fields: string[],
   limit: number,
-  options?: { signal?: AbortSignal; onChunk?: (value: string) => void },
+  options?: { signal?: AbortSignal; bias?: ReturnType<typeof trainedWords> },
 ) {
   const { generate } = await import("../local-ai/generate.mjs");
   const output = await generate(task, input, fields, limit, options);
@@ -21,7 +22,9 @@ export async function localApplication(
   input: ReturnType<typeof contextFor>,
   signal?: AbortSignal,
 ) {
-  const { body } = await infer(applicationPrompt, input, ["body"], 140, {
+  const { lexicalBias, ...context } = input;
+  const { body } = await infer(applicationPrompt, context, ["body"], 140, {
+    bias: lexicalBias,
     signal,
   });
   return { body };
@@ -32,6 +35,13 @@ export async function localLesson(m: Mentor, goal: string) {
     { goal, framework: m.framework, source: m.source, idea: m.idea },
     ["modern", "step", "reflection"],
     400,
+    {
+      bias: trainedWords(
+        m.slug,
+        goal,
+        m.framework + " " + m.idea + " " + m.step,
+      ),
+    },
   );
   return {
     slug: m.slug,

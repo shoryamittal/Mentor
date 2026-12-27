@@ -1,5 +1,5 @@
 {
-  "name": "council-of-23",
+  "name": "the-mentor-council",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,12 @@
     "test:local": "node tests/local.mjs",
     "check": "npm run build && npm test && npm run test:e2e",
     "cloud": "node --env-file-if-exists=.env server/index.ts --cloud",
-    "test:roster": "node tests/roster.mjs"
+    "test:roster": "node tests/roster.mjs",
+    "train": "python scripts/train.py",
+    "evaluate": "python scripts/evaluate.py",
+    "build:static": "tsc --noEmit && node server/models.ts && vite build --mode standalone --outDir dist-static",
+    "test:static": "TEST_STATIC=1 playwright test",
+    "check:static": "npm run build:static && npm run test:static"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

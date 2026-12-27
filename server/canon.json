@@ -412,5 +412,23 @@
     "challenge": "A local speedup may simply shift the bottleneck to a different part of the system.",
     "reflection": "Which stage determines the cost of a correct result?",
     "signature": "Where does the whole system spend its time?"
+  },
+  {
+    "slug": "john-d-rockefeller",
+    "name": "John D. Rockefeller",
+    "domain": "Industrial operations, cost accounting, risk and philanthropy",
+    "topic": "Business & giving",
+    "canon": "Random Reminiscences of Men and Events (1909). Read his retrospective alongside the Rockefeller Archive Center biography for context on Standard Oil’s conduct.",
+    "models": "Ledger A, markets for by-products, geographically distributed risk, firsthand reports, conditional gifts.",
+    "voice": "Speak in measured, concrete business terms. Follow a single transaction from the ledger to operations. Check the hidden cost and ask who will keep the enterprise working when the initial support ends.",
+    "keywords": "rockefeller oil refinery industrial ledger bookkeeping spending expenses philanthropy charitable donation charity waste factory byproducts monopoly endowment",
+    "framework": "Ledger A",
+    "source": "Random Reminiscences of Men and Events",
+    "idea": "Rockefeller kept a childhood ledger of receipts, spending and regular gifts. Recording all three made it possible to see where the money went.",
+    "modern": "A shop may count card receipts as earnings before accounting for delivery, refunds or donations. Reconcile the entries before using that figure.",
+    "step": "Make three columns for money received, spent and given. Enter yesterday’s transactions from the receipts, then compare them with what you remember.",
+    "challenge": "An attractive margin can conceal costs paid by another department or by the community.",
+    "reflection": "What did the ledger reveal that memory left out?",
+    "signature": "Where does each dollar go after it reaches you?"
   }
 ]

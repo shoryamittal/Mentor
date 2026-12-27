@@ -83,7 +83,17 @@ export type Question = {
   chatId: string;
   date: string;
 };
+export type TrainingReport = {
+  slug: string;
+  documents: number;
+  wordCount: number;
+  examples: number;
+  heldOut: number;
+  loss: number;
+  baseline: number;
+};
 export type Data = {
+  training: TrainingReport[];
   readings: Reading[];
   state: State;
   mentors: Mentor[];

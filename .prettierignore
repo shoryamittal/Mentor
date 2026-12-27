@@ -1,1 +1,3 @@
 server/catalog.json
+training/manifest.json
+training/weights.json

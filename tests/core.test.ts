@@ -8,8 +8,8 @@ process.env.LOCAL_AI = "off";
 const { createApp } = await import("../server/index.ts");
 const { answer, rank, tagged } = await import("../server/engine.ts");
 const date = "2026-01-01";
-test("all 23 profiles support direct questions, tags and distinct debate panels", async () => {
-  assert.equal(new Set(profiles.map((m) => m.slug)).size, 23);
+test("all 24 profiles support direct questions, tags and distinct debate panels", async () => {
+  assert.equal(new Set(profiles.map((m) => m.slug)).size, 24);
   for (const m of profiles) {
     assert.equal(tagged("Ask @" + m.slug)?.slug, m.slug);
     for (const text of Object.values(m)) assert.ok(text.length);
@@ -41,7 +41,7 @@ test("routing and direct mentions", () => {
     ["How can I protect my focus from constant distractions?", "cal-newport"],
   ]) {
     const scores = rank(text);
-    assert.equal(scores.length, 23);
+    assert.equal(scores.length, 24);
     assert.equal(scores[0].slug, slug);
   }
   assert.equal(tagged("@Bill Gates")?.slug, "bill-gates");
@@ -79,6 +79,20 @@ test("HTTP validation, session isolation, journal recall and deletion", async (t
   if (!address || typeof address === "string") throw Error();
   const url = "http://127.0.0.1:" + address.port + "/api/";
   const initial = await fetch(url + "data");
+  const data = await initial.json();
+  assert.equal(data.training.length, data.mentors.length);
+  assert.equal((await fetch(url + "catalog?set=invalid")).status, 400);
+  for (const model of data.training) {
+    const result = await (
+      await fetch(url + "catalog?set=training&limit=2&slug=" + model.slug)
+    ).json();
+    assert.equal(result.total, model.documents);
+    assert.equal(result.pages.length, Math.min(2, model.documents));
+    for (const page of result.pages) {
+      assert.equal(page.slug, model.slug);
+      assert.ok(page.words > 0 && page.title && !page.sha256);
+    }
+  }
   const cookie = initial.headers.get("set-cookie")!.split(";")[0];
   const post = async (path: string, body: object) =>
     fetch(url + path, {

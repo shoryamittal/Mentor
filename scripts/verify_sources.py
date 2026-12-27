@@ -1,4 +1,5 @@
 """Recheck short source anchors. Requires requests, beautifulsoup4, lxml and pdftotext."""
+
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -25,7 +26,9 @@ def extract(url):
     html = BeautifulSoup(response.content, "lxml")
     for element in html.select("script, style, nav, footer, header, svg"):
         element.decompose()
-    return html.get_text(" ", strip=True)
+    return "\n".join(
+        line.strip() for line in html.get_text("\n").splitlines() if line.strip()
+    )
 
 
 def check_host(pages):
@@ -34,7 +37,11 @@ def check_host(pages):
         try:
             try:
                 page = normalize(extract(url))
-            except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as exc:
+            except (
+                requests.Timeout,
+                requests.ConnectionError,
+                requests.HTTPError,
+            ) as exc:
                 if exc.response is not None and exc.response.status_code < 500:
                     raise
                 time.sleep(3)
@@ -51,12 +58,16 @@ def check_host(pages):
 
 
 if __name__ == "__main__":
-    notes = json.loads((Path(__file__).resolve().parents[1] / "server/sources.json").read_text())
+    notes = json.loads(
+        (Path(__file__).resolve().parents[1] / "server/sources.json").read_text()
+    )
     hosts = defaultdict(lambda: defaultdict(list))
     for note in notes:
         url = note["url"]
         hosts[urlsplit(url).hostname][url].append(note)
     with ThreadPoolExecutor(6) as workers:
         passed = sum(workers.map(check_host, hosts.values()))
-    print(f"{passed}/{len(notes)} anchors found across {sum(map(len, hosts.values()))} URLs")
+    print(
+        f"{passed}/{len(notes)} anchors found across {sum(map(len, hosts.values()))} URLs"
+    )
     raise SystemExit(passed != len(notes))

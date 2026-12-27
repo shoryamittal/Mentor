@@ -1,8 +1,16 @@
-# Council of 23
+# The Mentor Council
 
-A personal mentorship app for thinking through decisions, practicing mental models and turning lessons into actions. The 23 perspectives include Elon Musk, Bill Gates and Jensen Huang. The artwork and responses are interpretations. The people depicted have no affiliation with the app.
+A personal mentorship app for thinking through decisions, practicing mental models and turning lessons into actions. The 24 perspectives include Elon Musk, Bill Gates, Jensen Huang and John D. Rockefeller. The artwork and responses are interpretations. The people depicted have no affiliation with the app.
 
 ![Council chat on desktop](docs/council.png)
+
+## Publish with Vercel or Render
+
+[Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshoryamittal%2FMentor) · [Deploy on Render](https://render.com/deploy?repo=https://github.com/shoryamittal/Mentor)
+
+The included `vercel.json` and `render.yaml` build a static Guide edition with `npm run build:static`. Serve the contents of `dist-static/` over HTTPS. The browser loads all trained word models, references and lessons. It runs routing, the roundtable, exercises and journal matching locally. No API key, external database or inference service is used. Each browser stores its own unencrypted workspace in local storage on that origin. Export it from settings before clearing browser data or moving to a new address. Avoid shared browser profiles for sensitive notes.
+
+Use `npm run check:static` to build and run the desktop and phone tests for this edition. These tests also check for unexpected network requests. For generative replies, personalized lessons and SQLite storage, use the Node edition below.
 
 ## Run locally
 
@@ -20,11 +28,11 @@ Open [localhost:3000](http://localhost:3000). For development, use `npm run dev`
 
 | Engine | Setup | How it works |
 | --- | --- | --- |
-| Guide | Default on a fresh checkout | Scores topics locally and presents curated exercises. Works without a model or network. |
+| Guide | Default on a fresh checkout | Scores topics locally and presents curated exercises. Uses the bundled small models without network access. |
 | Local AI | Stop the server, run `npm run setup:local`, then restart | Downloads an optional CPU runtime and [Qwen3 1.7B Q4_K_M](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF) under Apache 2.0. The installer verifies the 1.11 GB model against a pinned SHA-256 digest. Allow 3 GB of disk space and at least 4 GB of free RAM. Shows the selected passage immediately, then publishes the application after validation. |
 | OpenAI | Copy `.env.example` to `.env`, set `OPENAI_API_KEY` on the server, then restart | Uses JSON classification across the roster and validated responses from the configured model. API fees apply. Defaults to `gpt-4.1-mini`. |
 
-An OpenAI key takes precedence. With no key, the server uses the installed local model unless `LOCAL_AI=off`. Local inference requires a prebuilt node-llama-cpp binary for the operating system and CPU. The first answer loads the weights and may take longer. Local jobs run one at a time. A timeout, full queue or invalid model response falls back to clearly labeled guide exercises. The installer downloads packages and weights separately so secrets, binaries and model weights stay out of Git.
+An OpenAI key takes precedence. With no key, the server uses the installed local model unless `LOCAL_AI=off`. Local inference requires a prebuilt node-llama-cpp binary for the operating system and CPU. The first answer loads the weights and may take longer. Local jobs run one at a time. A timeout, full queue or invalid model response falls back to clearly labeled guide exercises. The installer downloads packages and weights separately so secrets, binaries and the base Qwen weights stay out of Git.
 
 ## Try it
 
@@ -35,21 +43,31 @@ An OpenAI key takes precedence. With no key, the server uses the installed local
 - Record goals, setbacks and lessons in **Journal**. The server can recall a matching entry in a later chat. Toggle recall in workspace settings.
 - Resume conversations in **History** and mark tasks done in **Action list**. Press Ctrl/⌘ K for a new chat.
 
+## The 38 Letters
+
+Open **Academy → 38 Letters** or start from John D. Rockefeller’s profile. Each letter has a short original study note, a reflection question and a source link. The reader remembers your place in this browser. You can open your own numbered plain text copy for side-by-side reading. Its text stays in memory until you leave the reader.
+
+![Reading guide with chapter navigation and progress](docs/letters.png)
+
+The [2021 edition](https://openlibrary.org/books/OL50534999M) is attributed to Rockefeller. Its individual letters could not be matched to archival originals. The guide follows [Bookey’s chapter sequence](https://www.bookey.app/book/the-38-letters-from-j-d-rockefeller-to-his-son) and excludes that material from training. Neither the book text nor a facsimile is included. The separately edited correspondence [Dear Father/Dear Son](https://openlibrary.org/books/OL1083998M) was published in cooperation with the Rockefeller Archive Center. Rockefeller’s model and five cited lessons use [his 1909 memoir](https://www.gutenberg.org/cache/epub/17090/pg17090-images.html).
+
 ## Study the sources
 
-**Academy → Sources** lets you search by idea, work or mentor. The 92 checked passages cover four ideas per mentor and link to 73 distinct URLs. Select **Ask about this** to pin the reading in Direct mode. Open the book icon on a reply to see the publication type, locator, short search phrase and original link. Text highlighting depends on your browser and the source site. PDFs may require a manual search.
+**Academy → Sources** lets you search by idea, work or mentor. The 120 checked passages cover five ideas per mentor and link to 89 distinct URLs. Select **Ask about this** to pin the reading in Direct mode. Open the book icon on a reply to see the publication type, locator, short search phrase and original link. Text highlighting depends on your browser and the source site. PDFs may require a manual search.
 
 ![Study a specific passage](docs/sources.png)
 
-**Ask another mentor** carries over your question and clears the previous reading. Each speaker has a separate prompt, reasoning method, source and history filter. Roundtable passes the previous suggested action without its author's identity. The closing verdict combines the three exercises. If the match is indirect or generation fails, you still get a labeled exercise. **Test yourself** asks you to link an exercise to its idea and explains the answer. The daily practice cycles through all 92 readings.
+**Ask another mentor** carries over your question and clears the previous reading. Each speaker has a separate prompt, reasoning method, source and history filter. Roundtable passes the previous suggested action without its author's identity. The closing verdict combines the three exercises. If the match is indirect or generation fails, you still get a labeled exercise. **Test yourself** asks you to link an exercise to its idea and explains the answer. The daily practice cycles through all 120 readings.
 
-**Further reading** searches a separate index of 1,050 publicly accessible pages at collection time. These include chapters, interviews, abstracts, organizational publications and secondary commentary. They are leads for independent study. Only the checked passages supply claims for answers. See the [coverage and methodology](docs/research.md) for the breakdown by person.
+**Further reading** searches a separate index of over 3,000 pages that were publicly accessible at collection time. These include chapters, interviews, abstracts, organizational publications and secondary commentary. They are leads for independent study. Only the checked passages supply claims for answers. See the [coverage and methodology](docs/research.md) for the breakdown by person.
 
-The app fits a lightweight source selector per mentor. The language model is used as supplied. It can apply a documented idea to a modern situation but cannot know a person's private thoughts or guarantee an authentic response.
+**Training sources** lists the selections used to build each mentor’s word model. Filter by mentor to see the number of sources, words and training examples. The models learned from attributed material including essays, letters, speeches, speaker turns, translations and coauthored work. Each model helps select a reading and ranks words from that reading for the generator. Qwen and OpenAI retain their original base weights.
+
+Coverage varies widely. The collection falls short of 1,000 verified references per mentor. Frankl has only one training page, with two translated excerpts. Word associations and editorial reasoning prompts cannot reproduce someone’s private thoughts. The source applies to the documented principle. The example and next step are interpretations.
 
 ## Data and privacy
 
-This app is designed for personal use on a trusted server. A random HttpOnly cookie identifies the workspace for a browser. Clearing cookies loses the link to that workspace. Settings include a JSON export. Protect the database and backups as private documents. SQLite stores the text unencrypted in `data/council.sqlite` by default. Keep the data directory on persistent storage.
+The Node edition is designed for personal use on a trusted server. A random HttpOnly cookie identifies the workspace for a browser. Clearing cookies loses the link to that workspace. Settings include a JSON export. Protect the database and backups as private documents. SQLite stores the text unencrypted in `data/council.sqlite` by default. Keep the data directory on persistent storage.
 
 The Express server binds to loopback by default. Public hosting requires an authentication layer, TLS, appropriate data retention and cost controls. The optional `npm run cloud` command listens on all interfaces for an access-controlled preview. Do not expose a server carrying API credentials directly to the public.
 
@@ -61,7 +79,7 @@ Each profile has a curated reading list, framework, source note, exercise and co
 
 - React, TypeScript, Vite and self-hosted fonts in `src/`. Original generated illustrations live in `public/`.
 - Express endpoints in `server/index.ts`. The app reads `GET /api/data` and `GET /api/catalog`, writes validated mutations through `POST /api/change` and calls `POST /api/chat/route`, `POST /api/chat` or `POST /api/lesson` for mentorship. Chat accepts JSON or streams updates when the client requests `application/x-ndjson`.
-- `server/store.ts` seeds 23 mentor records, stores versioned workspaces and indexes entries with SQLite FTS5. Keyword matching uses stemming and relevance ranking. A transaction prevents a pending model reply from overwriting newer changes.
+- `server/store.ts` seeds 24 mentor records, stores versioned workspaces and indexes entries with SQLite FTS5. Keyword matching uses stemming and relevance ranking. A transaction prevents a pending model reply from overwriting newer changes.
 - `server/engine.ts` handles scoring, debate panels and model validation. The optional runtime in `local-ai/` uses constrained JSON generation. Only validated final answers are stored.
 
 ```sh
@@ -75,7 +93,7 @@ The browser suite uses system Chromium when available, otherwise Playwright Chro
 
 ### Extended checks
 
-With the local model installed, `npm run test:roster` runs the same scenario for each mentor, then 23 individual domain questions. It prints source choices, generation flags, replies and exercises for review. This can take several minutes on CPU. Model output may vary by platform. Inspect the responses for relevance and attribution even when the automated checks pass.
+With the local model installed, `npm run test:roster` runs the same scenario for each mentor, then 24 individual domain questions. It prints source choices, generation flags, replies and exercises for review. This can take several minutes on CPU. Model output may vary by platform. Inspect the responses for relevance and attribution even when the automated checks pass.
 
 To independently verify the short search phrases, install Python 3 and Poppler's `pdftotext`, then run the following in a virtual environment.
 
@@ -84,4 +102,27 @@ python -m pip install requests beautifulsoup4 lxml
 python scripts/verify_sources.py
 ```
 
-This contacts the original publishers. It reports inaccessible pages separately from missing phrases. One collection check found all 92 anchors. A later check found 87 online and received HTTP 403 for three Berkshire Hathaway PDFs covering the other five. The five matched the previously retrieved copies. Full source documents and private workspaces are excluded from this repository.
+This contacts the original publishers. The release check matched 120 of 120 search phrases across 89 URLs. The script reports inaccessible pages separately from missing phrases. Pages can change and servers may block automated requests. Verify the speaker and the interpretation by reading the surrounding text.
+
+### Reproduce or extend training
+
+The repository includes trained parameters and the [source manifest](training/manifest.json). The app runs without Python. Training and evaluation require Python 3.11 or newer, NumPy and the pinned text snapshots. Online retrieval also requires Poppler. Use a virtual environment.
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/test_extract.py
+npm run train -- --only jensen-huang --fetch
+```
+
+Use only sources you have permission to process. The optional `--fetch` flag retrieves missing pages listed in the manifest and applies the recorded extraction rule. It stops on an inaccessible page or a changed digest. Check the publisher, byline, speaker boundaries and extracted text before updating a record. Historical snapshots may no longer be obtainable. Full texts are excluded from Git. The default ignored cache is `training/cache/<sha256>.txt`, with one normalized UTF-8 selection per file. Use `--cache` to select a different directory.
+
+With all pinned snapshots present, rebuild and score every model.
+
+```sh
+npm run train
+npm run evaluate
+node scripts/report.mjs
+npm run check
+```
+
+Evaluation reconstructs the data split and checks the shipped quantized matrices on held-out windows. The [research report](docs/research.md) explains the split, results and limitations. A successful evaluation measures word prediction. Advice and interpretation still require human review.

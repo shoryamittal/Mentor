@@ -57,6 +57,8 @@ test("structured model routing, scoped context and lesson generation with mocked
     ["Developer productivity", "Engineering uncertainty", "Measurement loops"],
   );
   for (const [i, input] of calls.entries()) {
+    assert.ok(input.focusVocabulary.length > 0);
+    assert.ok(!input.lexicalBias);
     assert.equal(input.proposalToChallenge, turn.replies[i - 1]?.step);
     assert.equal(
       input.reasoningMethod,

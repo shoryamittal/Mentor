@@ -8,7 +8,7 @@ import {
   Search,
   Shuffle,
 } from "lucide-react";
-import type { Reading, Mentor } from "./shared";
+import type { TrainingReport, Reading, Mentor } from "./shared";
 
 type Study = (source: Reading) => void;
 function Origin({ source: s }: { source: Reading }) {
@@ -24,14 +24,22 @@ function Origin({ source: s }: { source: Reading }) {
 
 type IndexResults = {
   total: number;
-  pages: { title: string; url: string; kind: string; slug: string }[];
+  pages: {
+    words?: number;
+    title: string;
+    url: string;
+    kind: string;
+    slug: string;
+  }[];
 };
 function Further({
+  trainingOnly = false,
   query = "",
   slug = "",
   related,
   mentors,
 }: {
+  trainingOnly?: boolean;
   query?: string;
   slug?: string;
   related?: string;
@@ -43,10 +51,20 @@ function Further({
   useEffect(() => {
     const c = new AbortController();
     fail(false);
-    const params = new URLSearchParams({ query, slug, limit: String(limit) });
+    const params = new URLSearchParams({
+      set: trainingOnly ? "training" : "all",
+      query,
+      slug,
+      limit: String(limit),
+    });
     if (related) params.set("related", related);
     const timer = setTimeout(async () => {
       try {
+        if (import.meta.env.MODE === "standalone") {
+          const r = (await import("./standalone")).findPages(params);
+          if (!c.signal.aborted) set(r);
+          return;
+        }
         const res = await fetch("/api/catalog?" + params, { signal: c.signal });
         if (!res.ok) throw Error();
         const r = await res.json();
@@ -59,7 +77,7 @@ function Further({
       clearTimeout(timer);
       c.abort();
     };
-  }, [query, slug, related, limit]);
+  }, [query, slug, related, limit, trainingOnly]);
   if (failed) return <small>Further reading unavailable.</small>;
   if (!results) return <small>Searching the index…</small>;
   if (!results.total) return related ? null : <p>No matching pages.</p>;
@@ -67,20 +85,28 @@ function Further({
     <div className="further">
       {related ? (
         <small>Further reading · separate from this citation</small>
+      ) : trainingOnly ? (
+        <p>
+          {results.total.toLocaleString()} training{" "}
+          {results.total === 1 ? "source" : "sources"} · The links open the
+          original pages. Word counts refer to the selected text, including
+          evaluation samples.
+        </p>
       ) : (
         <p>
-          {results.total} indexed pages · Ranked by title and topic. Includes
-          interviews, related organizations and commentary. These pages are for
-          exploration and may include other speakers.
+          {results.total.toLocaleString()} indexed pages · Ranked by title and
+          topic. Includes interviews, related organizations and commentary.
+          These pages are for exploration and may include other speakers.
         </p>
       )}
       {results.pages.map((p) => (
-        <a target="_blank" rel="noreferrer" href={p.url} key={p.url}>
+        <a target="_blank" rel="noreferrer" href={p.url} key={p.slug + p.url}>
           <span>
             {p.title}
             <small>
               {mentors && mentors.find((m) => m.slug === p.slug)?.name + " · "}
-              {p.kind} · {new URL(p.url).hostname.replace(/^www\./, "")}
+              {p.kind} · {p.words && p.words.toLocaleString() + " words · "}
+              {new URL(p.url).hostname.replace(/^www\./, "")}
             </small>
           </span>
           <ArrowUpRight />
@@ -163,16 +189,43 @@ export function ReadingList({
   );
 }
 
+export function TrainingSummary({ report }: { report: TrainingReport }) {
+  return (
+    <details className="training-summary">
+      <summary>
+        How this mentor was trained <ChevronDown />
+      </summary>
+      <p>
+        This mentor’s word model learned from{" "}
+        {report.documents.toLocaleString()}{" "}
+        {report.documents === 1 ? "source" : "sources"} with{" "}
+        {report.wordCount.toLocaleString()} words before filtering. Training
+        used {report.examples.toLocaleString()} prediction examples.
+      </p>
+      <p>
+        {report.loss < report.baseline
+          ? "The model predicted words in held-out text more accurately than a frequency baseline."
+          : "The model did not beat a frequency baseline on held-out text. Its influence on generation is limited."}{" "}
+        The test used {report.heldOut.toLocaleString()} word predictions.{" "}
+        {report.heldOut < 100 &&
+          "That sample is too small to draw a strong conclusion. "}
+        The mentor’s views still need to be checked against the cited text.
+      </p>
+    </details>
+  );
+}
 export function Library({
+  training,
   mentors,
   sources,
   study,
 }: {
   mentors: Mentor[];
+  training: TrainingReport[];
   sources: Reading[];
   study: Study;
 }) {
-  const [index, browse] = useState(false);
+  const [index, browse] = useState("notes");
   const [query, setQuery] = useState("");
   const [author, setAuthor] = useState("");
   const filtered = sources.filter(
@@ -223,16 +276,29 @@ export function Library({
         </select>
       </div>
       <div className="row switch-list">
-        <button aria-pressed={!index} onClick={() => browse(false)}>
+        <button
+          aria-pressed={index === "notes"}
+          onClick={() => browse("notes")}
+        >
           Checked passages
         </button>
-        <button aria-pressed={index} onClick={() => browse(true)}>
+        <button
+          aria-pressed={index === "training"}
+          onClick={() => browse("training")}
+        >
+          Training sources
+        </button>
+        <button aria-pressed={index === "all"} onClick={() => browse("all")}>
           Further reading
         </button>
       </div>
-      {index ? (
+      {index === "training" && author && (
+        <TrainingSummary report={training.find((t) => t.slug === author)!} />
+      )}
+      {index !== "notes" ? (
         <Further
-          key={author + ":" + query}
+          trainingOnly={index === "training"}
+          key={index + author + ":" + query}
           query={query}
           slug={author}
           mentors={mentors}
