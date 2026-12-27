@@ -1,5 +1,15 @@
+import { relatedPage } from "./catalog.ts";
+import {
+  supportedNumbers,
+  isRelevant,
+  staysOnTopic,
+  selectReading,
+  applicationPrompt,
+  checkApplication,
+  contextFor,
+} from "./library.ts";
 import { existsSync } from "node:fs";
-import { type Listener, localAnswer, localLesson } from "./local.ts";
+import { type Listener, localApplication, localLesson } from "./local.ts";
 import { z } from "zod";
 import type {
   Mentor,
@@ -46,10 +56,17 @@ export function rank(text: string) {
   return profiles
     .map((m) => {
       const hits = tokenize(m.keywords).filter((w) => words.has(w));
-      const match = m.name
-        .toLowerCase()
-        .split(" ")
-        .some((w) => w.length >= 4 && words.has(w));
+      const match =
+        text.toLowerCase().includes(m.name.toLowerCase()) ||
+        m.name
+          .toLowerCase()
+          .split(" ")
+          .some(
+            (w) =>
+              w.length >= 4 &&
+              !["clear", "bill", "will"].includes(w) &&
+              words.has(w),
+          );
       const intent = /\b(overwhelmed|panic|calm|worry|worrying)\b/i.test(text)
         ? "marcus-aurelius"
         : /\b(grief|loss|hopeless|meaning)\b/i.test(text)
@@ -107,8 +124,7 @@ async function structured<T>(
   return schema.parse(JSON.parse(data.choices[0].message.content));
 }
 export async function route(q: Question, history: Turn[] = []) {
-  const lock =
-    tagged(q.question)?.slug ?? (q.mode === "Direct" ? q.slug : undefined);
+  const lock = q.mode === "Direct" ? q.slug : tagged(q.question)?.slug;
   const previous = history.at(-1);
   let scores = rank(q.question);
   if (previous && scores[0].score <= 1)
@@ -153,7 +169,7 @@ export async function route(q: Question, history: Turn[] = []) {
         second = result.contrarian;
         third = result.third;
         scores = result.scores;
-        rationale = result.rationale;
+        rationale = lock && result.primary !== lock ? "" : result.rationale;
         classified = true;
       }
     } catch {
@@ -197,101 +213,112 @@ export async function answer(
     rationale: r.routingRationale,
     memory: entry?.id,
   };
-  if (local)
+
+  const replies: Reply[] = [];
+  const picked = panel.map((m) => selectReading(m, q, history));
+  for (const [i, m] of panel.entries()) {
+    const source = picked[i];
+    listener?.signal.throwIfAborted();
+    const limited = !isRelevant(m, source, q, history);
+    const pending = {
+      limited,
+      slug: m.slug,
+      sourceId: source.id,
+      body: "",
+      step: "",
+    };
+    // Send a source preview right away. Publish generated prose only after checks.
+    listener?.progress([...replies, pending]);
+    const input = contextFor(
+      m,
+      source,
+      q,
+      history,
+      entry,
+      replies.at(-1)?.step,
+    );
+    let result: { body: string } | undefined;
     try {
-      return {
-        ...base,
-        live: true,
-        ...(await localAnswer(q, panel, history, entry, listener)),
-      };
+      if (!limited && local)
+        result = await localApplication(input, listener?.signal);
+      if (!limited && cloud)
+        result = await structured(
+          guard + " " + applicationPrompt,
+          input,
+          z.object({ body: paragraph }).strict(),
+        );
+      const valid = (body: string) =>
+        checkApplication(m, body) &&
+        supportedNumbers(body, q.question, source) &&
+        staysOnTopic(source, body) &&
+        !replies.some((r) => r.body === body);
+      if (result && !valid(result.body)) {
+        // One bounded local revision. No rejected text is put back in context.
+        result = local
+          ? await localApplication(
+              {
+                ...input,
+                requiredFocus:
+                  source.probe +
+                  " Begin with a specific example using the idea of " +
+                  source.concept +
+                  ". Answer in one direct sentence without quoting anyone.",
+              },
+              listener?.signal,
+            )
+          : undefined;
+        if (result && !valid(result.body)) result = undefined;
+      }
     } catch {
       listener?.signal.throwIfAborted();
-      console.warn("Local inference unavailable. Using curated exercises.");
+      console.warn("Guidance unavailable. Using the selected exercise.");
     }
-  if (cloud)
-    try {
-      const result = await structured(
-        guard +
-          " Respond directly to the latest question in its language. Return {replies:[{slug,body,step}],verdict}. Give one distinct answer per panelist in order. Each body should use that profile’s tone and named framework, cite the supplied source, apply it to the specific situation and connect the journal if relevant. In a debate each subsequent reply must critique a concrete point in a preceding one. Limit each body to 110 words. Each step must be an achievable 24-hour action. Give a concise verdict resolving tradeoffs in debates only.",
-        {
-          question: q.question,
-          history: history.slice(-4),
-          journal: entry,
-          panel,
-        },
-        z.object({
-          replies: z
-            .array(
-              z.object({ slug: slugSchema, body: paragraph, step: paragraph }),
-            )
-            .length(panel.length),
-          verdict: z.string().max(1600).nullish(),
-        }),
-      );
-      if (
-        result.replies.every((x, i) => x.slug === panel[i].slug) &&
-        (panel.length === 1 || result.verdict?.trim())
-      )
-        return {
-          ...base,
-          live: true,
-          replies: result.replies,
-          verdict: panel.length > 1 ? result.verdict! : undefined,
-        };
-    } catch {
-      console.warn("Using local exercises");
-    }
-  const replies: Reply[] = panel.map((m, i) => {
-    const prev = history
-      .flatMap((h) => h.replies)
-      .filter((x) => x.slug === m.slug).length;
-    const lens = i
-      ? "On " + panel[i - 1].name + "’s approach — " + m.challenge + " "
-      : "";
-    const memory =
-      entry && !i
+    const recall =
+      entry && i === 0
         ? "\n\nYour journal mentions “" +
           entry.text.slice(0, 140) +
           (entry.text.length > 140 ? "…" : "") +
-          "” How would you change the next attempt in light of that " +
-          entry.type.toLowerCase() +
-          "?"
+          "” Which part of that experience matters here?"
         : "";
-    return {
-      slug: m.slug,
+    replies.push({
+      ...pending,
+      further: relatedPage(q.question, source),
+      generated: !!result,
       body:
-        lens +
-        (prev % 2
-          ? m.modern + " " + m.challenge
-          : m.idea + " " + m.reflection) +
-        memory,
-      step:
-        prev % 2
-          ? "Write a three-sentence response to this prompt, then test it against one real example today. " +
-            m.reflection
-          : m.step,
-    };
-  });
-  return {
-    ...base,
-    live: false,
-    replies,
-    verdict:
-      panel.length === 3
-        ? "Start with " +
-          panel[0].name +
-          "’s exercise. Before committing, use " +
-          panel[1].framework.toLowerCase() +
-          " as a check. Review what changed tomorrow by asking yourself, “" +
-          panel[2].reflection +
-          "”"
-        : undefined,
-  };
+        result?.body ?? (i ? m.challenge + " " : "") + source.probe + recall,
+      step: source.action,
+    });
+  }
+  const verdict =
+    panel.length === 3
+      ? [
+          "First, apply " +
+            picked[0].concept.toLowerCase() +
+            ". " +
+            replies[0].step,
+          "Before going further, check the tradeoff raised by " +
+            panel[1].name +
+            ". " +
+            replies[1].step,
+          "Use " +
+            panel[2].name +
+            "’s question to review the result. " +
+            panel[2].signature,
+        ].join("\n\n")
+      : undefined;
+  return { ...base, live: replies.some((r) => r.generated), replies, verdict };
 }
 export async function lesson(m: Mentor, goal: string): Promise<Lesson> {
   if (local)
     try {
-      return await localLesson(m, goal);
+      const learned = await localLesson(m, goal);
+      if (
+        checkApplication(
+          m,
+          [learned.modern, learned.step, learned.reflection].join(" "),
+        )
+      )
+        return learned;
     } catch {
       console.warn("Using local lesson");
     }
@@ -299,8 +326,8 @@ export async function lesson(m: Mentor, goal: string): Promise<Lesson> {
     try {
       const result = await structured(
         guard +
-          " Teach this single framework in the context of the learning goal. Return {idea,modern,step,reflection}. Include the historical context in idea, one contemporary example in modern, a practical 24-hour step, and one reflection question. Keep each field under 65 words.",
-        { profile: m, goal },
+          " Teach this single framework in the context of the learning goal without quotes or personal attributions. Return {idea,modern,step,reflection}. Include the historical context in idea, one contemporary example in modern, a practical 24-hour step, and one reflection question. Keep each field under 65 words.",
+        { principle: m.framework, idea: m.idea, method: m.voice, goal },
         z.object({
           idea: paragraph,
           modern: paragraph,
@@ -308,7 +335,13 @@ export async function lesson(m: Mentor, goal: string): Promise<Lesson> {
           reflection: paragraph,
         }),
       );
-      return { ...result, slug: m.slug, live: true };
+      if (
+        checkApplication(
+          m,
+          [result.modern, result.step, result.reflection].join(" "),
+        )
+      )
+        return { ...result, idea: m.idea, slug: m.slug, live: true };
     } catch {
       console.warn("Using local lesson");
     }

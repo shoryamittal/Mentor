@@ -136,3 +136,64 @@ test("an unsuccessful action update restores the previous value", async ({
   await expect(page.getByRole("status")).toContainText("Please refresh");
   await expect(task).not.toBeChecked();
 });
+
+test("search the index, study a pinned reading and compare answers", async ({
+  page,
+}) => {
+  await navigate(page, "Academy");
+  await page.getByRole("button", { name: "Sources", exact: true }).click();
+  await page.getByLabel("Filter by mentor").selectOption("jensen-huang");
+  await page.getByText("Further reading", { exact: true }).click();
+  await page.getByLabel("Search ideas and works").fill("cake");
+  await expect(page.locator(".further a").first()).toContainText(
+    "AI Is a 5-Layer Cake",
+  );
+  await page.getByLabel("Search ideas and works").fill("");
+  await page.getByText("Checked passages").click();
+  await expect(page.locator(".reading-list details")).toHaveCount(4);
+  await page.getByText("Physical constraints on AI", { exact: true }).click();
+  await page
+    .getByRole("button", { name: "Ask about this", exact: true })
+    .click();
+  await expect(page.locator(".direct-context")).toContainText("Jensen Huang");
+  const question = "Where would you start with a city power grid?";
+  await page.getByLabel("Ask the Council").fill(question);
+  await page.getByLabel("Send question").click();
+  await expect(page.locator(".reply")).toContainText(
+    "Physical constraints on AI",
+  );
+  await page.locator(".basis summary").click();
+  await expect(page.locator("mark")).toContainText("real hardware");
+  await expect(page.getByText("Open source")).toHaveAttribute(
+    "href",
+    /^https:\/\/blogs.nvidia.com\//,
+  );
+  await page.getByText("Ask another mentor").click();
+  await page.locator("dialog").getByText("Elon Musk").click();
+  await expect(page.getByLabel("Ask the Council")).toHaveValue(question);
+  await page.getByLabel("Send question").click();
+  await expect(page.locator(".reply").last()).toContainText(
+    "Tesla Master Plan",
+  );
+  await expect(page.locator(".reply").last()).not.toContainText("NVIDIA");
+  await page.reload();
+  await navigate(page, "History");
+  await page.locator("button.history").first().click();
+  await expect(page.locator(".basis summary")).toHaveCount(2);
+  await expect(
+    page.locator("main").evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).resolves.toBe(true);
+});
+test("practice has four choices, explains the answer and resets", async ({
+  page,
+}) => {
+  await navigate(page, "Academy");
+  await page.getByText("Test yourself").click();
+  await expect(page.locator(".recall>button")).toHaveCount(4);
+  await page.locator(".recall>button").first().click();
+  await expect(page.locator(".recall>.right")).toHaveCount(1);
+  await expect(page.locator(".recall summary")).toHaveCount(1);
+  await page.getByText("Next exercise").click();
+  await expect(page.locator(".recall>button:enabled")).toHaveCount(4);
+  await expect(page.locator(".recall")).toContainText("/ 1 correct");
+});

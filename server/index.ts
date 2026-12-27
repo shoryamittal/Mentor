@@ -1,3 +1,6 @@
+import { forReading } from "../src/shared.ts";
+import { searchCatalog } from "./catalog.ts";
+import { readings } from "./library.ts";
 import express from "express";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
@@ -23,10 +26,17 @@ const question = z
     question: line,
     mode: z.enum(["Auto", "Direct", "Roundtable"]).default("Auto"),
     slug: slugSchema.optional(),
+    sourceId: z.string().max(120).optional(),
     chatId: id.default(() => crypto.randomUUID()),
     date: date.default(() => new Date().toISOString().slice(0, 10)),
   })
-  .refine((q) => q.mode !== "Direct" || q.slug);
+  .refine((q) => q.mode !== "Direct" || q.slug)
+  .refine(
+    (q) =>
+      q.sourceId === undefined ||
+      (q.mode === "Direct" &&
+        readings.some((r) => r.id === q.sourceId && r.slug === q.slug)),
+  );
 const change = z.discriminatedUnion("op", [
   z.object({
     op: z.literal("journal"),
@@ -100,19 +110,56 @@ export async function createApp(path: string, dev = false) {
       validate: { xForwardedForHeader: false },
     }),
   );
+  app.get("/api/catalog", (req, res) => {
+    const parsed = z
+      .object({
+        query: z.string().max(200).default(""),
+        slug: z.union([slugSchema, z.literal("")]).default(""),
+        limit: z.coerce.number().int().min(1).max(2000).default(12),
+        related: z.string().max(120).optional(),
+      })
+      .safeParse(req.query);
+    if (!parsed.success) return res.sendStatus(400);
+    const { query, slug, limit, related } = parsed.data;
+    if (related) {
+      const reading = readings.find((s) => s.id === related);
+      if (!reading) return res.sendStatus(404);
+      return res.json(
+        searchCatalog(
+          reading.concept + " " + reading.tags,
+          reading.slug,
+          3,
+          reading.url,
+        ),
+      );
+    }
+    res.json(searchCatalog(query, slug, limit));
+  });
   app.get("/api/data", (_, res) =>
     res.json({
       state: store.read(res.locals.owner).state,
       mentors: store.mentors,
+      readings,
       live,
       local,
     }),
   );
   app.post("/api/lesson", async (req, res) => {
-    const { slug, goal } = z
-      .object({ slug: slugSchema, goal: z.string().max(500).default("") })
+    const { slug, goal, sourceId } = z
+      .object({
+        slug: slugSchema,
+        sourceId: z.string().max(120).optional(),
+        goal: z.string().max(500).default(""),
+      })
       .parse(req.body);
-    res.json(await lesson(mentor(slug), goal));
+    const s = readings.find(
+      (note) => note.id === sourceId && note.slug === slug,
+    );
+    if (sourceId !== undefined && !s)
+      return res.status(400).json({ error: "Check the reading and mentor." });
+    res.json(
+      await lesson(s ? forReading(mentor(slug), s) : mentor(slug), goal),
+    );
   });
   app.post(["/api/chat", "/api/chat/route"], async (req, res) => {
     const q = question.parse(req.body),

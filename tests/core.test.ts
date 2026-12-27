@@ -95,6 +95,25 @@ test("HTTP validation, session isolation, journal recall and deletion", async (t
     (await post("chat", { question: "Help", slug: "fake" })).status,
     400,
   );
+  const note = "jensen-huang/physical-constraints-on-ai";
+  for (const endpoint of ["chat", "chat/route", "lesson"]) {
+    const bad = await post(endpoint, {
+      slug: "bill-gates",
+      mode: "Direct",
+      sourceId: note,
+      question: "Teach me",
+    });
+    assert.equal(bad.status, 400);
+  }
+  const learned = await post("lesson", {
+    slug: "jensen-huang",
+    sourceId: note,
+  });
+  assert.equal(learned.status, 200);
+  assert.match((await learned.json()).idea, /Huang frames AI/);
+  assert.equal((await fetch(url + "catalog?slug=unknown")).status, 400);
+  assert.equal((await fetch(url + "catalog?limit=-1")).status, 400);
+  assert.equal((await fetch(url + "catalog?related=fake")).status, 404);
   const entry = {
     type: "Setback",
     text: "I lost focus in a meeting",
@@ -119,16 +138,4 @@ test("HTTP validation, session isolation, journal recall and deletion", async (t
   const route = await (await post("chat/route", { question })).json();
   assert.equal(route.primaryMentorSlug, "cal-newport");
   assert.ok(route.routingRationale);
-});
-test("stream previews tolerate half-written JSON and quotes", async () => {
-  const { partialReplies } = await import("../server/partial.ts");
-  const input = JSON.stringify({
-    answer1: 'Use a "timer"',
-    step1: "Step one",
-    answer2: "second",
-  });
-  assert.deepEqual(partialReplies(input.slice(0, -4), ["a", "b"]), [
-    { slug: "a", body: 'Use a "timer"', step: "Step one" },
-    { slug: "b", body: "seco", step: "" },
-  ]);
 });

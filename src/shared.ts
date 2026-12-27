@@ -1,4 +1,20 @@
+export type Reading = {
+  probe: string;
+  markers: string;
+  id: string;
+  slug: string;
+  title: string;
+  locator: string;
+  kind: string;
+  anchor: string;
+  concept: string;
+  tags: string;
+  claim: string;
+  action: string;
+  url: string;
+};
 export type Mentor = {
+  signature: string;
   slug: string;
   name: string;
   topic: string;
@@ -40,7 +56,15 @@ export type Turn = {
   live: boolean;
   memory?: string;
 };
-export type Reply = { slug: string; body: string; step: string };
+export type Reply = {
+  further?: { title: string; slug: string; kind: string; url: string };
+  sourceId?: string;
+  limited?: boolean;
+  generated?: boolean;
+  slug: string;
+  body: string;
+  step: string;
+};
 export type Conversation = { id: string; turns: Turn[] };
 export type State = {
   name: string;
@@ -52,6 +76,7 @@ export type State = {
   memory: boolean;
 };
 export type Question = {
+  sourceId?: string;
   question: string;
   mode: Mode;
   slug?: string;
@@ -59,6 +84,7 @@ export type Question = {
   date: string;
 };
 export type Data = {
+  readings: Reading[];
   state: State;
   mentors: Mentor[];
   live: boolean;
@@ -88,4 +114,29 @@ export function streak(days: string[], now = new Date()) {
     d.setDate(d.getDate() - 1);
   }
   return n;
+}
+
+export function forReading(mentor: Mentor, note: Reading): Mentor {
+  if (mentor.slug !== note.slug) throw Error("Reading owner mismatch");
+  return mentor.framework === note.concept
+    ? mentor
+    : {
+        ...mentor,
+        framework: note.concept,
+        source: note.title,
+        idea: note.claim,
+        step: note.action,
+        modern: note.probe,
+        reflection: mentor.signature,
+      };
+}
+export function dailyReading(
+  date: string,
+  mentors: Mentor[],
+  notes: Reading[],
+) {
+  const offset = Math.floor(Date.parse(date) / 86400000);
+  const m = mentors[offset % mentors.length];
+  const available = notes.filter((s) => s.slug === m.slug);
+  return available[Math.floor(offset / mentors.length) % available.length];
 }

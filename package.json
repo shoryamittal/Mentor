@@ -16,7 +16,8 @@
     "setup:local": "npm ci --prefix local-ai --ignore-scripts && node --use-env-proxy local-ai/install.mjs",
     "test:local": "node tests/local.mjs",
     "check": "npm run build && npm test && npm run test:e2e",
-    "cloud": "node --env-file-if-exists=.env server/index.ts --cloud"
+    "cloud": "node --env-file-if-exists=.env server/index.ts --cloud",
+    "test:roster": "node tests/roster.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

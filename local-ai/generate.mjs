@@ -52,7 +52,8 @@ export async function generate(task, data, fields, maxTokens, options = {}) {
         ? AbortSignal.any([options.signal, deadline])
         : deadline;
       const text = await completion.generateCompletion(input, {
-        temperature: 0.45,
+        seed: 42,
+        temperature: 0.35,
         topP: 0.88,
         maxTokens,
         grammar,

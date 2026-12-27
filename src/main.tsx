@@ -1,3 +1,4 @@
+import { Citation, Library, ReadingList, Recall } from "./Sources";
 import { Practice } from "./Practice";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -37,8 +38,17 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { streamChat } from "./stream";
-import type { Data, Reply, State, Mentor, Entry, Mode, Lesson } from "./shared";
-import { day, streak } from "./shared";
+import type {
+  Reading,
+  Data,
+  Reply,
+  State,
+  Mentor,
+  Entry,
+  Mode,
+  Lesson,
+} from "./shared";
+import { day, streak, forReading, dailyReading } from "./shared";
 import "./style.css";
 
 async function api<T>(path: string, payload?: unknown): Promise<T> {
@@ -209,19 +219,34 @@ function App({ data }: { data: Data }) {
       key: "actions" | "entries" | "chats";
       id: string;
     }>();
+  const [section, sectionTo] = useState("Lessons");
+  const [pin, setPin] = useState<Reading>();
+  const [compare, comparing] = useState("");
+  const sourceFor = (r: Reply) =>
+    data.readings.find((s) => s.id === r.sourceId && s.slug === r.slug);
+  function study(s: Reading) {
+    if (busy) return;
+    const mentor = mentors.find((m) => m.slug === s.slug)!;
+    start(mentor);
+    setPin(s);
+  }
   const [custom, customize] = useState<Lesson>();
   const [progress, report] = useState<Reply[]>([]);
   const request = useRef<AbortController>(null);
   const input = useRef<HTMLTextAreaElement>(null),
     end = useRef<HTMLDivElement>(null);
-  const daily =
-    mentors[Math.floor(Date.parse(today) / 86400000) % mentors.length];
+  const dailyNote = dailyReading(today, mentors, data.readings);
+  const daily = forReading(
+    mentors.find((m) => m.slug === dailyNote.slug)!,
+    dailyNote,
+  );
   const current = state.chats.find((c) => c.id === chatId);
   const isHome = !current && !asking;
   const openTasks = state.actions.filter((a) => !a.done).length;
   const streakDays = streak(state.days);
   const close = () => {
     show(undefined);
+    comparing("");
     setFocus("");
   };
   function navigate(target: Page) {
@@ -235,6 +260,7 @@ function App({ data }: { data: Data }) {
   function start(m?: Mentor, id = "") {
     if (busy) return;
     chat(id);
+    setPin(undefined);
     write("");
     setMode(m ? "Direct" : "Auto");
     if (m) choose(m);
@@ -305,6 +331,10 @@ function App({ data }: { data: Data }) {
       notify("Choose a mentor from the @ list.");
       return;
     }
+    if (selected && mode === "Direct" && selected.slug !== direct.slug) {
+      notify("Select the new mentor from the @ list or switch to Auto first.");
+      return;
+    }
     const targeted = selected && mode !== "Roundtable" ? "Direct" : mode;
     if (selected) {
       choose(selected);
@@ -321,6 +351,7 @@ function App({ data }: { data: Data }) {
         await streamChat(
           {
             mode: targeted,
+            sourceId: targeted === "Direct" ? pin?.id : undefined,
             slug: (selected ?? direct).slug,
             question,
             chatId: id,
@@ -378,6 +409,8 @@ function App({ data }: { data: Data }) {
   const tagSearch = draft.match(/(?:^|\s)@([\w-]*)$/)?.[1];
   function pick(m: Mentor) {
     choose(m);
+    setPin(undefined);
+    if (compare) write(compare.replace(/@[\w-]+/g, "").trim());
     setMode("Direct");
     close();
     requestAnimationFrame(() => input.current?.focus());
@@ -385,6 +418,23 @@ function App({ data }: { data: Data }) {
   function composer() {
     return (
       <div className="composer">
+        {mode === "Direct" && (
+          <div className="direct-context">
+            <Portrait m={direct} />
+            <span>
+              <strong>{direct.name}</strong>
+              <small>{pin?.concept ?? direct.signature}</small>
+            </span>
+            {pin && (
+              <IconButton
+                label="Clear reading"
+                onClick={() => setPin(undefined)}
+              >
+                <X />
+              </IconButton>
+            )}
+          </div>
+        )}
         <textarea
           ref={input}
           rows={2}
@@ -394,7 +444,9 @@ function App({ data }: { data: Data }) {
           aria-label="Ask the Council"
           placeholder={
             mode === "Direct"
-              ? "Ask " + direct.name + "…"
+              ? pin
+                ? "How could I apply this idea to…"
+                : "Ask " + direct.name + "…"
               : mode === "Roundtable"
                 ? "Bring a dilemma to three mentors…"
                 : "What’s on your mind? Type @ to mention a mentor"
@@ -443,7 +495,13 @@ function App({ data }: { data: Data }) {
                 key={v}
                 aria-pressed={mode === v}
                 disabled={asking}
-                onClick={() => (v === "Direct" ? show("select") : setMode(v))}
+                onClick={() => {
+                  if (v === "Direct") show("select");
+                  else {
+                    setPin(undefined);
+                    setMode(v);
+                  }
+                }}
                 title={
                   v === "Roundtable"
                     ? "Three perspectives and a verdict"
@@ -513,10 +571,12 @@ function App({ data }: { data: Data }) {
       <>
         <div className="eyebrow">{m.topic}</div>
         <h2>{m.framework}</h2>
-        <p className="source">
-          {m.name} · {m.source}
-        </p>
-        <p>{lesson.idea}</p>
+        <p className="source">{m.name}</p>
+        <Citation
+          source={data.readings.find(
+            (s) => s.slug === m.slug && s.concept === m.framework,
+          )!}
+        />
         <h4>In practice</h4>
         <p>{lesson.modern}</p>
         <div className="step">
@@ -599,6 +659,7 @@ function App({ data }: { data: Data }) {
                 </p>
                 {t.replies.map((r) => {
                   const m = mentors.find((x) => x.slug === r.slug)!;
+                  const ref = sourceFor(r);
                   return (
                     <div className="reply" key={r.slug}>
                       <button className="person" onClick={() => inspect(m)}>
@@ -606,15 +667,58 @@ function App({ data }: { data: Data }) {
                         <span>
                           <b>{m.name}</b>
                           <small>
-                            {m.framework} · {m.source}
+                            {ref?.concept ?? "Earlier conversation"}
                           </small>
                         </span>
                       </button>
+                      {ref ? (
+                        <Citation source={ref} />
+                      ) : (
+                        <small>
+                          Saved before source tracking was available.
+                        </small>
+                      )}
+                      {ref && (
+                        <div className="eyebrow">
+                          {r.generated
+                            ? "Applied to your question"
+                            : r.limited
+                              ? "Related idea · indirect match"
+                              : "Reflection prompt"}
+                        </div>
+                      )}
                       <p>{r.body}</p>
+                      {r.further && r.further.slug === m.slug && (
+                        <a
+                          href={r.further.url}
+                          className="topic-link"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <BookOpen />
+                          <span>
+                            <small>Further reading · {r.further.kind}</small>
+                            {r.further.title}
+                          </span>
+                        </a>
+                      )}
                       <div className="step">
                         <div className="eyebrow">Next 24 hours</div>
                         <p>{r.step}</p>
-                        {buttonSave(r.step, m.name)}
+                        <div className="row between wrap">
+                          {buttonSave(r.step, m.name)}
+                          <button
+                            className="text"
+                            disabled={busy}
+                            onClick={() => {
+                              comparing(t.question);
+                              show("select");
+                            }}
+                          >
+                            <UsersRound />
+                            Ask another mentor
+                          </button>
+                        </div>
                       </div>
                     </div>
                   );
@@ -622,6 +726,9 @@ function App({ data }: { data: Data }) {
                 {t.verdict && (
                   <div className="verdict">
                     <h2>Council verdict</h2>
+                    <small>
+                      Combined application of the three readings above
+                    </small>
                     <p>{t.verdict}</p>
                   </div>
                 )}
@@ -639,6 +746,7 @@ function App({ data }: { data: Data }) {
                 {progress.map((r) => (
                   <div className="reply" key={r.slug}>
                     <h2>{mentors.find((m) => m.slug === r.slug)?.name}</h2>
+                    {sourceFor(r) && <Citation source={sourceFor(r)!} />}
                     <p>{r.body}</p>
                     {r.step && <div className="step">{r.step}</div>}
                   </div>
@@ -668,29 +776,57 @@ function App({ data }: { data: Data }) {
         return (
           <>
             <h1>Academy</h1>
-            <p>
-              Practice one mental model at a time. {state.lessons.length} of 23
-              lessons complete.
-            </p>
-            <progress max={23} value={state.lessons.length} />
-            {searchbox("Search lessons")}
-            {filtered(search).map((m) => (
-              <button
-                className="list person"
-                key={m.slug}
-                onClick={() => inspect(m, "lesson")}
-              >
-                <Portrait m={m} />
-                <span>
-                  <b>{m.framework}</b>
-                  <small>
-                    {m.name} · {m.topic}
-                  </small>
-                </span>
-                {state.lessons.includes(m.slug) ? <Check /> : <ChevronRight />}
-              </button>
-            ))}
-            {!filtered(search).length && empty("No lessons match that search.")}
+            <div className="tabs">
+              {["Lessons", "Sources", "Test yourself"].map((label) => (
+                <button
+                  key={label}
+                  aria-pressed={section === label}
+                  onClick={() => sectionTo(label)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {section === "Sources" ? (
+              <Library
+                study={study}
+                sources={data.readings}
+                mentors={mentors}
+              />
+            ) : section === "Test yourself" ? (
+              <Recall study={study} sources={data.readings} mentors={mentors} />
+            ) : (
+              <>
+                <p>
+                  Practice one mental model at a time. {state.lessons.length} of
+                  23 lessons complete.
+                </p>
+                <progress max={23} value={state.lessons.length} />
+                {searchbox("Search lessons")}
+                {filtered(search).map((m) => (
+                  <button
+                    className="list person"
+                    key={m.slug}
+                    onClick={() => inspect(m, "lesson")}
+                  >
+                    <Portrait m={m} />
+                    <span>
+                      <b>{m.framework}</b>
+                      <small>
+                        {m.name} · {m.topic}
+                      </small>
+                    </span>
+                    {state.lessons.includes(m.slug) ? (
+                      <Check />
+                    ) : (
+                      <ChevronRight />
+                    )}
+                  </button>
+                ))}
+                {!filtered(search).length &&
+                  empty("No lessons match that search.")}
+              </>
+            )}
           </>
         );
       case "Daily 1%":
@@ -708,7 +844,12 @@ function App({ data }: { data: Data }) {
             </p>
             <div className="paper reading">
               <Portrait m={daily} />
-              {reading(daily, custom?.slug === daily.slug ? custom : daily)}
+              {reading(
+                daily,
+                custom?.slug === daily.slug && custom.idea === daily.idea
+                  ? custom
+                  : daily,
+              )}
               {personalize(daily)}
               <button
                 className="primary full"
@@ -946,6 +1087,9 @@ function App({ data }: { data: Data }) {
           try {
             const result = await api<Lesson>("lesson", {
               slug: m.slug,
+              sourceId: data.readings.find(
+                (s) => s.slug === m.slug && s.concept === m.framework,
+              )?.id,
               goal: new FormData(e.currentTarget).get("goal"),
             });
             customize(result);
@@ -978,7 +1122,9 @@ function App({ data }: { data: Data }) {
       case "select":
         return (
           <>
-            <h2>Choose a mentor</h2>
+            <h2>
+              {compare ? "Same question, new perspective" : "Choose a mentor"}
+            </h2>
             <label className="search">
               <Search />
               <input
@@ -1026,10 +1172,13 @@ function App({ data }: { data: Data }) {
                 Open lesson
               </button>
             </div>
-            <h4>Key frameworks</h4>
-            <p>{active.models}</p>
-            <h4>Reading & influences</h4>
-            <p>{active.canon}</p>
+            <p className="reflect">{active.signature}</p>
+            <h4>Explore the sources</h4>
+            <ReadingList
+              sources={data.readings.filter((s) => s.slug === active.slug)}
+              study={study}
+            />
+
             <small>
               Educational interpretation of published ideas. No affiliation or
               endorsement.
@@ -1191,7 +1340,12 @@ function App({ data }: { data: Data }) {
       case "lesson":
         return (
           <div className="reading">
-            {reading(active, custom?.slug === active.slug ? custom : active)}
+            {reading(
+              active,
+              custom?.slug === active.slug && custom.idea === active.idea
+                ? custom
+                : active,
+            )}
             {personalize(active)}
             <button
               className="primary full"
@@ -1324,6 +1478,16 @@ function App({ data }: { data: Data }) {
         </div>
         {page === "Council chat" && isHome && (
           <footer>
+            <button
+              className="text"
+              onClick={() => {
+                sectionTo("Sources");
+                navigate("Academy");
+              }}
+            >
+              <BookOpen />
+              Explore {data.readings.length} readings
+            </button>
             Mentor perspectives are interpretations of published ideas.{" "}
             {data.live
               ? "AI can make mistakes."
