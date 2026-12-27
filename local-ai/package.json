@@ -1,0 +1,1 @@
+{"name":"council-local","type":"module","private":true,"dependencies":{"node-llama-cpp":"^3.22.5"},"overrides":{"tar":"8.2.2"}}
