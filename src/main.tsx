@@ -1,13 +1,19 @@
 const hostedAI = import.meta.env.MODE === "render";
 import { Letters } from "./LetterReader";
 import {
+  Inspector,
+  InspectSource,
   TrainingSummary,
   Citation,
   Library,
   ReadingList,
   Recall,
 } from "./Sources";
-import { Practice } from "./Practice";
+import { Portrait } from "./Portrait";
+import { Welcome, Palette, Horizon } from "./Welcome";
+import { deck, goals, streakInfo } from "./growth";
+import { ChartNoAxesCombined, Command } from "lucide-react";
+
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -43,7 +49,6 @@ import {
   ChevronRight,
   RotateCcw,
   LoaderCircle,
-  CalendarDays,
 } from "lucide-react";
 import { streamChat } from "./stream";
 import type {
@@ -56,8 +61,13 @@ import type {
   Mode,
   Lesson,
 } from "./shared";
-import { day, streak, forReading, dailyReading } from "./shared";
+import { day, forReading } from "./shared";
 import "./style.css";
+import "./room.css";
+import { Trace, Pending, Tension, stance, Accountability } from "./Chamber";
+import { Lab, Constellation } from "./Academy";
+import { Daily, Progress } from "./Ritual";
+import { Share, Listen } from "./Artifact";
 
 async function api<T>(path: string, payload?: unknown): Promise<T> {
   if (
@@ -91,6 +101,7 @@ const pages = {
   Journal: BookOpen,
   "Action list": SquareCheckBig,
   History: History,
+  Progress: ChartNoAxesCombined,
 };
 type Page = keyof typeof pages;
 const names = Object.keys(pages) as Page[];
@@ -106,6 +117,33 @@ const prompts = [
   ],
   ["Find my focus", "How can I protect my focus from constant distractions?"],
 ];
+const situations = [
+  [
+    "I can’t stop procrastinating",
+    "How can I start a difficult task when I keep putting it off?",
+    "james-clear",
+  ],
+  [
+    "Quit my job or start a side hustle?",
+    "How can I test a side business without losing my income?",
+    "nassim-taleb",
+  ],
+  [
+    "Recover from a setback",
+    "How do I rebuild confidence after a major setback?",
+    "david-goggins",
+  ],
+  [
+    "Negotiate higher pay",
+    "How can I negotiate a raise while understanding my manager’s incentives?",
+    "robert-greene",
+  ],
+  [
+    "I’m overthinking a decision",
+    "How do I stop overthinking and test one option?",
+    "chris-williamson",
+  ],
+];
 const featured = [0, 1, 2, 20, 3];
 let mentors: Mentor[] = [];
 function portraitName(m: Mentor) {
@@ -113,35 +151,6 @@ function portraitName(m: Mentor) {
     .replace(" Nicholas ", " ")
     .replace(" Gustav ", " ")
     .replace(" B. ", " ");
-}
-function Portrait({ m }: { m: Mentor }) {
-  if (m.slug === "john-d-rockefeller")
-    return (
-      <span
-        aria-hidden
-        className="portrait"
-        style={{
-          backgroundImage: "url(/rockefeller.webp)",
-          backgroundSize: "cover",
-        }}
-      />
-    );
-  const i = mentors.findIndex((x) => x.slug === m.slug);
-  return (
-    <span
-      aria-hidden
-      className="portrait"
-      style={{
-        backgroundImage:
-          "url(/" + (i < 20 ? "portraits" : "founders") + ".webp)",
-        backgroundSize: i < 20 ? "500% 400%" : "300% 100%",
-        backgroundPosition:
-          i < 20
-            ? (i % 5) * 25 + "% " + (Math.floor(i / 5) * 100) / 3 + "%"
-            : (i - 20) * 50 + "% 0",
-      }}
-    />
-  );
 }
 function IconButton({
   label,
@@ -195,36 +204,20 @@ function Modal({
     </dialog>
   );
 }
-function ornament() {
-  return (
-    <div className="ornament" aria-hidden>
-      <svg
-        viewBox="0 0 60 42"
-        width="58"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.45"
-      >
-        {Array.from({ length: 17 }, (_, i) => (
-          <path
-            key={i}
-            transform={"rotate(" + (-90 + i * 11.25) + " 30 33)"}
-            d={"M30 20V" + (i % 2 ? 10 : 3)}
-          />
-        ))}
-        <path d="M20 33a10 10 0 0 1 20 0Z" fill="currentColor" />
-        <path d="M4 37h52m-43 4h34" />
-      </svg>
-    </div>
-  );
-}
 type ModalName =
-  "profile" | "select" | "mentor" | "entry" | "lesson" | "delete";
+  | "palette"
+  | "audit"
+  | "profile"
+  | "select"
+  | "mentor"
+  | "entry"
+  | "lesson"
+  | "delete";
 function App({ data }: { data: Data }) {
   const [state, set] = useState(data.state),
     [page, setPage] = useState<Page>("Council chat"),
     [modal, show] = useState<ModalName>();
-  const [dark, theme] = useState(localStorage.theme === "dark"),
+  const [dark, theme] = useState(localStorage.theme !== "light"),
     [collapsed, collapse] = useState(false),
     [mobile, open] = useState(false);
   const [active, view] = useState(mentors[0]),
@@ -243,7 +236,10 @@ function App({ data }: { data: Data }) {
       key: "actions" | "entries" | "chats";
       id: string;
     }>();
+  const [inspected, inspectNote] = useState<Reading>();
+  const [challenge, cross] = useState<{ turnId: string; slug: string }>();
   const [letterIndex, openLetter] = useState<number>();
+  const [canvas, openTool] = useState(0);
   const [section, sectionTo] = useState("Lessons");
   const [pin, setPin] = useState<Reading>();
   const [compare, comparing] = useState("");
@@ -260,7 +256,11 @@ function App({ data }: { data: Data }) {
   const request = useRef<AbortController>(null);
   const input = useRef<HTMLTextAreaElement>(null),
     end = useRef<HTMLDivElement>(null);
-  const dailyNote = dailyReading(today, mentors, data.readings);
+  const dailyCards = deck(mentors, data.readings, state, today);
+  const dailyNote =
+    dailyCards.find(
+      (r) => !state.practice?.some((p) => p.date === today && p.id === r.id),
+    ) ?? dailyCards[0];
   const daily = forReading(
     mentors.find((m) => m.slug === dailyNote.slug)!,
     dailyNote,
@@ -268,7 +268,7 @@ function App({ data }: { data: Data }) {
   const current = state.chats.find((c) => c.id === chatId);
   const isHome = !current && !asking;
   const openTasks = state.actions.filter((a) => !a.done).length;
-  const streakDays = streak(state.days);
+  const streakDays = streakInfo(state.days, today).value;
   const close = () => {
     show(undefined);
     comparing("");
@@ -277,6 +277,7 @@ function App({ data }: { data: Data }) {
   function navigate(target: Page) {
     customize(undefined);
     setPage(target);
+    inspectNote(undefined);
     open(false);
     filter("");
     close();
@@ -284,6 +285,7 @@ function App({ data }: { data: Data }) {
   }
   function start(m?: Mentor, id = "") {
     if (busy) return;
+    cross(undefined);
     chat(id);
     setPin(undefined);
     write("");
@@ -306,7 +308,15 @@ function App({ data }: { data: Data }) {
       if (e.key === "Escape") open(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (!busy && !modal) start();
+        if (
+          !busy &&
+          !modal &&
+          !inspected &&
+          !document.querySelector(".welcome,dialog[open]")
+        ) {
+          open(false);
+          show("palette");
+        }
       }
     };
     window.addEventListener("keydown", listener);
@@ -344,15 +354,47 @@ function App({ data }: { data: Data }) {
     remove({ key, id });
     show("delete");
   }
+  const swipe = useRef<[number, number] | null>(null);
+  const dock: Page[] = [
+    "Council chat",
+    "Daily 1%",
+    "Academy",
+    "Journal",
+    "Progress",
+  ];
+  const [queued, queue] = useState(false);
+  useEffect(() => {
+    if (queued && !busy) {
+      queue(false);
+      void send();
+    }
+  }, [queued, busy]);
+  function launch(
+    question: string,
+    slug: string,
+    round = false,
+    auto = false,
+    reading?: Reading,
+  ) {
+    const m = mentors.find((m) => m.slug === slug)!;
+    start(m);
+    setPin(reading);
+    if (round) setMode("Roundtable");
+    write(question);
+    queue(auto);
+  }
   async function send() {
     if (!draft.trim() || busy) return;
     const id = chatId || crypto.randomUUID();
     const question = draft.trim();
     const tag = question.match(/(?:^|\s)@([\w-]+)/)?.[1]?.toLowerCase();
-    const selected = mentors.find((m) =>
-      [m.slug, ...m.name.toLowerCase().split(" ")].includes(tag ?? ""),
-    );
-    if (tag && !selected) {
+    const selected =
+      !challenge && !queued
+        ? mentors.find((m) =>
+            [m.slug, ...m.name.toLowerCase().split(" ")].includes(tag ?? ""),
+          )
+        : undefined;
+    if (!queued && !challenge && tag && !selected) {
       notify("Choose a mentor from the @ list.");
       return;
     }
@@ -395,6 +437,7 @@ function App({ data }: { data: Data }) {
         await streamChat(
           {
             mode: targeted,
+            challenge,
             sourceId: targeted === "Direct" ? pin?.id : undefined,
             slug: (selected ?? direct).slug,
             question,
@@ -406,6 +449,7 @@ function App({ data }: { data: Data }) {
         ),
       );
       write("");
+      cross(undefined);
     } catch (error) {
       if (!abort.signal.aborted) notify((error as Error).message);
     } finally {
@@ -452,6 +496,7 @@ function App({ data }: { data: Data }) {
   };
   const tagSearch = draft.match(/(?:^|\s)@([\w-]*)$/)?.[1];
   function pick(m: Mentor) {
+    cross(undefined);
     choose(m);
     setPin(undefined);
     if (compare) write(compare.replace(/@[\w-]+/g, "").trim());
@@ -467,6 +512,22 @@ function App({ data }: { data: Data }) {
             AI runs on Render · Your question and recent context are sent for
             each reply.{state.memory ? " Journal context is on." : ""}
           </small>
+        )}
+        {challenge && (
+          <div className="row between">
+            <strong>
+              Challenging {mentors.find((m) => m.slug === challenge.slug)?.name}
+            </strong>
+            <IconButton
+              label="Cancel challenge"
+              onClick={() => {
+                cross(undefined);
+                write("");
+              }}
+            >
+              <X />
+            </IconButton>
+          </div>
         )}
         {mode === "Direct" && (
           <div className="direct-context">
@@ -544,7 +605,7 @@ function App({ data }: { data: Data }) {
               <button
                 key={v}
                 aria-pressed={mode === v}
-                disabled={asking}
+                disabled={asking || !!challenge}
                 onClick={() => {
                   if (v === "Direct") show("select");
                   else {
@@ -616,6 +677,15 @@ function App({ data }: { data: Data }) {
     </label>
   );
   const empty = (text: string) => <p className="empty">{text}</p>;
+  function reflect(text: string) {
+    editing({
+      type: "Lesson",
+      id: crypto.randomUUID(),
+      date: today,
+      text: text + "\n",
+    });
+    show("entry");
+  }
   function reading(m: Mentor, lesson: Mentor | Lesson) {
     return (
       <>
@@ -635,18 +705,7 @@ function App({ data }: { data: Data }) {
           {buttonSave(lesson.step, m.name)}
         </div>
         <p className="reflect">{lesson.reflection}</p>
-        <button
-          className="text"
-          onClick={() => {
-            editing({
-              type: "Lesson",
-              id: crypto.randomUUID(),
-              date: today,
-              text: lesson.reflection + "\n",
-            });
-            show("entry");
-          }}
-        >
+        <button className="text" onClick={() => reflect(lesson.reflection)}>
           <NotebookPen />
           Reflect in journal
         </button>
@@ -658,43 +717,75 @@ function App({ data }: { data: Data }) {
       case "Council chat":
         return isHome ? (
           <div className="home">
-            <div className="landscape" />
+            <Horizon />
             <div className="intro">
-              {ornament()}
+              <div className="folio">The Council Chamber</div>
               <h1>
                 Ask the <em>Council</em>
               </h1>
               <p>Bring a decision. Explore the thinking behind each answer.</p>
             </div>
             <div className="center">
+              {mode !== "Direct" && (
+                <div className="situations">
+                  {situations.map(([title, q, slug], i) => (
+                    <button
+                      key={title}
+                      disabled={busy}
+                      onClick={() =>
+                        launch(
+                          i === 1 ? "@" + slug + " " + q : q,
+                          slug,
+                          i === 1,
+                        )
+                      }
+                    >
+                      {title}
+                    </button>
+                  ))}
+                  {prompts.map(([label, q]) => (
+                    <button
+                      key={label}
+                      onClick={() => {
+                        write(q);
+                        input.current?.focus();
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
               {composer()}
-              <div className="suggestions">
-                {prompts.map(([label, q]) => (
-                  <button
-                    key={label}
-                    onClick={() => {
-                      write(q);
-                      input.current?.focus();
-                    }}
-                  >
-                    {label}
-                    <ArrowUpRight />
-                  </button>
-                ))}
-              </div>
               <section className="featured">
                 <div className="row between">
-                  <h2>Featured mentors</h2>
+                  <h2>
+                    {goals[state.welcome ?? -1]
+                      ? "Your starter council"
+                      : "Featured mentors"}
+                  </h2>
                   <button className="text" onClick={() => navigate("Mentors")}>
                     View all mentors <ArrowRight />
                   </button>
                 </div>
-                {cards(featured.map((i) => mentors[i]))}
+                {cards(
+                  goals[state.welcome ?? -1]?.team.map((slug) =>
+                    mentors.find((m) => m.slug === slug)!,
+                  ) ?? featured.map((i) => mentors[i]),
+                )}
               </section>
             </div>
           </div>
         ) : (
-          <div className="thread center">
+          <div
+            className={
+              "thread center" +
+              (current?.turns.some((t) => t.replies.length > 1) ||
+              mode === "Roundtable"
+                ? " wide"
+                : "")
+            }
+          >
             {current?.turns.map((t, i) => (
               <article
                 key={t.id}
@@ -707,72 +798,110 @@ function App({ data }: { data: Data }) {
                   <Compass />
                   {t.rationale}
                 </p>
-                {t.replies.map((r) => {
-                  const m = mentors.find((x) => x.slug === r.slug)!;
-                  const ref = sourceFor(r);
-                  return (
-                    <div className="reply" key={r.slug}>
-                      <button className="person" onClick={() => inspect(m)}>
-                        <Portrait m={m} />
-                        <span>
-                          <b>{m.name}</b>
-                          <small>
-                            {ref?.concept ?? "Earlier conversation"}
-                          </small>
-                        </span>
-                      </button>
-                      {ref ? (
-                        <Citation source={ref} />
-                      ) : (
-                        <small>
-                          Saved before source tracking was available.
-                        </small>
-                      )}
-                      {ref && (
-                        <div className="eyebrow">
-                          {r.generated
-                            ? "Applied to your question"
-                            : r.limited
-                              ? "Related idea · indirect match"
-                              : "Reflection prompt"}
-                        </div>
-                      )}
-                      <p>{r.body}</p>
-                      {r.further && r.further.slug === m.slug && (
-                        <a
-                          href={r.further.url}
-                          className="topic-link"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <BookOpen />
+                <div
+                  className={
+                    t.replies.length > 1
+                      ? "chamber seats" + t.replies.length
+                      : "solo"
+                  }
+                >
+                  {t.replies.map((r) => {
+                    const m = mentors.find((x) => x.slug === r.slug)!;
+                    const ref = sourceFor(r);
+                    return (
+                      <div className="reply" key={r.slug}>
+                        <button className="person" onClick={() => inspect(m)}>
+                          <Portrait m={m} />
                           <span>
-                            <small>Further reading · {r.further.kind}</small>
-                            {r.further.title}
+                            <b>{m.name}</b>
+                            <small>
+                              {ref?.concept ?? "Earlier conversation"}
+                            </small>
                           </span>
-                        </a>
-                      )}
-                      <div className="step">
-                        <div className="eyebrow">Next 24 hours</div>
-                        <p>{r.step}</p>
-                        <div className="row between wrap">
-                          {buttonSave(r.step, m.name)}
-                          <button
-                            className="text"
-                            disabled={busy}
-                            onClick={() => {
-                              comparing(t.question);
-                              show("select");
-                            }}
+                        </button>
+                        {t.replies.length > 1 && (
+                          <span className="stance">{stance(r)}</span>
+                        )}
+                        {ref ? (
+                          <Citation source={ref} />
+                        ) : (
+                          <small>
+                            Saved before source tracking was available.
+                          </small>
+                        )}
+                        {ref && (
+                          <div className="eyebrow">
+                            {r.generated
+                              ? "Applied to your question"
+                              : r.limited
+                                ? "Related idea · indirect match"
+                                : "Reflection prompt"}
+                          </div>
+                        )}
+                        <p>{r.body}</p>
+                        {r.further && r.further.slug === m.slug && (
+                          <a
+                            href={r.further.url}
+                            className="topic-link"
+                            target="_blank"
+                            rel="noreferrer"
                           >
-                            <UsersRound />
-                            Ask another mentor
-                          </button>
+                            <BookOpen />
+                            <span>
+                              <small>Further reading · {r.further.kind}</small>
+                              {r.further.title}
+                            </span>
+                          </a>
+                        )}
+                        <div className="step">
+                          <div className="eyebrow">Next 24 hours</div>
+                          <p>{r.step}</p>
+                          <div className="row between wrap">
+                            {buttonSave(r.step, m.name)}
+                            {t.replies.length === 3 && (
+                              <button
+                                className="text"
+                                disabled={busy}
+                                onClick={() => {
+                                  cross({ turnId: t.id, slug: m.slug });
+                                  setPin(undefined);
+                                  setMode("Roundtable");
+                                  write(
+                                    "What might go wrong if I follow this advice?",
+                                  );
+                                  requestAnimationFrame(() => {
+                                    input.current?.focus();
+                                    input.current?.select();
+                                  });
+                                }}
+                              >
+                                Cross-Examine <ArrowUpRight />
+                              </button>
+                            )}
+                            <button
+                              className="text"
+                              disabled={busy}
+                              onClick={() => {
+                                comparing(t.question);
+                                show("select");
+                              }}
+                            >
+                              <UsersRound />
+                              Ask another mentor
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
+                {t.replies.length === 3 && (
+                  <Tension
+                    panel={t.replies}
+                    notes={data.readings}
+                    mentors={mentors}
+                  />
+                )}
                 {t.verdict && (
                   <div className="verdict">
                     <h2>Council verdict</h2>
@@ -780,6 +909,16 @@ function App({ data }: { data: Data }) {
                       Combined application of the three readings above
                     </small>
                     <p>{t.verdict}</p>
+                    <div className="row wrap">
+                      <Listen text={t.verdict} />
+                      <Share
+                        title="Council verdict"
+                        text={t.verdict}
+                        notes={t.replies
+                          .map(sourceFor)
+                          .filter((r): r is Reading => !!r)}
+                      />
+                    </div>
                   </div>
                 )}
                 <small>
@@ -803,12 +942,7 @@ function App({ data }: { data: Data }) {
                     {r.step && <div className="step">{r.step}</div>}
                   </div>
                 ))}
-                <p className="row" role="status">
-                  <LoaderCircle className="spin" />
-                  {progress.length
-                    ? "Writing guidance…"
-                    : "Consulting the Council…"}
-                </p>
+                <Trace progress={progress.length} memory={state.memory} />
               </article>
             )}
             <div className="sticky">{composer()}</div>
@@ -832,19 +966,42 @@ function App({ data }: { data: Data }) {
           <>
             <h1>Academy</h1>
             <div className="tabs">
-              {["Lessons", "Sources", "Test yourself", "38 Letters"].map(
-                (label) => (
-                  <button
-                    key={label}
-                    aria-pressed={section === label}
-                    onClick={() => sectionTo(label)}
-                  >
-                    {label}
-                  </button>
-                ),
-              )}
+              {[
+                "Lessons",
+                "Frameworks Lab",
+                "Constellation",
+                "Sources",
+                "Test yourself",
+                "38 Letters",
+              ].map((label) => (
+                <button
+                  key={label}
+                  aria-pressed={section === label}
+                  onClick={() => sectionTo(label)}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
-            {section === "38 Letters" ? (
+            {section === "Frameworks Lab" ? (
+              <Lab
+                initial={canvas}
+                set={openTool}
+                state={state}
+                today={today}
+                notes={data.readings}
+                study={study}
+                write={change}
+                launch={launch}
+                busy={busy}
+              />
+            ) : section === "Constellation" ? (
+              <Constellation
+                notes={data.readings}
+                mentors={mentors}
+                study={study}
+              />
+            ) : section === "38 Letters" ? (
               <Letters
                 initial={letterIndex}
                 onOpen={() => openLetter(undefined)}
@@ -896,46 +1053,33 @@ function App({ data }: { data: Data }) {
             )}
           </>
         );
+      case "Progress":
+        return (
+          <Progress
+            mentors={mentors}
+            notes={data.readings}
+            today={today}
+            state={state}
+            study={study}
+          />
+        );
       case "Daily 1%":
         return (
-          <>
-            <h1>Daily 1%</h1>
-            <p className="row">
-              <CalendarDays />
-              {new Date().toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                weekday: "long",
-              })}{" "}
-              · {streakDays} day streak
-            </p>
-            <div className="paper reading">
-              <Portrait m={daily} />
-              {reading(
-                daily,
-                custom?.slug === daily.slug && custom.idea === daily.idea
-                  ? custom
-                  : daily,
-              )}
-              {personalize(daily)}
-              <button
-                className="primary full"
-                disabled={busy || state.days.includes(today)}
-                onClick={() =>
-                  change(
-                    { op: "daily", date: today },
-                    "Daily practice complete",
-                  )
-                }
-              >
-                <Check />
-                {state.days.includes(today)
-                  ? "Completed today"
-                  : "Complete today’s practice"}
-              </button>
-            </div>
-            <Practice today={today} days={state.days} />
-          </>
+          <Daily
+            key={today}
+            mentors={mentors}
+            notes={data.readings}
+            today={today}
+            state={state}
+            write={change}
+            busy={busy}
+            study={study}
+            reflect={reflect}
+            saveAction={buttonSave}
+            personalize={personalize}
+            custom={custom}
+            progress={() => navigate("Progress")}
+          />
         );
       case "Journal":
         return (
@@ -1186,6 +1330,39 @@ function App({ data }: { data: Data }) {
   }
   function popup() {
     switch (modal) {
+      case "audit":
+        return (
+          <Accountability
+            state={state}
+            today={today}
+            write={change}
+            mentors={mentors}
+            notes={data.readings}
+            close={close}
+          />
+        );
+      case "palette":
+        return (
+          <Palette
+            mentors={mentors}
+            notes={data.readings}
+            direct={start}
+            study={study}
+            lab={(i) => {
+              openTool(i);
+              sectionTo("Frameworks Lab");
+              navigate("Academy");
+            }}
+            round={() => {
+              start();
+              setMode("Roundtable");
+            }}
+            journal={() => {
+              editing(undefined);
+              show("entry");
+            }}
+          />
+        );
       case "select":
         return (
           <>
@@ -1453,154 +1630,239 @@ function App({ data }: { data: Data }) {
         );
     }
   }
+  if (
+    state.welcome === undefined &&
+    !state.chats.length &&
+    !state.actions.length &&
+    !state.entries.length &&
+    !state.days.length &&
+    !state.lessons.length
+  )
+    return (
+      <>
+        <Welcome mentors={mentors} write={change} today={today} busy={busy} />
+        {notice && (
+          <div className="toast" role="alert">
+            {notice}
+          </div>
+        )}
+      </>
+    );
   return (
-    <div
-      className={
-        "app " + (collapsed ? "collapsed " : "") + (mobile ? "mobile" : "")
-      }
-    >
-      {mobile && (
-        <button
-          aria-label="Close menu"
-          className="scrim"
-          onClick={() => open(false)}
-        />
-      )}
-      <aside>
-        <button className="brand" disabled={busy} onClick={() => start()}>
-          <img alt="" width="35" height="35" src="/temple.svg" />
-          The Mentor Council
-        </button>
-        <button className="primary new" disabled={busy} onClick={() => start()}>
-          <Plus />
-          New chat
-          <kbd>
-            {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
-          </kbd>
-        </button>
-        <nav>
-          {names.map((n, i) => {
-            const Icon = pages[n];
-            return (
-              <div key={n}>
-                {i === 4 && <div className="eyebrow navlabel">Personal</div>}
-                <button
-                  aria-current={page === n ? "page" : undefined}
-                  onClick={() => navigate(n)}
-                >
-                  <Icon />
-                  {n}
-                  {n === "Action list" && openTasks ? (
-                    <span>{openTasks}</span>
-                  ) : null}
-                </button>
-              </div>
-            );
-          })}
-        </nav>
-        <div className="bottom">
-          <button className="thought" onClick={() => navigate("Daily 1%")}>
-            <span className="eyebrow">
-              <Sunrise />
-              Daily reflection
-            </span>
-            <span>{daily.reflection}</span>
-            <small>
-              {daily.name} · {daily.topic}
-            </small>
+    <InspectSource.Provider value={inspectNote}>
+      <div
+        className={
+          "app " + (collapsed ? "collapsed " : "") + (mobile ? "mobile" : "")
+        }
+      >
+        {mobile && (
+          <button
+            aria-label="Close menu"
+            className="scrim"
+            onClick={() => open(false)}
+          />
+        )}
+        <aside>
+          <button className="brand" disabled={busy} onClick={() => start()}>
+            <img alt="" width="35" height="35" src="/temple.svg" />
+            The Mentor Council
           </button>
           <button
-            className="profile"
-            aria-label="Workspace settings"
-            onClick={() => {
-              open(false);
-              show("profile");
-            }}
+            className="primary new"
+            disabled={busy}
+            onClick={() => start()}
           >
-            <span className="avatar">
-              <UserRound />
-            </span>
-            <span>
-              {state.name}
-              <small>
-                {hostedAI
-                  ? "Render AI"
-                  : data.local
-                    ? "Local AI"
-                    : data.live
-                      ? "AI mode"
-                      : "Guide mode"}
-              </small>
-            </span>
-            <Settings />
+            <Plus />
+            New chat
           </button>
-        </div>
-      </aside>
-      <main>
-        <header>
-          <div className="row">
-            <IconButton
-              label="Toggle sidebar"
-              onClick={() =>
-                matchMedia("(max-width: 800px)").matches
-                  ? open(!mobile)
-                  : collapse(!collapsed)
-              }
-            >
-              <PanelLeft className="desktop" />
-              <Menu className="phone" />
-            </IconButton>
-            <span className="bar" />
-            {page}
-          </div>
-          <div className="row">
-            <button className="streak" onClick={() => navigate("Daily 1%")}>
-              <Flame />
-              {streakDays} day streak
+          <button
+            disabled={busy}
+            className="secondary shortcut"
+            onClick={() => show("palette")}
+          >
+            <Command /> Search
+            <kbd>
+              {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
+            </kbd>
+          </button>
+          <nav>
+            {names.map((n, i) => {
+              const Icon = pages[n];
+              return (
+                <div key={n}>
+                  {i === 4 && <div className="eyebrow navlabel">Personal</div>}
+                  <button
+                    aria-current={page === n ? "page" : undefined}
+                    onClick={() => navigate(n)}
+                  >
+                    <Icon />
+                    {n}
+                    {n === "Action list" && openTasks ? (
+                      <span>{openTasks}</span>
+                    ) : null}
+                  </button>
+                </div>
+              );
+            })}
+          </nav>
+          <div className="bottom">
+            <button className="thought" onClick={() => navigate("Daily 1%")}>
+              <span className="eyebrow">
+                <Sunrise />
+                Daily reflection
+              </span>
+              <span>{daily.reflection}</span>
+              <small>
+                {daily.name} · {daily.topic}
+              </small>
             </button>
-            <span className="bar" />
-            <IconButton
-              label={dark ? "Light mode" : "Dark mode"}
-              onClick={() => theme(!dark)}
-            >
-              {dark ? <Sun /> : <Moon />}
-            </IconButton>
-          </div>
-        </header>
-        <div className={page === "Council chat" ? "chat" : "standard center"}>
-          {content()}
-        </div>
-        {page === "Council chat" && isHome && (
-          <footer>
             <button
-              className="text"
+              className="profile"
+              aria-label="Workspace settings"
               onClick={() => {
-                sectionTo("Sources");
-                navigate("Academy");
+                open(false);
+                show("profile");
               }}
             >
-              <BookOpen />
-              Explore {data.readings.length} readings
+              <span className="avatar">
+                <UserRound />
+              </span>
+              <span>
+                {state.name}
+                <small>
+                  {hostedAI
+                    ? "Render AI"
+                    : data.local
+                      ? "Local AI"
+                      : data.live
+                        ? "AI mode"
+                        : "Guide mode"}
+                </small>
+              </span>
+              <Settings />
             </button>
-            Mentor perspectives are interpretations of published ideas.{" "}
-            {data.live
-              ? "AI can make mistakes."
-              : "Guide mode uses curated exercises."}
-          </footer>
-        )}
-      </main>
-      {modal && (
-        <Modal key={modal} close={close}>
-          {popup()}
-          {notice && <p role="status">{notice}</p>}
-        </Modal>
-      )}
-      {notice && !modal && (
-        <div className="toast" role="status">
-          {notice}
+          </div>
+        </aside>
+        <main
+          onTouchStart={(e) => {
+            swipe.current =
+              e.touches.length === 1 &&
+              innerWidth < 768 &&
+              !(e.target as Element).closest(
+                "input,textarea,button,select,.stack,.chamber,.tabs,.cards,.situations,.map,.sorter",
+              )
+                ? [e.touches[0].clientX, e.touches[0].clientY]
+                : null;
+          }}
+          onTouchEnd={(e) => {
+            const i = dock.indexOf(page);
+            if (!swipe.current || busy || i < 0) return;
+            const dx = e.changedTouches[0].clientX - swipe.current[0],
+              dy = e.changedTouches[0].clientY - swipe.current[1];
+            const next = dock[i + (dx < 0 ? 1 : -1)];
+            if (Math.abs(dx) > 90 && Math.abs(dy) < 45 && next) navigate(next);
+            swipe.current = null;
+          }}
+        >
+          <header>
+            <div className="row">
+              <IconButton
+                label="Toggle sidebar"
+                onClick={() =>
+                  matchMedia("(max-width: 800px)").matches
+                    ? open(!mobile)
+                    : collapse(!collapsed)
+                }
+              >
+                <PanelLeft className="desktop" />
+                <Menu className="phone" />
+              </IconButton>
+              <span className="bar" />
+              {page}
+            </div>
+            <div className="row">
+              <IconButton
+                label="Command palette"
+                onClick={() => show("palette")}
+              >
+                <Search />
+              </IconButton>
+              <button className="streak" onClick={() => navigate("Daily 1%")}>
+                <Flame />
+                {streakDays} day streak
+              </button>
+              <span className="bar" />
+              <IconButton
+                label={dark ? "Light mode" : "Dark mode"}
+                onClick={() => theme(!dark)}
+              >
+                {dark ? <Sun /> : <Moon />}
+              </IconButton>
+            </div>
+          </header>
+          {page === "Council chat" && openTasks > 0 && (
+            <Pending
+              state={state}
+              open={() => show("audit")}
+              busy={busy}
+              today={today}
+            />
+          )}
+          <div className={page === "Council chat" ? "chat" : "standard center"}>
+            {content()}
+          </div>
+          {page === "Council chat" && isHome && (
+            <footer>
+              <button
+                className="text"
+                onClick={() => {
+                  sectionTo("Sources");
+                  navigate("Academy");
+                }}
+              >
+                <BookOpen />
+                Explore {data.readings.length} readings
+              </button>
+              Mentor perspectives are interpretations of published ideas.{" "}
+              {data.live
+                ? "AI can make mistakes."
+                : "Guide mode uses curated exercises."}
+            </footer>
+          )}
+        </main>
+        <div className="dock" role="navigation" aria-label="Quick navigation">
+          {dock.map((n) => {
+            const Icon = pages[n];
+            return (
+              <button
+                key={n}
+                aria-current={page === n ? "page" : undefined}
+                onClick={() => navigate(n)}
+              >
+                <Icon />
+                {n === "Council chat" ? "Council" : n}
+              </button>
+            );
+          })}
         </div>
-      )}
-    </div>
+        {modal && (
+          <Modal key={modal} close={close}>
+            {popup()}
+            {notice && <p role="status">{notice}</p>}
+          </Modal>
+        )}
+        {inspected && (
+          <Modal close={() => inspectNote(undefined)}>
+            <Inspector source={inspected} study={study} />
+          </Modal>
+        )}
+        {notice && !modal && (
+          <div className="toast" role="status">
+            {notice}
+          </div>
+        )}
+      </div>
+    </InspectSource.Provider>
   );
 }
 const root = createRoot(document.getElementById("root")!);

@@ -7,6 +7,7 @@ export type Reading = {
   locator: string;
   kind: string;
   anchor: string;
+  excerpt?: string;
   concept: string;
   tags: string;
   claim: string;
@@ -74,8 +75,14 @@ export type State = {
   lessons: string[];
   days: string[];
   memory: boolean;
+  welcome?: number;
+  target?: 5 | 15 | 30;
+  practice?: { date: string; id: string }[];
+  saved?: string[];
+  canvases?: import("./growth.ts").CanvasDoc[];
 };
 export type Question = {
+  challenge?: { turnId: string; slug: string };
   sourceId?: string;
   question: string;
   mode: Mode;

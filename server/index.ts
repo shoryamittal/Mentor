@@ -26,6 +26,7 @@ const date = z.iso.date(),
 const question = z
   .object({
     question: line,
+    challenge: z.object({ turnId: id, slug: slugSchema }).optional(),
     mode: z.enum(["Auto", "Direct", "Roundtable"]).default("Auto"),
     slug: slugSchema.optional(),
     sourceId: z.string().max(120).optional(),
@@ -145,6 +146,19 @@ export async function createApp(path: string, dev = false) {
       id: q.chatId,
       turns: [],
     };
+    if (
+      q.challenge &&
+      (q.mode !== "Roundtable" ||
+        !chat.turns.some(
+          (t) =>
+            t.id === q.challenge?.turnId &&
+            t.replies.length === 3 &&
+            t.replies.some((r) => r.slug === q.challenge?.slug),
+        ))
+    )
+      return res
+        .status(400)
+        .json({ error: "Choose an earlier roundtable response." });
     if (req.path.endsWith("/route"))
       return res.json(await route(q, chat.turns));
     const entry = state.memory

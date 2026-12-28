@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { slugSchema } from "./engine.ts";
 import type { State } from "../src/shared.ts";
+import { goals, tools, deck, validFields } from "../src/growth.ts";
+import profiles from "./canon.json" with { type: "json" };
+import { readings } from "./evidence.ts";
+const note = z.string().refine((id) => readings.some((r) => r.id === id));
 const date = z.iso.date(),
   id = z.uuid(),
   line = z.string().trim().min(1).max(4000);
@@ -29,6 +33,37 @@ export const change = z.discriminatedUnion("op", [
   z.object({ op: z.literal("learn"), slug: slugSchema }),
   z.object({ op: z.literal("daily"), date }),
   z.object({
+    op: z.literal("welcome"),
+    goal: z
+      .number()
+      .int()
+      .min(-1)
+      .max(goals.length - 1),
+    date,
+  }),
+  z.object({
+    op: z.literal("target"),
+    target: z.union([z.literal(5), z.literal(15), z.literal(30)]),
+  }),
+  z.object({ op: z.literal("practice"), date, id: note }),
+  z.object({ op: z.literal("save"), id: note, saved: z.boolean() }),
+  z.object({
+    op: z.literal("canvas"),
+    doc: z
+      .object({
+        id,
+        date,
+        title: line.max(120),
+        tool: z
+          .number()
+          .int()
+          .min(0)
+          .max(tools.length - 1),
+        fields: z.array(z.string().max(240)).max(12),
+      })
+      .refine((d) => validFields(d.tool, d.fields)),
+  }),
+  z.object({
     op: z.literal("profile"),
     name: line.max(48),
     memory: z.boolean(),
@@ -36,6 +71,47 @@ export const change = z.discriminatedUnion("op", [
 ]);
 export function applyChange(s: State, c: z.infer<typeof change>) {
   switch (c.op) {
+    case "welcome": {
+      if (s.welcome !== undefined) break;
+      s.welcome = c.goal;
+      const goal = goals[c.goal];
+      if (goal) {
+        applyChange(s, {
+          op: "add",
+          text: goal.action,
+          source: profiles.find((m) => m.slug === goal.team[0])!.name,
+          date: c.date,
+        });
+        applyChange(s, { op: "daily", date: c.date });
+      }
+      break;
+    }
+    case "target":
+      s.target = c.target;
+      break;
+    case "save":
+      s.saved = [
+        ...new Set([
+          ...(s.saved ?? []).filter((i) => i !== c.id),
+          ...(c.saved ? [c.id] : []),
+        ]),
+      ];
+      break;
+    case "practice": {
+      const events = (s.practice ??= []);
+      if (events.some((x) => x.date === c.date && x.id === c.id)) break;
+      if (!deck(profiles, readings, s, c.date).some((r) => r.id === c.id))
+        throw Error("Invalid card");
+      events.push({ date: c.date, id: c.id });
+      applyChange(s, { op: "daily", date: c.date });
+      break;
+    }
+    case "canvas":
+      s.canvases = [
+        c.doc,
+        ...(s.canvases ?? []).filter((x) => x.id !== c.doc.id),
+      ];
+      break;
     case "journal":
       s.entries = [c.entry, ...s.entries.filter((e) => e.id !== c.entry.id)];
       break;

@@ -12,7 +12,8 @@
     "action": "Describe the event without adjectives. Cross out one assumption about another person’s intention before you respond.",
     "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
     "probe": "Which part of your description is a judgment you added?",
-    "markers": "judg assum interpret story opinion fact impress critic perception"
+    "markers": "judg assum interpret story opinion fact impress critic perception",
+    "excerpt": "come only from the opinion which is within. The other is that all these"
   },
   {
     "id": "marcus-aurelius/duty-at-daybreak",
@@ -27,7 +28,8 @@
     "action": "Before opening your usual feeds, carry out one small duty that leaves someone else’s day easier.",
     "url": "https://classics.mit.edu/Antoninus/meditations.5.five.html",
     "probe": "Who depends on you to show up even if you would rather stay comfortable?",
-    "markers": "duty oblig depend service other responsib help"
+    "markers": "duty oblig depend service other responsib help",
+    "excerpt": "be present- I am rising to the work of a human being. Why then am I dissatisfied if I"
   },
   {
     "id": "marcus-aurelius/limits-of-control",
@@ -42,7 +44,8 @@
     "action": "Write the request you can make once, then choose a useful act that needs no reply.",
     "url": "https://classics.mit.edu/Antoninus/meditations.8.eight.html",
     "probe": "Whose decision are you trying to control?",
-    "markers": "control influence blame request power"
+    "markers": "control influence blame request power",
+    "excerpt": "or the gods? Both are foolish. Thou must blame nobody. For if thou canst, correct that"
   },
   {
     "id": "naval-ravikant/specific-knowledge",
@@ -57,7 +60,8 @@
     "action": "Ask two friends what they rely on you for. Compare their answers with what you research on your own time.",
     "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/find-and-build-specific-knowledge",
     "probe": "What have others always found hard that you learned for pleasure?",
-    "markers": "curios skill interest talent knowledge passion enjoy"
+    "markers": "curios skill interest talent knowledge passion enjoy",
+    "excerpt": "much more by pursuing your innate talents, your genuine curiosity, and your"
   },
   {
     "id": "naval-ravikant/permissionless-leverage",
@@ -72,7 +76,8 @@
     "action": "Take one repeated request and publish a reusable answer for its next three recipients.",
     "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/find-a-position-of-leverage",
     "probe": "What could you make once and use a hundred times?",
-    "markers": "reus repeat automat code tool publish replicat distribut leverage templat"
+    "markers": "reus repeat automat code tool publish replicat distribut leverage templat",
+    "excerpt": "the most powerful form of permissionless leverage. All you need is a computer—you"
   },
   {
     "id": "naval-ravikant/repeated-games",
@@ -87,7 +92,8 @@
     "action": "Choose a collaborator you would want for ten years and honor one small promise to them ahead of schedule.",
     "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/play-long-term-games-with-long-term-people",
     "probe": "Which partnership would still look attractive after a decade of repeated dealings?",
-    "markers": "repeat trust partner reputation relation long"
+    "markers": "repeat trust partner reputation relation long",
+    "excerpt": "of dollars. It’s because people trust them. They are trusted because the"
   },
   {
     "id": "james-clear/habit-stacking",
@@ -102,7 +108,8 @@
     "action": "Complete “After I ___, I will ___.” Put the tool for the new behavior beside the existing cue.",
     "url": "https://jamesclear.com/habit-stacking",
     "probe": "What reliable event could carry the new habit?",
-    "markers": "cue after before already routine trigger ritual"
+    "markers": "cue after before already routine trigger ritual",
+    "excerpt": "a new habit is to identify a current habit you already do each day and then stack"
   },
   {
     "id": "james-clear/identity-based-habits",
@@ -117,7 +124,8 @@
     "action": "Choose an identity and complete one action small enough to repeat tomorrow. Record it as evidence.",
     "url": "https://jamesclear.com/identity-based-habits",
     "probe": "What would count as one small vote for the person you want to become?",
-    "markers": "identity person vote belief evidence win become"
+    "markers": "identity person vote belief evidence win become",
+    "excerpt": "2. Prove it to yourself with small wins. First, decide who you want to be. This"
   },
   {
     "id": "james-clear/two-minute-rule",
@@ -132,7 +140,8 @@
     "action": "Set a timer for two minutes, complete just the opening move and give yourself permission to stop.",
     "url": "https://jamesclear.com/how-to-stop-procrastinating",
     "probe": "What is the two-minute entrance to this task?",
-    "markers": "two 2 minute first tiny small"
+    "markers": "two 2 minute first tiny small",
+    "excerpt": "a new habit, it should take less than two minutes to do.” You’ll find that nearly"
   },
   {
     "id": "warren-buffett/durable-advantage",
@@ -147,7 +156,8 @@
     "action": "Describe in one sentence why a well-funded competitor could still fail to take this business’s customers.",
     "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf",
     "probe": "What would a competitor have to spend years copying?",
-    "markers": "rival competit copy moat advantage defens barrier"
+    "markers": "rival competit copy moat advantage defens barrier",
+    "excerpt": "great business must have an enduring “moat” that protects excellent returns on"
   },
   {
     "id": "warren-buffett/capital-allocation",
@@ -162,7 +172,8 @@
     "action": "Imagine you had the remaining money in cash today. Write which project would earn it if you had no prior stake.",
     "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
     "probe": "Would you buy what you already own at today’s price?",
-    "markers": "invest capital cash cost buy today money"
+    "markers": "invest capital cash cost buy today money",
+    "excerpt": "much of BPL’s resources to a dying business, I quickly compounded the error. Indeed,"
   },
   {
     "id": "warren-buffett/correcting-mistakes",
@@ -177,7 +188,8 @@
     "action": "Identify a decision you now believe was wrong. Give a concrete correction an owner and a deadline.",
     "url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
     "probe": "What is the price of waiting to correct an error you already recognize?",
-    "markers": "delay error correct mistake postpon wait"
+    "markers": "delay error correct mistake postpon wait",
+    "excerpt": "hoped for. The cardinal sin is delaying the correction of mistakes or what Charlie"
   },
   {
     "id": "andrew-huberman/circadian-timing",
@@ -192,7 +204,8 @@
     "action": "Log your wake time and when you first get outdoors tomorrow. Never look directly at the sun.",
     "url": "https://www.hubermanlab.com/newsletter/toolkit-for-sleep",
     "probe": "Does your first outdoor light arrive at a consistent time?",
-    "markers": "outdoor light morning wake circadian"
+    "markers": "outdoor light morning wake circadian",
+    "excerpt": "to get better at sleeping: 1) View sunlight by going outside within 30-60 minutes of"
   },
   {
     "id": "andrew-huberman/reward-timing",
@@ -207,7 +220,8 @@
     "action": "Try one short work session without your usual extra reward and record whether starting felt different.",
     "url": "https://www.hubermanlab.com/newsletter/tools-to-manage-dopamine-and-improve-motivation-and-drive",
     "probe": "What happens when you remove the extra reward from the activity?",
-    "markers": "reward incentive pleasure motivat"
+    "markers": "reward incentive pleasure motivat",
+    "excerpt": "by: Use (Randomly) an Intermittent Reward Timing (RIRT) . This is the most"
   },
   {
     "id": "andrew-huberman/physiological-sigh",
@@ -222,7 +236,8 @@
     "action": "If comfortable, try one gentle breath with a small second inhale and an unforced longer exhale. Stop if uncomfortable.",
     "url": "https://www.hubermanlab.com/newsletter/breathwork-protocols-for-health-focus-stress",
     "probe": "Would a short breathing pause change how you approach the next minute?",
-    "markers": "exhal inhal breath sigh"
+    "markers": "exhal inhal breath sigh",
+    "excerpt": ". The Physiological Sigh Take 2 consecutive inhales through the nose: one big inhale,"
   },
   {
     "id": "alex-hormozi/the-value-equation",
@@ -237,7 +252,8 @@
     "action": "Ask three prospects to name the slowest or hardest part. Rewrite your offer around reducing that one cost.",
     "url": "https://www.acquisition.com/training/offers4",
     "probe": "Which cost would the buyer most like you to remove?",
-    "markers": "buyer client prospect customer offer purchas"
+    "markers": "buyer client prospect customer offer purchas",
+    "excerpt": "them increases value), while Time Delay and Effort and Sacrifice sit on the bottom"
   },
   {
     "id": "alex-hormozi/lead-magnets",
@@ -252,7 +268,8 @@
     "action": "Create a one-page diagnostic that delivers a result immediately. Offer it to five qualified prospects and count replies.",
     "url": "https://www.acquisition.com/training/leads3",
     "probe": "Which narrow problem could you fully solve before you ask for a sale?",
-    "markers": "lead customer prospect free narrow diagnostic"
+    "markers": "lead customer prospect free narrow diagnostic",
+    "excerpt": "build one? A lead magnet is a complete solution to a narrow problem, given away free"
   },
   {
     "id": "alex-hormozi/risk-reversal",
@@ -267,7 +284,8 @@
     "action": "Draft a plain-language guarantee, then cost the worst plausible refund month before using it.",
     "url": "https://www.acquisition.com/training/offers8",
     "probe": "Who bears the cost if your promise fails?",
-    "markers": "refund guarante buyer customer seller client purchas"
+    "markers": "refund guarante buyer customer seller client purchas",
+    "excerpt": "four guarantee categories: unconditional (no-questions-asked refunds), conditional"
   },
   {
     "id": "david-goggins/the-cookie-jar",
@@ -282,7 +300,8 @@
     "action": "Name one hard thing you finished and the exact action that got you through it. Repeat that action on a safe task today.",
     "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
     "probe": "What have you already survived that answers today’s doubt?",
-    "markers": "past recall previous remember overcame proof"
+    "markers": "past recall previous remember overcame proof",
+    "excerpt": "right hit, with the right proof of what you've done in the past, and you send that"
   },
   {
     "id": "david-goggins/repetition-under-friction",
@@ -297,7 +316,8 @@
     "action": "Close your notes and reconstruct one difficult idea from memory. Check the missing part and write it again.",
     "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
     "probe": "Which detail still disappears when you shut the book?",
-    "markers": "memory recall repeat retriev reconstruct writ"
+    "markers": "memory recall repeat retriev reconstruct writ",
+    "excerpt": "I got to go back again because repetition is what taught me everything. So you can"
   },
   {
     "id": "david-goggins/testing-a-perceived-limit",
@@ -312,7 +332,8 @@
     "action": "Pick one uncomfortable, safe conversation you keep avoiding. Write the first sentence and make the call.",
     "url": "https://davidgoggins.com/book/",
     "probe": "Where are you treating discomfort as a verdict on your ability?",
-    "markers": "discomfort uncomfortable limit effort challeng"
+    "markers": "discomfort uncomfortable limit effort challeng",
+    "excerpt": "Goggins calls this the 40% Rule, and his story illuminates a path that anyone"
   },
   {
     "id": "cal-newport/time-blocking",
@@ -327,7 +348,8 @@
     "action": "Block 30 minutes for a single output. Write where a displaced task will go when an interruption arrives.",
     "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/",
     "probe": "What deliverable is protected by your next block of time?",
-    "markers": "block uninterrupted output schedul calendar"
+    "markers": "block uninterrupted output schedul calendar",
+    "excerpt": "Every Minute of Your Work Day Time Blocking The image above shows my plan for a"
   },
   {
     "id": "cal-newport/shutdown-ritual",
@@ -342,7 +364,8 @@
     "action": "Before leaving work, capture every open loop, check tomorrow’s calendar and reserve a slot for the first task.",
     "url": "https://calnewport.com/drastically-reduce-stress-with-a-work-shutdown-ritual/",
     "probe": "Where will the unfinished work live after you close the laptop?",
-    "markers": "shutdown tomorrow capture list unfinished"
+    "markers": "shutdown tomorrow capture list unfinished",
+    "excerpt": "day. First, I make sure my master task lists are up to date. During the day I tend"
   },
   {
     "id": "cal-newport/slow-productivity",
@@ -357,7 +380,8 @@
     "action": "Choose a deliverable worth finishing. Pause one lower-value project and replace a status meeting with an update.",
     "url": "https://calnewport.com/slow/",
     "probe": "What deserves to move more slowly so something important can be finished?",
-    "markers": "fewer quality pause reduce workload deliverable commit protect"
+    "markers": "fewer quality pause reduce workload deliverable commit protect",
+    "excerpt": "broken. It pushes us to treat busyness as a proxy for useful effort, leading to"
   },
   {
     "id": "robert-greene/apprenticeship",
@@ -372,7 +396,8 @@
     "action": "Watch a skilled person revise a piece of work. Ask what they saw that you overlooked and reproduce the correction.",
     "url": "https://www.penguinrandomhouse.com/books/302099/mastery-by-robert-greene/",
     "probe": "Which correction can an expert see that a beginner misses?",
-    "markers": "expert mentor apprent practi feedback observ"
+    "markers": "expert mentor apprent practi feedback observ",
+    "excerpt": "you have chosen, submit to a rigorous apprenticeship, absorb the hidden knowledge"
   },
   {
     "id": "robert-greene/strategic-empathy",
@@ -387,7 +412,8 @@
     "action": "Write the other party’s desired outcome in their terms. Find one observable behavior that would test your reading.",
     "url": "https://www.penguinrandomhouse.com/books/317474/the-laws-of-human-nature-by-robert-greene/",
     "probe": "What does the other party need to protect in public?",
-    "markers": "motive incentive empathy other perspective"
+    "markers": "motive incentive empathy other perspective",
+    "excerpt": "master self-control, how to develop the empathy that leads to insight, how to look"
   },
   {
     "id": "robert-greene/life-s-task",
@@ -402,7 +428,8 @@
     "action": "List three things you pursued before recognition mattered. Schedule a short experiment around the one that still pulls you.",
     "url": "https://www.hubermanlab.com/episode/robert-greene-a-process-for-finding-achieving-your-unique-purpose",
     "probe": "What did you keep returning to before others told you what to value?",
-    "markers": "interest childhood early voice passion"
+    "markers": "interest childhood early voice passion",
+    "excerpt": "start hearing that more than your own voice, and as you get older, it gets worse and"
   },
   {
     "id": "jocko-willink/extreme-ownership",
@@ -417,7 +444,8 @@
     "action": "Name the instruction you left unclear, send the correction and confirm the team heard the same objective.",
     "url": "https://echelonfront.com/what-is-extreme-ownership/",
     "probe": "Which part of the failure could clearer leadership have prevented?",
-    "markers": "own responsib clarif instruction leader"
+    "markers": "own responsib clarif instruction leader",
+    "excerpt": "no one else to blame; you must own problems along with solutions; commit to lead up"
   },
   {
     "id": "jocko-willink/decentralized-command",
@@ -432,7 +460,8 @@
     "action": "Give one teammate the outcome, limits and escalation condition. Ask them to explain their plan before they act.",
     "url": "https://echelonfront.com/decentralized-command-gettysburg/",
     "probe": "Can the person closest to the work act without waiting for permission?",
-    "markers": "delegat autonom outcome decision mission empower"
+    "markers": "delegat autonom outcome decision mission empower",
+    "excerpt": "command means is that everybody leads. Everybody leads. Everybody understands"
   },
   {
     "id": "jocko-willink/prioritize-and-execute",
@@ -447,7 +476,8 @@
     "action": "Name the most dangerous unresolved issue, announce one priority and set a time to reassess.",
     "url": "https://echelonfront.com/what-is-extreme-ownership/",
     "probe": "Which problem makes every other one harder to solve?",
-    "markers": "priorit urgent first threat"
+    "markers": "priorit urgent first threat",
+    "excerpt": "chaos, and bottlenecks. Prioritize and Execute There’s only so much time and so"
   },
   {
     "id": "jordan-peterson/future-authoring",
@@ -462,7 +492,8 @@
     "action": "Describe an ordinary day three years from now, then choose one responsibility that day would require of you.",
     "url": "https://www.selfauthoring.com/future-authoring",
     "probe": "What would an ordinary day look like if this went well for three years?",
-    "markers": "future imagine goal year vision"
+    "markers": "future imagine goal year vision",
+    "excerpt": "sit down and write about their ideal future. They were asked to specifically describe"
   },
   {
     "id": "jordan-peterson/past-authoring",
@@ -477,7 +508,8 @@
     "action": "Pick a manageable memory. Separate what happened, what you concluded then and what you would do differently now.",
     "url": "https://www.selfauthoring.com/past-authoring",
     "probe": "How did one past event become a rule for the rest of your life?",
-    "markers": "past memor event earlier experience"
+    "markers": "past memor event earlier experience",
+    "excerpt": "you: Divide your life into seven different time periods or epochs. Identify the"
   },
   {
     "id": "jordan-peterson/voluntary-challenge",
@@ -492,7 +524,8 @@
     "action": "Choose a responsibility that feels slightly uncomfortable and define one small part you can carry honestly today.",
     "url": "https://www.hubermanlab.com/episode/dr-jordan-peterson-how-to-best-guide-your-life-decisions-path",
     "probe": "What difficulty can you choose without overwhelming yourself?",
-    "markers": "challenge comfort responsib voluntar uncomfort"
+    "markers": "challenge comfort responsib voluntar uncomfort",
+    "excerpt": "to the voice that calls you out of your zone of comfort, and you do that"
   },
   {
     "id": "carl-jung/projection",
@@ -507,7 +540,8 @@
     "action": "Describe the troubling behavior and your reaction separately. Ask where you might express a smaller version of that trait.",
     "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/the-shadow/",
     "probe": "Where might you recognize a trace of what bothers you in the other person?",
-    "markers": "project trait react mirror yourself"
+    "markers": "project trait react mirror yourself",
+    "excerpt": "scope of this introduction. The shadow and projection How is the shadow"
   },
   {
     "id": "carl-jung/persona",
@@ -522,7 +556,8 @@
     "action": "Notice one role you carry into private life. Ask a question where you would usually give an instruction.",
     "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/individuation/",
     "probe": "Which part of your public role has followed you home?",
-    "markers": "role persona mask identit"
+    "markers": "role persona mask identit",
+    "excerpt": "is in danger of becoming too identified with his persona e.g. the school teacher who"
   },
   {
     "id": "carl-jung/individuation",
@@ -537,7 +572,8 @@
     "action": "Name an expectation you place on someone close. Consider what it might look like to develop that capacity yourself.",
     "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/individuation/",
     "probe": "Which expectation are you asking someone else to live out for you?",
-    "markers": "expect project independe"
+    "markers": "expect project independe",
+    "excerpt": "and selfhood, one needs to withdraw the projections inherent in emotional ties to"
   },
   {
     "id": "nassim-taleb/avoiding-ruin",
@@ -552,7 +588,8 @@
     "action": "Name the event that would end future attempts. Redesign the trial so that event is excluded before weighing upside.",
     "url": "https://arxiv.org/abs/1410.5787",
     "probe": "What loss would leave you unable to try again?",
-    "markers": "ruin irreversible loss surviv risk bankrupt"
+    "markers": "ruin irreversible loss surviv risk bankrupt",
+    "excerpt": "and probabilistic structure of ruin problems, in which a system is at risk of total"
   },
   {
     "id": "nassim-taleb/sensitivity-to-shocks",
@@ -567,7 +604,8 @@
     "action": "Compare one ordinary disruption with a disruption twice as large. Check whether the damage more than doubles.",
     "url": "https://arxiv.org/abs/1208.1189",
     "probe": "Does doubling the shock more than double the harm?",
-    "markers": "shock double stress variab volatility"
+    "markers": "shock double stress variab volatility",
+    "excerpt": "and examine the link to nonlinear effects. We integrate model error (and"
   },
   {
     "id": "nassim-taleb/fat-tails",
@@ -582,7 +620,8 @@
     "action": "Remove the single largest observation, recompute the average and flag any conclusion that reverses.",
     "url": "https://arxiv.org/abs/1802.05495",
     "probe": "How much of your conclusion depends on the single largest observation?",
-    "markers": "outlier sample extreme data average"
+    "markers": "outlier sample extreme data average",
+    "excerpt": "others,1) it helps assess the sample size needed to establish a comparative $n$"
   },
   {
     "id": "chris-williamson/the-overthinking-loop",
@@ -597,7 +636,8 @@
     "action": "Pick one reversible decision you keep optimizing. Make it before listening to another opinion and note what you learn.",
     "url": "https://podscripts.co/podcasts/modern-wisdom/900-11-lessons-from-900-episodes-alex-hormozi-mark-manson-winston-churchill",
     "probe": "Is this advice useful for someone who already thinks too much?",
-    "markers": "overthink optimiz action hesitation decid"
+    "markers": "overthink optimiz action hesitation decid",
+    "excerpt": "with the wrong audience, the perennial perma-optimizers, then it creates a world"
   },
   {
     "id": "chris-williamson/comparison-groups",
@@ -612,7 +652,8 @@
     "action": "Replace one comparison with an online outlier with a comparison to your own work from last month.",
     "url": "https://podscripts.co/podcasts/modern-wisdom/589-14-lessons-from-5-years-of-modern-wisdom",
     "probe": "Who would you measure yourself against without a feed?",
-    "markers": "compar online social feed envy"
+    "markers": "compar online social feed envy",
+    "excerpt": "your expectations and envy through comparison. So you can imagine that you"
   },
   {
     "id": "chris-williamson/social-conditions",
@@ -627,7 +668,8 @@
     "action": "Think of a conversation in which you stopped performing. Invite that person for another and name what made it feel safe.",
     "url": "https://podscripts.co/podcasts/modern-wisdom/800-15-lessons-from-800-episodes",
     "probe": "Who makes it easier to behave like yourself?",
-    "markers": "friend trust people authentic accept"
+    "markers": "friend trust people authentic accept",
+    "excerpt": "make it feel safe for you to truly be yourself around them, the more confidence that"
   },
   {
     "id": "charlie-munger/inversion",
@@ -642,7 +684,8 @@
     "action": "List three ways to ensure this goes badly. Install one safeguard against the likeliest one.",
     "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
     "probe": "If you wanted this to fail, what would you do first?",
-    "markers": "fail avoid invert worst"
+    "markers": "fail avoid invert worst",
+    "excerpt": "First, I had long looked for insight by inversion in the intense manner counseled by"
   },
   {
     "id": "charlie-munger/incentive-bias",
@@ -657,7 +700,8 @@
     "action": "Write down what the current reward actually buys. Compare it with the behavior you say you want.",
     "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
     "probe": "What does the reward actually pay people to do?",
-    "markers": "reward incentive bonus pay"
+    "markers": "reward incentive bonus pay",
+    "excerpt": "the power of incentives is the Federal Express case. The integrity of the Federal"
   },
   {
     "id": "charlie-munger/social-proof",
@@ -672,7 +716,8 @@
     "action": "Set an independent limit before looking at another bid, valuation or vote. Record the evidence behind it.",
     "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
     "probe": "What would you have paid before hearing anyone else’s bid?",
-    "markers": "crowd price bid others social independent"
+    "markers": "crowd price bid others social independent",
+    "excerpt": "does much damage to man in open-outcry auctions. The “social proof” that we will"
   },
   {
     "id": "ray-dalio/facing-reality",
@@ -687,7 +732,8 @@
     "action": "Compare a written prediction with what happened and identify the observation you were most tempted to discount.",
     "url": "https://www.principles.com/principles-for-success/",
     "probe": "Where is the gap between your forecast and what happened?",
-    "markers": "predict expect gap reality actual evidence"
+    "markers": "predict expect gap reality actual evidence",
+    "excerpt": "To get what you want, you must confront reality, especially harsh reality. To get what"
   },
   {
     "id": "ray-dalio/systems-design",
@@ -702,7 +748,8 @@
     "action": "Sketch one input, the decision rule and its output. Change one rule and state which result should move.",
     "url": "https://www.principles.com/principles-for-success/",
     "probe": "Which part of the system keeps reproducing the problem?",
-    "markers": "system process input rule repeat"
+    "markers": "system process input rule repeat",
+    "excerpt": "you can go above yours and design it well. Once you understand that everything is"
   },
   {
     "id": "ray-dalio/radical-open-mindedness",
@@ -717,7 +764,8 @@
     "action": "Ask someone with a strong record in this area to identify the weakest assumption in your plan. Write their objection in terms they accept.",
     "url": "https://www.principles.com/principles-for-success/",
     "probe": "Who has the strongest case against your view?",
-    "markers": "disagree opposing challenge other view assumption"
+    "markers": "disagree opposing challenge other view assumption",
+    "excerpt": "Open-Minded\" There are so many dangerous risks and wonderful opportunities all around"
   },
   {
     "id": "viktor-frankl/freedom-within-constraints",
@@ -732,7 +780,8 @@
     "action": "Name one condition you cannot change today and one small response that would preserve your dignity, including asking for help.",
     "url": "https://www.viktorfrankl.org/logotherapy.html",
     "probe": "What freedom remains inside a condition you did not choose?",
-    "markers": "choice control choose freedom response"
+    "markers": "choice control choose freedom response",
+    "excerpt": "free to decide and capable of taking their stance towards internal (psychological)"
   },
   {
     "id": "viktor-frankl/situational-meaning",
@@ -747,7 +796,8 @@
     "action": "Name someone or something that needs your care this week. Choose one action that meets the actual need.",
     "url": "https://www.viktorfrankl.org/logotherapy.html",
     "probe": "What is this particular situation asking of you?",
-    "markers": "meaning care need moment respond"
+    "markers": "meaning care need moment respond",
+    "excerpt": "perceiving and realizing the meaning of the moment in each and every situation. In"
   },
   {
     "id": "viktor-frankl/discovering-meaning",
@@ -762,7 +812,8 @@
     "action": "Write one goal you inherited and one you freely choose. Identify whose wellbeing the second goal serves.",
     "url": "https://www.viktorfrankl.org/logotherapy.html",
     "probe": "Whose idea of a meaningful life are you pursuing?",
-    "markers": "meaning own purpose choose value"
+    "markers": "meaning own purpose choose value",
+    "excerpt": "however, they are not offered specific meanings. Rather, they are guided"
   },
   {
     "id": "seneca/time-as-property",
@@ -777,7 +828,8 @@
     "action": "Account for yesterday’s hours as carefully as expenses. Reclaim one unexamined commitment for a chosen use.",
     "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
     "probe": "Which demand on your time has escaped scrutiny?",
-    "markers": "time commitment hour calendar reclaim"
+    "markers": "time commitment hour calendar reclaim",
+    "excerpt": "we lose a great deal of it: life is long enough to carry out the most important"
   },
   {
     "id": "seneca/delay-before-judgment",
@@ -792,7 +844,8 @@
     "action": "Draft the response without sending it. Reread it after a walk and remove the line written only to wound.",
     "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
     "probe": "What will be easier to judge after the anger passes?",
-    "markers": "anger wait delay pause calm"
+    "markers": "anger wait delay pause calm",
+    "excerpt": "this conduct? XXIX. The greatest remedy for anger is delay: beg anger to grant"
   },
   {
     "id": "seneca/adversity-and-character",
@@ -807,7 +860,8 @@
     "action": "Identify one capacity a difficulty has already made you practice. Use it deliberately in one safe situation today.",
     "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
     "probe": "What capacity has this trial revealed that comfort could not?",
-    "markers": "adversity difficult challenge strength trial"
+    "markers": "adversity difficult challenge strength trial",
+    "excerpt": "without meeting an antagonist: no one will know your powers, not even you yourself."
   },
   {
     "id": "richard-feynman/explanatory-compression",
@@ -822,7 +876,8 @@
     "action": "Write a one-sentence mechanism in ordinary language. Use it to predict one thing a beginner could check.",
     "url": "https://www.feynmanlectures.caltech.edu/I_01.html",
     "probe": "How much can you explain with one simple mechanism?",
-    "markers": "explain simple predict example mechanism"
+    "markers": "explain simple predict example mechanism",
+    "excerpt": "statement would contain the most information in the fewest words? I believe it is"
   },
   {
     "id": "richard-feynman/intellectual-honesty",
@@ -837,7 +892,8 @@
     "action": "Write the strongest observation against your favorite explanation. Show it alongside the supporting evidence.",
     "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
     "probe": "What could you show a skeptic that might prove you wrong?",
-    "markers": "evidence disprov wrong bias against"
+    "markers": "evidence disprov wrong bias against",
+    "excerpt": "that you think might make it invalid—not only what you think is right about"
   },
   {
     "id": "richard-feynman/replicating-a-baseline",
@@ -852,7 +908,8 @@
     "action": "Reproduce the old result with today’s setup, then change just one condition. Record both outcomes.",
     "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
     "probe": "Can you reproduce the old result before you change anything?",
-    "markers": "replicat repeat original baseline control"
+    "markers": "replicat repeat original baseline control",
+    "excerpt": "that it was necessary first to repeat in her laboratory the experiment of the other"
   },
   {
     "id": "peter-attia/backcasting-healthspan",
@@ -867,7 +924,8 @@
     "action": "List three everyday movements you would value at age 85. Note one that is already becoming harder.",
     "url": "https://peterattiamd.com/how-to-train-for-the-centenarian-decathlon/",
     "probe": "What ability do you want to keep in your last decade?",
-    "markers": "age future abil movement activit"
+    "markers": "age future abil movement activit",
+    "excerpt": "that? Came up with this idea of backcasting (instead of forecasting) what I"
   },
   {
     "id": "peter-attia/strength-and-function",
@@ -882,7 +940,8 @@
     "action": "Choose a familiar daily task and log how easily you perform it. Discuss any unexpected loss of function with a clinician.",
     "url": "https://peterattiamd.com/why-do-we-lose-muscle-strength-with-age/",
     "probe": "Could function change even if muscle size stayed the same?",
-    "markers": "strength muscle function"
+    "markers": "strength muscle function",
+    "excerpt": "fibers. The reduced density of neural connections to muscle fibers equates to reduced"
   },
   {
     "id": "peter-attia/long-horizon-prevention",
@@ -897,7 +956,8 @@
     "action": "Write down your known family history and one question about long-term risk for your next appointment.",
     "url": "https://peterattiamd.com/early-risk-assessment-markers-to-delay-cardiovascular-disease/",
     "probe": "What would you want your clinician to know years in advance?",
-    "markers": "cardio heart family doctor clinician screen prevent"
+    "markers": "cardio heart family doctor clinician screen prevent",
+    "excerpt": "disease Identifying risk decades before disease manifests by Peter Attia March"
   },
   {
     "id": "elon-musk/first-principles",
@@ -912,7 +972,8 @@
     "action": "Name the minimum capability the device must deliver. Estimate its physical inputs and sketch a prototype that tests the largest assumption.",
     "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
     "probe": "What would the design require if we started from the physical constraint?",
-    "markers": "physical input design requirement physics prototype"
+    "markers": "physical input design requirement physics prototype",
+    "excerpt": "in the forearm. And all the actuators are designed from scratch, from physics first"
   },
   {
     "id": "elon-musk/capacity-from-replacement-rates",
@@ -927,7 +988,8 @@
     "action": "Divide the installed fleet by average service life to estimate annual replacements. Add expected net fleet growth, then compare demand with measured output per shift times available shifts.",
     "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
     "probe": "Can the factory cover replacement demand and planned fleet growth at its measured output per shift?",
-    "markers": "replacement replac capacity demand output annual"
+    "markers": "replacement replac capacity demand output annual",
+    "excerpt": "which makes sense because the life of a vehicle is about 20 years. So, at steady"
   },
   {
     "id": "elon-musk/engineering-uncertainty",
@@ -942,7 +1004,8 @@
     "action": "Attach a plausible error range to your key estimate. Specify a measurement that would force a design change.",
     "url": "https://lexfridman.com/elon-musk-4-transcript/",
     "probe": "How wrong can the estimate be before the design fails?",
-    "markers": "uncertain error estimat range accuracy"
+    "markers": "uncertain error estimat range accuracy",
+    "excerpt": "about the answers with acknowledged error. So that there was always, you don’t"
   },
   {
     "id": "bill-gates/measurement-loops",
@@ -957,7 +1020,8 @@
     "action": "Define a baseline that matters to the people using the product. Run one change and compare the result against that baseline.",
     "url": "https://www.gatesfoundation.org/stories/annual-letter-2013",
     "probe": "Which measurable result would justify expanding the program?",
-    "markers": "measur outcome baseline metric result"
+    "markers": "measur outcome baseline metric result",
+    "excerpt": "a larger lesson: Without feedback from precise measurement, Rosen writes,"
   },
   {
     "id": "bill-gates/improving-instruction",
@@ -972,7 +1036,8 @@
     "action": "Ask one teacher to name a lesson that regularly stalls. Observe a single attempt and offer one specific change to test next time.",
     "url": "https://www.gatesfoundation.org/stories/annual-letter-2012",
     "probe": "What feedback would help a teacher improve this exact lesson?",
-    "markers": "teacher school class student lesson teaching"
+    "markers": "teacher school class student lesson teaching",
+    "excerpt": "system includes hiring; giving specific feedback; helping employees improve;"
   },
   {
     "id": "bill-gates/testing-development-narratives",
@@ -987,7 +1052,8 @@
     "action": "Choose a development claim. Compare the same outcome in two periods and check who the average might conceal.",
     "url": "https://www.gatesfoundation.org/stories/annual-letter-2014",
     "probe": "What do the same indicators show a generation apart?",
-    "markers": "trend development country countries progress poverty"
+    "markers": "trend development country countries progress poverty",
+    "excerpt": "Myth One: Poor Countries Are Doomed to Stay Poor by Bill Gates I’ve heard this myth"
   },
   {
     "id": "jensen-huang/developer-productivity",
@@ -1002,7 +1068,8 @@
     "action": "Benchmark the time from a changed idea to a verified result. Measure setup and debugging alongside execution.",
     "url": "https://blogs.nvidia.com/blog/accelerating-ai-artificial-intelligence-gpus/",
     "probe": "How long does a developer wait between an idea and a verified result?",
-    "markers": "developer debug program setup comput iteration"
+    "markers": "developer debug program setup comput iteration",
+    "excerpt": "are paramount. The programmability and richness of NVIDIA’s CUDA platform"
   },
   {
     "id": "jensen-huang/building-an-installed-base",
@@ -1017,7 +1084,8 @@
     "action": "Identify a distribution channel you already own. Estimate the cost per new active builder if you include the capability by default.",
     "url": "https://lexfridman.com/jensen-huang-transcript/",
     "probe": "What could put this capability in developers’ hands before a market exists?",
-    "markers": "developer ecosystem distribution adoption platform"
+    "markers": "developer ecosystem distribution adoption platform",
+    "excerpt": "by step by step we… Well, the putting CUDA on GeForce, that was a strategic decision"
   },
   {
     "id": "jensen-huang/design-from-the-workload",
@@ -1032,7 +1100,8 @@
     "action": "Specify one customer workload and an acceptable interruption budget. Trace the most likely failure through the stack before buying hardware.",
     "url": "https://lexfridman.com/jensen-huang-transcript/",
     "probe": "What does the customer lose when the slowest part of the system fails?",
-    "markers": "customer workload bottleneck latency cluster cost availability"
+    "markers": "customer workload bottleneck latency cluster cost availability",
+    "excerpt": "with the end customer. The end customer puts requirements on the data centers that"
   },
   {
     "id": "marcus-aurelius/working-with-difficult-people",
@@ -1047,7 +1116,8 @@
     "action": "Before a tense meeting, name one thing you can only accomplish together. Open the meeting with it.",
     "url": "https://classics.mit.edu/Antoninus/meditations.2.two.html",
     "probe": "Which part of the work still needs both of you?",
-    "markers": "together coopera shared both common"
+    "markers": "together coopera shared both common",
+    "excerpt": "nor hate him, For we are made for co-operation, like feet, like hands, like"
   },
   {
     "id": "naval-ravikant/attention-to-the-present",
@@ -1062,7 +1132,8 @@
     "action": "On a short walk, notice when you start rehearsing a future conversation. Return to one detail in front of you.",
     "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/happiness-requires-presence",
     "probe": "What are you missing while you mentally rehearse the next outcome?",
-    "markers": "present now attention notice moment"
+    "markers": "present now attention notice moment",
+    "excerpt": "on the present. The rest is planning the future or regretting the past. This keeps"
   },
   {
     "id": "james-clear/deciding-in-advance",
@@ -1077,7 +1148,8 @@
     "action": "Pick tomorrow’s first task and leave its materials ready before bed.",
     "url": "https://jamesclear.com/willpower-decision-fatigue",
     "probe": "Which daily choice could you settle tonight?",
-    "markers": "choice decid decision plan prepar tomorrow"
+    "markers": "choice decid decision plan prepar tomorrow",
+    "excerpt": "Fatigue and Boost Willpower 1. Plan daily decisions the night before. There will"
   },
   {
     "id": "warren-buffett/the-economics-of-float",
@@ -1092,7 +1164,8 @@
     "action": "On a cash-flow sketch, distinguish money you own from money you hold temporarily for others. Mark when each obligation falls due.",
     "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
     "probe": "How much of the apparent cash balance is owed to someone else?",
-    "markers": "cash float owe obligat claim"
+    "markers": "cash float owe obligat claim",
+    "excerpt": "makes 12 years in a row – and increased its float. During that 12-year stretch, our"
   },
   {
     "id": "andrew-huberman/working-memory",
@@ -1107,7 +1180,8 @@
     "action": "Before switching tasks, leave a one-line record of the last decision and the next operation. Check what you can resume from that line.",
     "url": "https://www.hubermanlab.com/newsletter/improve-working-memory-attention",
     "probe": "What do you have to hold in mind at the same time?",
-    "markers": "memory attention hold task focus"
+    "markers": "memory attention hold task focus",
+    "excerpt": "memory — where you keep a limited amount of information “in mind” so you can"
   },
   {
     "id": "alex-hormozi/choosing-a-market",
@@ -1122,7 +1196,8 @@
     "action": "Compare two groups of buyers on those four criteria. Find a real customer to test the rating you are least sure of.",
     "url": "https://www.acquisition.com/training/offers2",
     "probe": "Which buyers have an urgent problem, a budget and a way for you to reach them?",
-    "markers": "buyer market customer demand budget niche"
+    "markers": "buyer market customer demand budget niche",
+    "excerpt": "urgent pain, purchasing power, ease of targeting, and positive growth. Then choose a"
   },
   {
     "id": "david-goggins/reconstructing-a-page",
@@ -1137,7 +1212,8 @@
     "action": "Choose a tough page. Close the book, rebuild its layout from memory and check which details you left out.",
     "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
     "probe": "Which part of the page disappears when you shut the book?",
-    "markers": "page recall writ note memory book"
+    "markers": "page recall writ note memory book",
+    "excerpt": "it down in a way that I'm memorizing page 69. So I'm writing it down. So then"
   },
   {
     "id": "cal-newport/training-concentration",
@@ -1152,7 +1228,8 @@
     "action": "Time one uninterrupted reading session. On the next attempt, try one extra minute before checking messages.",
     "url": "https://calnewport.com/on-the-value-of-hard-focus/",
     "probe": "When does your attention first start looking for a way out?",
-    "markers": "focus distract attention minute concentrat"
+    "markers": "focus distract attention minute concentrat",
+    "excerpt": "She has no training in keeping her concentration locked even after resistance"
   },
   {
     "id": "robert-greene/developing-mastery",
@@ -1167,7 +1244,8 @@
     "action": "Choose a skill that looks effortless in an expert. Identify one visible operation and reproduce it slowly.",
     "url": "https://powerseductionandwar.com/hidden-powers-my-next-book-mastery-part-1/",
     "probe": "What are you calling talent that you could break down into operations?",
-    "markers": "skill talent practic step operation"
+    "markers": "skill talent practic step operation",
+    "excerpt": "genius. I make the case that mastery is a latent power within us all, the gift of"
   },
   {
     "id": "jocko-willink/tactical-detachment",
@@ -1182,7 +1260,8 @@
     "action": "Relax your hands and step back before you reply. Repeat the concern you heard and check it with the speaker.",
     "url": "https://www.hubermanlab.com/episode/jocko-willink-how-to-become-resilient-forge-your-identity-and-lead-others",
     "probe": "What can you hear once you stop defending your position?",
-    "markers": "listen step hear defen perspective pause"
+    "markers": "listen step hear defen perspective pause",
+    "excerpt": "perspective a little bit more, changes my visual perspective, just by changing the"
   },
   {
     "id": "jordan-peterson/aim-directs-attention",
@@ -1197,7 +1276,8 @@
     "action": "Write down what you want to improve. Revisit yesterday’s calendar and circle one opportunity you overlooked.",
     "url": "https://www.hubermanlab.com/episode/dr-jordan-peterson-how-to-best-guide-your-life-decisions-path",
     "probe": "If that aim guided your attention, what would you notice today?",
-    "markers": "aim attention notice opportunit"
+    "markers": "aim attention notice opportunit",
+    "excerpt": "get anywhere, right? So if you aim upward to the best of your ability, then the"
   },
   {
     "id": "carl-jung/word-associations",
@@ -1212,7 +1292,8 @@
     "action": "Choose three words from your question and write the first association for each. Treat the result as a question, never a diagnosis.",
     "url": "https://www.gutenberg.org/cache/epub/48225/pg48225-images.html",
     "probe": "What unexpected memory, if any, came with that word?",
-    "markers": "word associat memor reaction"
+    "markers": "word associat memor reaction",
+    "excerpt": "quite otherwise. [96] I.— An Example of a Normal Reaction Type. Stimulus word."
   },
   {
     "id": "nassim-taleb/skin-in-the-game",
@@ -1227,7 +1308,8 @@
     "action": "List who benefits from the decision and who bears a failure. Give the decision maker a concrete share of the repair work.",
     "url": "https://arxiv.org/abs/1308.0958",
     "probe": "Who can walk away with the upside while others face the damage?",
-    "markers": "risk harm downside damage bear cost"
+    "markers": "risk harm downside damage bear cost",
+    "excerpt": "should be required to be exposed to some damage, regardless of context. While"
   },
   {
     "id": "chris-williamson/busyness-as-avoidance",
@@ -1242,7 +1324,8 @@
     "action": "Protect fifteen unfilled minutes. Notice what concern surfaces before you reach for another job.",
     "url": "https://podscripts.co/podcasts/modern-wisdom/999-21-lessons-from-999-episodes-naval-ravikant-roger-federer-vincent-van-gogh",
     "probe": "What issue returns when you stop filling every gap with work?",
-    "markers": "busyness busy avoid work gap time"
+    "markers": "busyness busy avoid work gap time",
+    "excerpt": "So eventually you realize that chaotic busyness is not your highest calling in life"
   },
   {
     "id": "charlie-munger/subsidiary-autonomy",
@@ -1257,7 +1340,8 @@
     "action": "Move one recurring decision to the team closest to the work. Specify what still warrants an escalation.",
     "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
     "probe": "What decision could a local manager make without asking headquarters?",
-    "markers": "local team manager delegat autonom decision"
+    "markers": "local team manager delegat autonom decision",
+    "excerpt": "whose CEOs would operate with very extreme autonomy. (3) There would be almost"
   },
   {
     "id": "ray-dalio/debt-service-pressure",
@@ -1272,7 +1356,8 @@
     "action": "Draw the monthly inflows and required payments of a hypothetical business. Recalculate its remaining room after a revenue drop.",
     "url": "https://podscripts.co/podcasts/modern-wisdom/976-ray-dalio-the-changing-world-order-how-countries-go-broke",
     "probe": "What spending gets crowded out when payments grow faster than income?",
-    "markers": "debt payment income spend"
+    "markers": "debt payment income spend",
+    "excerpt": "rises relative to your income, debt service payments rise relative to your 08:51"
   },
   {
     "id": "viktor-frankl/will-to-meaning",
@@ -1287,7 +1372,8 @@
     "action": "Name one purpose you still care about on a day without praise. Give it ten minutes of undivided effort.",
     "url": "https://www.viktorfrankl.org/logotherapy.html",
     "probe": "What would remain worth doing if you received no recognition?",
-    "markers": "purpose meaning worth motivat care"
+    "markers": "purpose meaning worth motivat care",
+    "excerpt": "for meaning is seen as the primary motivation of humans. When a person cannot"
   },
   {
     "id": "seneca/intention-behind-a-gift",
@@ -1302,7 +1388,8 @@
     "action": "Recall a small favor. Thank the giver for the care or effort that made it possible.",
     "url": "https://www.gutenberg.org/cache/epub/3794/pg3794-images.html",
     "probe": "What intention made the gesture meaningful to you?",
-    "markers": "gift giv intent care favor kind"
+    "markers": "gift giv intent care favor kind",
+    "excerpt": "is done or given, but in the mind of the doer or giver. How great the distinction"
   },
   {
     "id": "richard-feynman/inferring-rules-from-observations",
@@ -1317,7 +1404,8 @@
     "action": "Watch a process three times. Write a rule that fits all three observations and predict the next move before watching it.",
     "url": "https://www.feynmanlectures.caltech.edu/I_02.html",
     "probe": "Which next move would force you to revise your proposed rule?",
-    "markers": "rule observ predict move"
+    "markers": "rule observ predict move",
+    "excerpt": "is something like a great chess game being played by the gods, and we are"
   },
   {
     "id": "peter-attia/checking-study-populations",
@@ -1332,7 +1420,8 @@
     "action": "Find the sample description of a health study you are considering. Ask a clinician which differences might matter in your situation.",
     "url": "https://peterattiamd.com/sleep-loss-and-next-day-hunger/",
     "probe": "Who was actually studied, and who was left out?",
-    "markers": "sample stud participant population trial"
+    "markers": "sample stud participant population trial",
+    "excerpt": "hormones among fifteen healthy, normal weight, young males (mean"
   },
   {
     "id": "elon-musk/matching-supply-to-peaks",
@@ -1347,7 +1436,8 @@
     "action": "Plot demand and supply hour by hour on the busiest day. Identify the largest shortfall and a possible buffer.",
     "url": "https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf",
     "probe": "Which hour breaks a design that looks adequate on a daily average?",
-    "markers": "peak supply demand hour storage"
+    "markers": "peak supply demand hour storage",
+    "excerpt": "resources that satisfies hourly electricity demand. Electricity Demand Forecast"
   },
   {
     "id": "bill-gates/sharing-what-failed",
@@ -1362,7 +1452,8 @@
     "action": "Write a short public lesson from an unsuccessful test. Include what changed, the observed result and what you would try next, leaving out private details.",
     "url": "https://www.gatesfoundation.org/stories/bill-gates-harvard-commencement",
     "probe": "What should another team learn from the part that failed?",
-    "markers": "fail share learn result test"
+    "markers": "fail share learn result test",
+    "excerpt": "the impact of your work and share your successes and failures so that others learn"
   },
   {
     "id": "jensen-huang/physical-constraints-on-ai",
@@ -1377,7 +1468,8 @@
     "action": "Trace a single request down to the machines and power it consumes. Identify which resource limits the next doubling of usage.",
     "url": "https://blogs.nvidia.com/blog/ai-5-layer-cake/",
     "probe": "What hardware or power constraint appears first as usage grows?",
-    "markers": "hardware power energy constraint resource"
+    "markers": "hardware power energy constraint resource",
+    "excerpt": "and the internet. AI runs on real hardware, real energy and real economics. It takes"
   },
   {
     "slug": "marcus-aurelius",
@@ -1392,7 +1484,8 @@
     "claim": "Marcus makes room for correction when the reason for changing one’s mind is grounded in what is right, even under social pressure.",
     "action": "Write one piece of evidence that would change your view. Ask your critic whether they have it.",
     "probe": "What reason could change your mind if no one were watching?",
-    "markers": "evidence reason view opin chang"
+    "markers": "evidence reason view opin chang",
+    "excerpt": "the use of men; the other, to change thy opinion, if there is any one at hand who"
   },
   {
     "slug": "naval-ravikant",
@@ -1407,7 +1500,8 @@
     "claim": "Ravikant accepts that people have desires and argues for choosing a few deliberately. An ambition absorbed from others can become an unnecessary source of dissatisfaction.",
     "action": "List three things you want. Circle the one you would still pursue if you could never announce it.",
     "probe": "Which desire did you choose, and which did you inherit?",
-    "markers": "desir want choos ambit inherit"
+    "markers": "desir want choos ambit inherit",
+    "excerpt": "don’t have too many . Don’t pick them up unconsciously. Don’t pick them up"
   },
   {
     "slug": "james-clear",
@@ -1422,7 +1516,8 @@
     "claim": "Clear describes how arranging your surroundings can change what you notice and do without a fresh decision every time.",
     "action": "Place the object needed for a helpful behavior in the path of your usual routine. Move a competing cue out of sight.",
     "probe": "What is the easiest behavior your room currently invites?",
-    "markers": "cue place move visib habit environ"
+    "markers": "cue place move visib habit environ",
+    "excerpt": "past. The simple truth is our environment often shapes our behavior. Many readers are"
   },
   {
     "slug": "warren-buffett",
@@ -1437,7 +1532,8 @@
     "claim": "Buffett argues that repurchases benefit continuing owners only at an appropriate discount to intrinsic value. Spare cash alone cannot settle the decision.",
     "action": "For a fictional company, estimate what one share represents before and after a repurchase. Repeat at a higher price.",
     "probe": "At which price would the remaining owners lose value?",
-    "markers": "share valu price buyback repurchas"
+    "markers": "share valu price buyback repurchas",
+    "excerpt": "are hurt unless shares are purchased below intrinsic value. The first law of"
   },
   {
     "slug": "andrew-huberman",
@@ -1452,7 +1548,8 @@
     "claim": "Huberman connects where we direct our gaze with what receives mental attention. The exercise is a way to observe that connection in everyday work.",
     "action": "Hide the windows unrelated to one task. Notice how often your eyes leave the working area in the next few minutes.",
     "probe": "Which competing object keeps pulling your eyes away?",
-    "markers": "visual eye screen gaze window attention"
+    "markers": "visual eye screen gaze window attention",
+    "excerpt": "The key principle here is that mental focus follows visual focus. We are all familiar"
   },
   {
     "slug": "alex-hormozi",
@@ -1467,7 +1564,8 @@
     "claim": "Hormozi treats consistent referrals as one signal that a product is ready for more advertising.",
     "action": "Review the last five introductions from customers. Ask what result made each customer willing to recommend you.",
     "probe": "What outcome makes a buyer put their reputation behind a referral?",
-    "markers": "refer recommend buyer product customer"
+    "markers": "refer recommend buyer product customer",
+    "excerpt": "4 Product is strong enough for consistent referrals Upgrade your product, then resume"
   },
   {
     "slug": "david-goggins",
@@ -1482,7 +1580,8 @@
     "claim": "Goggins describes using his reflection as a prompt for confronting where his behavior needed to change.",
     "action": "Write a promise you made to yourself and a factual record of yesterday’s behavior. Choose one small action to close the gap without insulting yourself.",
     "probe": "Which promise is missing from yesterday’s actions?",
-    "markers": "promis action yesterday behav accountab"
+    "markers": "promis action yesterday behav accountab",
+    "excerpt": "thing for me, it’s called the accountability mirror. So I talked about my childhood,"
   },
   {
     "slug": "cal-newport",
@@ -1497,7 +1596,8 @@
     "claim": "Newport draws on Sophie Leroy’s research to explain why a previous task can keep occupying attention after a switch.",
     "action": "Before interrupting a difficult task, write its next move. When you resume, note how long it takes to recover the thread.",
     "probe": "What are you still thinking about from the task you just left?",
-    "markers": "switch task attent interrupt previous"
+    "markers": "switch task attent interrupt previous",
+    "excerpt": "worker should know about: attention residue . The Most Important Theory You’re"
   },
   {
     "slug": "robert-greene",
@@ -1512,7 +1612,8 @@
     "claim": "Greene identifies the demand for immediate gratification as an obstacle to self-command.",
     "action": "Name what you expect to gain by forcing a decision today. Compare that with one useful fact you could learn by waiting.",
     "probe": "Whose timetable are you following when you rush?",
-    "markers": "wait rush timing decision impatient"
+    "markers": "wait rush timing decision impatient",
+    "excerpt": "Top on the list is impatience, your need for immediate gratification. Other emotions"
   },
   {
     "slug": "jocko-willink",
@@ -1527,7 +1628,8 @@
     "claim": "Willink describes building a relationship through smaller conversations so disagreement can lead toward a solution.",
     "action": "Before giving difficult feedback, discuss a shared problem that feels less charged. Ask how the other person sees it.",
     "probe": "What would make this person willing to hear a difficult observation from you?",
-    "markers": "hear feedback relationship trust discuss"
+    "markers": "hear feedback relationship trust discuss",
+    "excerpt": "problem that I have. And then eventually that builds our relationship to a point"
   },
   {
     "slug": "jordan-peterson",
@@ -1542,7 +1644,8 @@
     "claim": "Peterson describes listening for changes in audience attention while speaking and adjusting to what he observes.",
     "action": "Rehearse a short explanation with a listener. Ask where they stopped following. Rewrite just that transition.",
     "probe": "Where did you lose your listener, and what changed at that moment?",
-    "markers": "listen audien speak attent explain"
+    "markers": "listen audien speak attent explain",
+    "excerpt": "you know this, is you want to listen to the audience, you want to stay in that zone"
   },
   {
     "slug": "carl-jung",
@@ -1557,7 +1660,8 @@
     "claim": "In a case discussion Jung considers more than one explanation for withdrawal, including ordinary development and conflict. This historical example cannot diagnose anyone.",
     "action": "Write two possible explanations for a change you have noticed in yourself. Describe an observation that might distinguish them.",
     "probe": "Which explanation have you accepted without testing an alternative?",
-    "markers": "explan alternative observ withdraw conflict"
+    "markers": "explan alternative observ withdraw conflict",
+    "excerpt": "activity. What is the origin of this introversion ? Is it a psychological"
   },
   {
     "slug": "nassim-taleb",
@@ -1572,7 +1676,8 @@
     "claim": "The paper connects a benefit from variability to the local shape of the response. The same average input can produce different average outcomes.",
     "action": "Use a hypothetical rewards table to compare two equal inputs with one smaller and one larger input of the same total. Compare the average outcomes.",
     "probe": "Does spreading the inputs out help or hurt at this point on the curve?",
-    "markers": "convex input average outcome vari"
+    "markers": "convex input average outcome vari",
+    "excerpt": "property for local beneficial convex responses and the generalization of"
   },
   {
     "slug": "chris-williamson",
@@ -1587,7 +1692,8 @@
     "claim": "Williamson considers how personal change disrupts expectations on both sides of a friendship.",
     "action": "Describe one routine your friend may miss. Suggest a way to preserve the connection that fits your changed priorities.",
     "probe": "What might your change feel like from your friend’s side?",
-    "markers": "friend change relationship connect"
+    "markers": "friend change relationship connect",
+    "excerpt": "from Gwinda Bogle. So the lonely chapter has another perspective to it, which is,"
   },
   {
     "slug": "charlie-munger",
@@ -1602,7 +1708,8 @@
     "claim": "Munger describes how readily people return both favors and slights. The impulse can bias judgment about an unrelated decision.",
     "action": "Compare two proposals without their authors’ names. Check whether a recent favor would change your ranking.",
     "probe": "What would you decide if you owed this person nothing?",
-    "markers": "favor owe decision propos recip"
+    "markers": "favor owe decision propos recip",
+    "excerpt": "tendency of humans to reciprocate both favors and disfavors has long been"
   },
   {
     "slug": "ray-dalio",
@@ -1617,7 +1724,8 @@
     "claim": "Dalio describes weighing a view by demonstrated expertise in the particular question. An expert-weighted vote can disagree with a head count.",
     "action": "Record a team’s prediction before the meeting. Compare the majority view with the view of people who have been accurate on similar calls.",
     "probe": "Whose track record is relevant to this particular decision?",
-    "markers": "record expert vote predict accur"
+    "markers": "record expert vote predict accur",
+    "excerpt": "to give them and to weigh our decisions based on people’s merits. We call"
   },
   {
     "slug": "viktor-frankl",
@@ -1632,7 +1740,8 @@
     "claim": "Frankl recounts how thinking of his wife sustained a connection to meaning even when he could do nothing to change their separation.",
     "action": "If it feels helpful, recall something a loved person taught you. Choose a small way to embody it today.",
     "probe": "Which quality of someone you love would you like to carry into today?",
-    "markers": "love connect memor person quality"
+    "markers": "love connect memor person quality",
+    "excerpt": "thinkers. The truth — that love is the ultimate and the highest goal to which man"
   },
   {
     "slug": "seneca",
@@ -1647,7 +1756,8 @@
     "claim": "Seneca values noticing a need soon enough to spare someone the difficulty of asking for help.",
     "action": "Offer one specific, low-pressure form of help. Leave the other person free to decline it.",
     "probe": "What task could you offer to take off someone’s hands?",
-    "markers": "help offer ask burden support"
+    "markers": "help offer ask burden support",
+    "excerpt": "asking; you may be sure that a benefit which comes unasked will be delightful and will"
   },
   {
     "slug": "richard-feynman",
@@ -1662,7 +1772,8 @@
     "claim": "Feynman distinguishes the hints that observations give us from the imaginative leap of proposing a law that can be tested.",
     "action": "Invent two explanations for the same surprising observation. Design a test where their predictions differ.",
     "probe": "What could you observe that your favorite explanation cannot accommodate?",
-    "markers": "test predict obser explan hypoth"
+    "markers": "test predict obser explan hypoth",
+    "excerpt": "us hints. But also needed is imagination to create from these hints the great"
   },
   {
     "slug": "peter-attia",
@@ -1677,7 +1788,8 @@
     "claim": "Attia contrasts his responses to two patients and questions why his assumptions changed how much compassion he showed.",
     "action": "Rewrite a judgment about a health struggle as a respectful question. Discuss the uncertainty with a clinician if it affects care.",
     "probe": "What assumption about responsibility is affecting the compassion you show?",
-    "markers": "assum empath judg patient compas"
+    "markers": "assum empath judg patient compas",
+    "excerpt": "woman on that night with the same empathy and compassion I’d shown the 27-year-old"
   },
   {
     "slug": "elon-musk",
@@ -1692,7 +1804,8 @@
     "claim": "Musk describes budgeting for several early launch attempts at SpaceX. The story illustrates how capital limits the number of chances to learn.",
     "action": "Separate the cost of one trial from the cost of staying in business between trials. Work out how many failed attempts your current budget can cover.",
     "probe": "After a failed attempt, is there enough money and time to use what you learned?",
-    "markers": "attempt budget trial failure cost capital"
+    "markers": "attempt budget trial failure cost capital",
+    "excerpt": "three launch failures, or to withstand two launch failures, and have the third one"
   },
   {
     "slug": "bill-gates",
@@ -1707,7 +1820,8 @@
     "claim": "Gates uses earlier predictions about the GI Bill to challenge pessimism about educational change.",
     "action": "Find a past reform that faced a similar objection. Identify one condition that made it work and check whether that condition exists now.",
     "probe": "What precedent would make a skeptic reconsider the proposal?",
-    "markers": "precedent example reform skeptic condition"
+    "markers": "precedent example reform skeptic condition",
+    "excerpt": "too. People once thought the GI Bill would ruin higher education. It built a middle"
   },
   {
     "slug": "jensen-huang",
@@ -1722,7 +1836,8 @@
     "claim": "Huang links supply-chain resilience to both diversity and redundancy. An apparent backup can still share a single point of failure.",
     "action": "Trace two suppliers to their common dependencies. Identify a component or location whose loss would disable both paths.",
     "probe": "Which dependency would defeat both the primary supplier and its backup?",
-    "markers": "suppl depend backup redundan component"
+    "markers": "suppl depend backup redundan component",
+    "excerpt": "a resilient supply chain has diversity and redundancy. And so to the best of your"
   },
   {
     "id": "john-d-rockefeller/ledger-a",
@@ -1737,7 +1852,8 @@
     "action": "Make three columns for money received, spent and given. Enter yesterday’s transactions from the receipts, then compare them with what you remember.",
     "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
     "probe": "Which expense or gift would disappear from an account kept from memory?",
-    "markers": "ledger account receip money spend record budget cost"
+    "markers": "ledger account receip money spend record budget cost",
+    "excerpt": "is still preserved—containing my receipts and expenditures as well as an account of"
   },
   {
     "id": "john-d-rockefeller/markets-for-byproducts",
@@ -1752,7 +1868,8 @@
     "action": "Name one discarded output. Ask a potential buyer what it would need to be useful, then include collection and delivery in your cost estimate.",
     "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
     "probe": "What leaves your operation as waste but could solve a problem for another buyer?",
-    "markers": "waste discard buyer reuse deliver product scrap cost material"
+    "markers": "waste discard buyer reuse deliver product scrap cost material",
+    "excerpt": "It has not only sought markets for its principal products, but for all"
   },
   {
     "id": "john-d-rockefeller/distributed-risk",
@@ -1767,7 +1884,8 @@
     "action": "Map two operations that appear independent. Find the address, supplier or service they share and test one way to keep operating without it.",
     "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
     "probe": "What could one incident take down at the same time?",
-    "markers": "fire loss depend risk spread separate reserve site location backup"
+    "markers": "fire loss depend risk spread separate reserve site location backup",
+    "excerpt": "possible loss was minimized. No one fire could ruin us, and we were able thus to"
   },
   {
     "id": "john-d-rockefeller/firsthand-reports",
@@ -1782,7 +1900,8 @@
     "action": "Ask someone outside the project to observe one normal shift. Have them separate observations from conclusions and report one fact that challenges your forecast.",
     "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
     "probe": "Which reassuring claim have you never checked in person?",
-    "markers": "visit observ inspect fact report check evidence project"
+    "markers": "visit observ inspect fact report check evidence project",
+    "excerpt": "and in this case they were almost all unfavourable. A little later he happened to"
   },
   {
     "id": "john-d-rockefeller/conditional-gifts",
@@ -1797,6 +1916,7 @@
     "action": "Ask the organization how it retains first-time donors. Compare an unrestricted gift with a match and check whether the match would exclude a group with fewer resources.",
     "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
     "probe": "Who will keep supporting this effort when the first grant runs out?",
-    "markers": "gift grant donat donor charit match support fund"
+    "markers": "gift grant donat donor charit match support fund",
+    "excerpt": "support. We frequently make our gifts conditional on the giving of others, not"
   }
 ]

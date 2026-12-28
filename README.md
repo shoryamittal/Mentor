@@ -13,9 +13,9 @@ A personal mentorship app for thinking through decisions, practicing mental mode
 
 Render downloads [Liquid AI LFM2.5-350M Q4_K_M](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF) during the build. The installer checks the pinned revision and SHA-256. See the [LFM Open License](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/blob/main/LICENSE) for commercial use terms. The browser downloads the interface, source catalog and small word models. The generative model stays on the server. The server conditions a completion on a checked reading, a short editorial sentence opening and learned vocabulary weights. The underlying language model is shared and has not been fine-tuned.
 
-The browser stores the workspace. Generation sends your question or lesson goal, selected mentor and reading IDs, up to one previous question for that mentor, the prior proposed exercise in a roundtable and an optional journal excerpt to the same site. Journal sharing starts disabled, including for returning visitors. The app does not persist inference requests on Render. Imported books stay in the reader. Avoid submitting confidential data.
+The browser stores the workspace. Generation sends your question or lesson goal, selected mentor and reading IDs, up to one previous question for that mentor, the prior proposed exercise in a roundtable, a selected answer and exercise when cross-examining, the worksheet when you request a critique and an optional journal excerpt to the same site. Journal sharing starts disabled, including for returning visitors. The app does not persist inference requests on Render. Imported books stay in the reader. Avoid submitting confidential data.
 
-Run `npm ci --include=dev`, `npm run build:render` and `npm run start:render`. Port defaults to 10000. Use `npm run test:render` for the two viewport checks and `npm run test:render-roster` for 24 real HTTP completions. Run the roster on a fresh local process to stay inside the 25-request limit. Set PORT for the roster or APP_URL for the browser checks to use another address. The readiness endpoint is `/healthz`. On Linux, `npm run test:pressure` starts an isolated loopback server for cancellation, overload and privacy checks. Run `npm run test:endurance` to evaluate all 120 openings on one model instance.
+Run `npm ci --include=dev`, `npm run build:render` and `npm run start:render`. Port defaults to 10000. Use `npm run test:render` for the two viewport checks and `npm run test:render-roster` for 24 real HTTP completions. Run the roster on a fresh local process to stay inside the 25-request limit. Set PORT for the roster or APP_URL for the browser checks to use another address. Run `npm run test:render-flows` for streaming, cross-examination and private reading and `node tests/touch.mjs` for touch gestures on the local service. The readiness endpoint is `/healthz`. On Linux, `npm run test:pressure` starts an isolated loopback server for cancellation, overload and privacy checks. Run `npm run test:endurance` to evaluate all 120 openings on one model instance.
 
 ### Vercel · Guide
 The included `vercel.json` builds a static Guide edition with `npm run build:static`. Serve the contents of `dist-static/` over HTTPS. The browser loads all trained word models, references and lessons. It runs routing, the roundtable, exercises and journal matching locally. No API key, external database or inference service is used. Each browser stores its own unencrypted workspace in local storage on that origin. Export it from settings before clearing browser data or moving to a new address. Avoid shared browser profiles for sensitive notes.
@@ -46,12 +46,14 @@ An OpenAI key takes precedence. With no key, the server uses the installed local
 
 ## Try it
 
-- Ask “How can I protect my focus from constant distractions?” in **Auto**. Inspect the selected framework and save the next 24-hour step.
-- Type `@Bill`, `@elon-musk` or `@Jensen` to choose a mentor. Use **Roundtable** for three perspectives and a verdict. A mention selects the first seat.
-- Open **Academy** for a lesson and its source. With an AI engine active, enter a goal to get an adapted example and exercise.
-- Use **Daily 1%** to complete a practice and see the last seven days. The selection rotates through the roster by local calendar day.
-- Record goals, setbacks and lessons in **Journal**. The server can recall a matching entry in a later chat. Toggle recall in workspace settings.
-- Resume conversations in **History** and mark tasks done in **Action list**. Press Ctrl/⌘ K for a new chat.
+- Pick a goal on your first visit to meet a starter group of three. Accepting the challenge creates a 24-hour task and counts as day one. Skip to start on your own. Existing workspaces can continue where they left off.
+- Press **Ctrl/⌘ K** to search the mentors, books and passages, open a worksheet, start a Roundtable or log a reflection. The mobile dock and horizontal swipes move between the five main sections.
+- Pick a situation in **Council chat**, edit the question and press Send. Type `@Bill`, `@elon-musk` or `@Jensen` to choose a mentor. In **Roundtable** a mention selects the first seat. Swipe across the responses on mobile. **Cross-Examine** lets you edit a challenge before the two other seats respond using their original readings. The tension bar compares editorial priorities and shared reading tags. It does not measure the real people's opinions.
+- Open **Pending Commitments** to examine an unfinished step with a mentor-specific prompt. Record the obstacle and a revised plan in **Journal**. A check-in leaves the original action open. Resume conversations in **History** and mark tasks done in **Action list**.
+- Try **Academy → Frameworks Lab**. Score an offer, allocate risk, pair three possible failures with guardrails, sort concerns by control, or rebuild an idea from first principles. Tap or drag to move a concern. Save and reopen a canvas or send it to its lead mentor for critique. These are educational adaptations. **Constellation** connects readings with shared topics and shows domain peers.
+- In **Daily 1%** choose 5, 15 or 30 cards. Swipe or use the arrow keys to move, Space to reveal an exercise, S to save and C to complete. Completions advance a 120-reading cycle. The timer runs for 60 seconds. **Ask Mentor Deeper** pins the reading.
+- **Progress** shows the last 365 days, six practice domains and your searchable Playbook. One missed date per streak is protected without crediting an active day. A card earns 10 XP, a completed action 20 and a saved canvas 30. Editing a saved canvas keeps its original credit. Ranks advance at 50, 250, 750 and 2,000 XP.
+- Use **Listen to Briefing** on a daily card or verdict with a browser that supports Web Speech and an installed English voice. Playback uses local voices only. **Share Card** renders a 1080 × 1920 story or 1080 × 1080 square locally for a daily reading, verdict or streak. Review the preview before sharing. Copying requires clipboard permission in a secure context. Download works independently.
 
 ## The 38 Letters
 
@@ -63,7 +65,7 @@ The [2021 edition](https://openlibrary.org/books/OL50534999M) is attributed to R
 
 ## Study the sources
 
-**Academy → Sources** lets you search by idea, work or mentor. The 120 checked passages cover five ideas per mentor and link to 89 distinct URLs. Select **Ask about this** to pin the reading in Direct mode. Open the book icon on a reply to see the publication type, locator, short search phrase and original link. Text highlighting depends on your browser and the source site. PDFs may require a manual search.
+**Academy → Sources** lets you search by idea, work or mentor. The 120 checked passages cover five ideas per mentor and link to 89 distinct URLs. Select **Ask about this** to pin the reading in Direct mode. Open a citation to see a short exact excerpt, locator, highlighted search phrase and original link. **Pin to Direct Chat** starts a focused conversation. Text highlighting depends on your browser and the source site. PDFs may require a manual search.
 
 ![Study a specific passage](docs/sources.png)
 
@@ -113,7 +115,7 @@ python scripts/verify_sources.py
 python scripts/check_memoir.py
 ```
 
-This contacts the original publishers. The release check matched 120 of 120 search phrases across 89 URLs. The script reports inaccessible pages separately from missing phrases. Pages can change and servers may block automated requests. Verify the speaker and the interpretation by reading the surrounding text.
+This contacts the original publishers. The release check matched all 120 search phrases and their excerpts across 89 URLs. The script reports inaccessible pages separately from missing phrases. Pages can change and servers may block automated requests. Verify the speaker and the interpretation by reading the surrounding text.
 
 ### Reproduce or extend training
 

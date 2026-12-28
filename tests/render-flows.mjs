@@ -13,6 +13,7 @@ page.on("request", (r) => {
 });
 try {
   await page.goto("http://127.0.0.1:" + Number(process.env.PORT || 10000));
+  await page.getByText("Skip for now").click();
   const box = page.getByLabel("Ask the Council");
   await box.fill("@Rockefeller How do I track spending and expenses?");
   await page.getByLabel("Send question").click();
@@ -38,6 +39,18 @@ try {
   assert.equal(panel[0].slug, "jensen-huang");
   assert.ok(panel.every((r) => r.sourceId.startsWith(r.slug + "/")));
   assert.ok(panel.some((r) => r.generated));
+  const beforeCross = posts.length;
+  await page.getByText("Cross-Examine").first().click();
+  await page.getByLabel("Send question").click();
+  await page.locator(".seats2").waitFor({ timeout: 120000 });
+  const challenges = posts.slice(beforeCross);
+  assert.deepEqual(
+    [...new Set(challenges.map((c) => c.sourceId))],
+    panel.slice(1).map((c) => c.sourceId),
+  );
+  assert.ok(
+    challenges.every((c) => c.proposal.includes(panel[0].step.slice(0, 100))),
+  );
   await page.locator("nav").getByText("Academy").click();
   await page.getByText("Inversion", { exact: true }).click();
   await page
@@ -49,15 +62,13 @@ try {
   await page.getByRole("button", { name: "38 Letters", exact: true }).click();
   await page.getByText("Read alongside your own copy").click();
   const count = posts.length;
-  await page
-    .getByLabel("Open your letters file")
-    .setInputFiles({
-      name: "private.txt",
-      mimeType: "text/plain",
-      buffer: Buffer.from(
-        "Letter I\nPrivate content\nLetter XXXVIII\nPRIVATE_SEARCH_38",
-      ),
-    });
+  await page.getByLabel("Open your letters file").setInputFiles({
+    name: "private.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from(
+      "Letter I\nPrivate content\nLetter XXXVIII\nPRIVATE_SEARCH_38",
+    ),
+  });
   await page.getByText("Search the 38 letters and study notes").click();
   await page.getByLabel("Search this reader").fill("PRIVATE_SEARCH_38");
   await page.locator(".reader-results button").click();

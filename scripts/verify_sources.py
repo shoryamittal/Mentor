@@ -47,7 +47,7 @@ def check_host(pages):
                 time.sleep(3)
                 page = normalize(extract(url))
             for note in notes:
-                if normalize(note["anchor"]) in page:
+                if normalize(note["anchor"]) in page and normalize(note["excerpt"]) in page:
                     passed += 1
                 else:
                     print("Missing", note["id"], url)

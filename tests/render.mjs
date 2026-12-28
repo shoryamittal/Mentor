@@ -21,6 +21,7 @@ try {
     const res = await page.request.get(site + "/healthz", { timeout: 120000 });
     assert.equal((await res.json()).inference, "server");
     await page.goto(site, { timeout: 120000 });
+    await page.getByText("Skip for now").click();
     const box = page.getByLabel("Ask the Council");
     await box.waitFor({ timeout: 90000 });
     assert.equal(
@@ -40,6 +41,7 @@ try {
           key,
           JSON.stringify({
             name: "Old workspace",
+            welcome: -1,
             memory: true,
             chats: [],
             actions: [],

@@ -17,6 +17,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage();
   await page.goto("http://127.0.0.1:" + server.address().port);
+  await page.getByText("Skip for now").click();
   await page
     .getByLabel("Ask the Council")
     .fill(

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -129,6 +129,35 @@ function Further({
   );
 }
 
+export const InspectSource = createContext<Study | undefined>(undefined);
+export function Inspector({
+  source: s,
+  study,
+}: {
+  source: Reading;
+  study: Study;
+}) {
+  return (
+    <div className="inspector">
+      <div className="eyebrow">Source Inspector</div>
+      <h2>{s.title}</h2>
+      <small>
+        {s.kind} · {s.locator}
+      </small>
+      <blockquote>…{s.excerpt ?? s.anchor}…</blockquote>
+      <small>Find in the text</small>
+      <mark>{s.anchor}</mark>
+      <h3>{s.concept}</h3>
+      <p>{s.claim}</p>
+      <Origin source={s} />
+      <button className="primary full" onClick={() => study(s)}>
+        Pin to Direct Chat
+      </button>
+      <h3>Further reading</h3>
+      <Further related={s.id} />
+    </div>
+  );
+}
 export function Citation({
   source: s,
   showClaim = true,
@@ -136,28 +165,38 @@ export function Citation({
   source: Reading;
   showClaim?: boolean;
 }) {
+  const inspect = useContext(InspectSource);
   const [open, expand] = useState(false);
   return (
     <div className="basis">
       {showClaim && <p>{s.claim}</p>}
       <details onToggle={(e) => expand(e.currentTarget.open)}>
-        <summary>
+        <summary
+          onClick={(e) => {
+            if (inspect) {
+              e.preventDefault();
+              inspect(s);
+            }
+          }}
+        >
           <BookOpen />
           <span>
             {s.title} <span>· {s.locator}</span>
           </span>
           <ChevronDown />
         </summary>
-        <div className="citation-body">
-          <small>
-            {s.kind} · {new URL(s.url).hostname.replace(/^www\./, "")}
-          </small>
-          <small>
-            Find in the text <mark>{s.anchor}</mark>
-          </small>
-          <Origin source={s} />
-          {open && <Further related={s.id} />}
-        </div>
+        {!inspect && (
+          <div className="citation-body">
+            <small>
+              {s.kind} · {new URL(s.url).hostname.replace(/^www\./, "")}
+            </small>
+            <small>
+              Find in the text <mark>{s.anchor}</mark>
+            </small>
+            <Origin source={s} />
+            {open && <Further related={s.id} />}
+          </div>
+        )}
       </details>
     </div>
   );

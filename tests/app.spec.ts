@@ -25,6 +25,7 @@ test.beforeEach(async ({ page }) => {
     });
   }
   await page.goto("/");
+  await page.getByText("Skip for now").click();
   await expect(
     page.getByRole("heading", { name: "Ask the Council" }),
   ).toBeVisible();
@@ -110,6 +111,7 @@ test("learning, reflection and daily practice persist", async ({ page }) => {
 test("theme, profile, memory switch and responsive layout", async ({
   page,
 }) => {
+  await page.getByLabel("Light mode").click();
   await page.getByLabel("Dark mode").click();
   if (!(await page.locator("aside").isVisible()))
     await page.getByLabel("Toggle sidebar").click();
@@ -191,6 +193,7 @@ test("search the index, study a pinned reading and compare answers", async ({
     "href",
     /^https:\/\/blogs.nvidia.com\//,
   );
+  await page.getByLabel("Close", { exact: true }).click();
   await page.getByText("Ask another mentor").click();
   await page.locator("dialog").getByText("Elon Musk").click();
   await expect(page.getByLabel("Ask the Council")).toHaveValue(question);
@@ -340,13 +343,11 @@ test("read all 38 private EPUB chapters in order with separate historical source
   await navigate(page, "Academy");
   await page.getByRole("button", { name: "38 Letters", exact: true }).click();
   await page.getByText("Read alongside your own copy").click();
-  await page
-    .getByLabel("Open your letters file")
-    .setInputFiles({
-      name: "letters.epub",
-      mimeType: "application/epub+zip",
-      buffer: Buffer.from(zipSync(files)),
-    });
+  await page.getByLabel("Open your letters file").setInputFiles({
+    name: "letters.epub",
+    mimeType: "application/epub+zip",
+    buffer: Buffer.from(zipSync(files)),
+  });
   await expect(page.getByText("Close copy (38 letters)")).toBeVisible();
   const seen = new Set();
   for (const i of numbers) {

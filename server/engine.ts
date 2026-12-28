@@ -95,6 +95,29 @@ export function rank(text: string) {
 }
 
 export async function route(q: Question, history: Turn[] = []) {
+  if (q.challenge) {
+    const prior = history.find((t) => t.id === q.challenge?.turnId);
+    const target = prior?.replies.find((r) => r.slug === q.challenge?.slug);
+    if (
+      !prior ||
+      !target ||
+      prior.replies.length !== 3 ||
+      q.mode !== "Roundtable"
+    )
+      throw Error("Invalid challenge");
+    const slugs = prior.replies
+      .map((r) => r.slug)
+      .filter((s) => s !== target.slug);
+    return {
+      slugs,
+      scores: rank(q.question),
+      classified: false,
+      primaryMentorSlug: slugs[0],
+      contrarianMentorSlug: slugs[1],
+      routingRationale:
+        "Cross-examination of " + mentor(target.slug).name + "’s proposal.",
+    };
+  }
   const lock = q.mode === "Direct" ? q.slug : tagged(q.question)?.slug;
   const previous = history.at(-1);
   let scores = rank(q.question);
@@ -186,11 +209,39 @@ export async function answer(
   };
 
   const replies: Reply[] = [];
-  const picked = panel.map((m) => selectReading(m, q, history));
+  const prior =
+    q.challenge && history.find((t) => t.id === q.challenge?.turnId);
+  const target = prior?.replies.find((a) => a.slug === q.challenge?.slug);
+  const proposed =
+    target &&
+    selectReading(
+      mentor(target.slug),
+      { ...q, mode: "Direct", sourceId: target.sourceId },
+      history,
+    );
+  // Only the original exercise and validated generated text can be challenged.
+  // Never forward recalled journal text from a curated prompt.
+  const proposal =
+    target && proposed
+      ? [
+          target.generated && target.body.slice(0, 270),
+          proposed.action.slice(0, 300),
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : undefined;
+  const picked = panel.map((m) => {
+    const pin = prior?.replies.find((a) => a.slug === m.slug)?.sourceId;
+    return selectReading(
+      m,
+      pin ? { ...q, mode: "Direct", sourceId: pin } : q,
+      history,
+    );
+  });
   for (const [i, m] of panel.entries()) {
     const source = picked[i];
     listener?.signal.throwIfAborted();
-    const limited = !isRelevant(m, source, q, history);
+    const limited = !q.challenge && !isRelevant(m, source, q, history);
     const pending = {
       limited,
       slug: m.slug,
@@ -206,7 +257,7 @@ export async function answer(
       q,
       history,
       entry,
-      replies.at(-1)?.step,
+      proposal || replies.at(-1)?.step,
     );
     let result: { body: string } | undefined;
     try {
@@ -258,7 +309,21 @@ export async function answer(
       further: relatedPage(q.question, source),
       generated: !!result,
       body:
-        result?.body ?? (i ? m.challenge + " " : "") + source.probe + recall,
+        result?.body ??
+        (proposed
+          ? "The proposed step applies " +
+            proposed.concept.toLowerCase() +
+            ". " +
+            (i
+              ? "What could make that step backfire? "
+              : "What evidence would justify taking that step? ") +
+            m.challenge +
+            " "
+          : i
+            ? m.challenge + " "
+            : "") +
+          source.probe +
+          recall,
       step: source.action,
     });
   }
