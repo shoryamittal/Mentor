@@ -6,6 +6,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: "../local-ai/generate.mjs",
+        replacement: fileURLToPath(new URL("./src/device.ts", import.meta.url)),
+      },
+      {
         find: /^\.\/runtime\.ts$/,
         replacement: fileURLToPath(
           new URL("./src/browserRuntime.ts", import.meta.url),

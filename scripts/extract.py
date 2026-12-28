@@ -16,10 +16,18 @@ def speaker(text, label, layout):
     # Never default to the full transcript if a speaker marker disappears.
     labels = {s.casefold() for s in label.split("|")}
     patterns = {
-        "timestamp": r"^([A-Za-z .’-]{2,42})\n(?=\(\d+:\d+:\d+\))",
-        "line": r"^([A-Za-z .’-]{2,42}):[ \t]*$",
-        "colon": r"^([\w .’()\-]{2,45}):(?=\s|$)",
+        "timestamp": r"^([^\n:]{1,100})\n(?=\(\d+:\d+:\d+\))",
+        "line": r"^([^\n:]{1,100}):[ \t]*$",
+        "colon": r"^([\w .’'()\-]{2,70}):(?=\s|$)",
     }
+    if layout == "line":
+        # A few transcripts splice a second speaker into an otherwise valid turn.
+        # End the turn there, even if a later part of the line returns to the host.
+        text = re.sub(
+            r"(?m)(?<=\s)\[?(?:Dr\. )?[A-Z][^\W\d_]+ (?:[A-Z]\. )?[A-Z][\w’'\-]+:[ \t]+[^\n]+",
+            "\nOther speaker:",
+            text,
+        )
     parts = re.split(patterns[layout], text, flags=re.M)
     turns = []
     for name, turn in zip(parts[1::2], parts[2::2]):

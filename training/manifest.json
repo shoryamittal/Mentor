@@ -356,8 +356,8 @@
   "url": "https://singjupost.com/modern-wisdom-w-alex-hormozi-33-brutal-truths-transcript/",
   "method": "colon/Alex Hormozi",
   "kind": "Speaker turns",
-  "sha256": "27b638372f47da5f0ceb9907a96db62d2978c2fd4f7f5e75ad982109fce28b83",
-  "words": 27858
+  "sha256": "f91e2292819a343f0e742a18e1320f86b806c7a0355be64da42aef8009dc617f",
+  "words": 27818
  },
  {
   "slug": "alex-hormozi",
@@ -588,8 +588,8 @@
   "url": "https://www.hubermanlab.com/episode/accelerate-learning-and-increase-cognitive-capacity-tommy-wood",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "b76899bbb50605af765a7364019e3e5668dca5f395387a86b0c053a4cb4626f4",
-  "words": 8844
+  "sha256": "469cc6456a307f06a10864b8e76a374cdb5aa6216172f0217721abc886452018",
+  "words": 9251
  },
  {
   "slug": "andrew-huberman",
@@ -612,8 +612,8 @@
   "url": "https://www.hubermanlab.com/episode/avoiding-treating-and-curing-cancer-with-the-immune-system-alex-marson",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "ee16bf936ab37d28b86d5a25bdcf538735b411852980ec52ba74d3b64f482b76",
-  "words": 6230
+  "sha256": "c4bfb941b49b793a6ea1cf2a9f8dd6bffee1be9de29112f6cbfe05d5b7048909",
+  "words": 6228
  },
  {
   "slug": "andrew-huberman",
@@ -628,8 +628,8 @@
   "url": "https://www.hubermanlab.com/episode/build-muscle-and-strength-and-forge-your-life-path-dorian-yates",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "dfda25bb52fc13388525b87776d14cc6be843a60da3fc7960a17863ff5a40777",
-  "words": 8410
+  "sha256": "5585d99db167e24a45f9aa9bfeb925f8fd37214a17becfe87fdef455e4efce36",
+  "words": 8339
  },
  {
   "slug": "andrew-huberman",
@@ -644,8 +644,8 @@
   "url": "https://www.hubermanlab.com/episode/build-ideal-physique-bret-contreras",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "666147ddba2e1080eb1a5b423139238120a831f727a5350ec0d744937c98f492",
-  "words": 8158
+  "sha256": "d0d64b6a99a262781b7e5342265f93afb8a17c784c0730d577ef1bee0318e063",
+  "words": 8100
  },
  {
   "slug": "andrew-huberman",
@@ -684,16 +684,16 @@
   "url": "https://www.hubermanlab.com/episode/controlling-your-dopamine-for-motivation-focus-and-satisfaction",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "ea84fa3f9f6cf47eae168cc2fc1cc5212d1182973dffd906ecf35b7358d80dfb",
-  "words": 21335
+  "sha256": "5c13d1f7054e64985ff5c149f9c5502a19a0c556aa929e2c6fa66e2be16174bd",
+  "words": 21227
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/defining-healthy-masculinity-how-to-build-it-terry-real",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "b7999b83bde69c582b509ac2e5ddac4051f265f412444349f1d76c8b8f65d834",
-  "words": 11369
+  "sha256": "f428d682cfadd3bf7b1e5deb957272506a6808625dad55493ee7a7e16a9c4d67",
+  "words": 11326
  },
  {
   "slug": "andrew-huberman",
@@ -716,8 +716,8 @@
   "url": "https://www.hubermanlab.com/episode/eating-for-better-sleep-and-foods-that-improve-metabolic-health-marie-pierre-st-onge",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "f37672d6fa3f36aa23be3df187ca5b7676a5049b8717bafdfe14c9d38deb832a",
-  "words": 7804
+  "sha256": "c9f63923ba574efd346e6e1987ae833e07a7ea22338bd1017aae9bc0e6a71ecc",
+  "words": 7733
  },
  {
   "slug": "andrew-huberman",
@@ -748,8 +748,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-compulsive-behaviors-deep-brain-stimulation-casey-halpern",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "2498231d082f624ff635964fff27c550fb8b3bec6cbb4b4fa22b987e646ddb3e",
-  "words": 4894
+  "sha256": "fa19a632c79c0ae88a5d7b8849bb8beeb96c241739ce7d9ec444f6074ae8cdcc",
+  "words": 4823
  },
  {
   "slug": "andrew-huberman",
@@ -804,8 +804,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-human-romantic-partner-selection-keep-david-buss",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "54c1128758151ad0957790721e75f3bcb833926ad1fef09e362f1f9330a70de2",
-  "words": 3884
+  "sha256": "81e115296f6878736355c506f6979fae96023f9ac5e86789e9e4505addee50b5",
+  "words": 3468
  },
  {
   "slug": "andrew-huberman",
@@ -820,8 +820,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-how-to-become-resilient-forge-your-identity-and-lead-others-jocko-willink",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "41ac82cbfad96b74259cf91fb907f3928a6da059f8b8d7aa3d52b53ac914d08b",
-  "words": 899
+  "sha256": "8317c133ec996e4ff7b6695a42c6a030b8c0277fdd3fe7ac817ee1a0cb4a7dc4",
+  "words": 851
  },
  {
   "slug": "andrew-huberman",
@@ -836,8 +836,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-how-to-build-strength-muscle-size-and-endurance-andy-galpin",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "c02f083196a8081ac56e6e4408b4a47763221763aec52ee0c7b785da3e77c783",
-  "words": 5976
+  "sha256": "ada466ca1b3054ee93ee220eb3d0081196daef1f77618136b6b99e9b80ea32ac",
+  "words": 5905
  },
  {
   "slug": "andrew-huberman",
@@ -876,8 +876,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-how-to-optimize-your-hormones-for-health-and-vitality-kyle-gillett",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "3a2750a5563944afa09822cf00544dee2b47ee7584d63f77328ff9168192f885",
-  "words": 4376
+  "sha256": "b2a3c8bd2f62e1fc9867796a053b90f9b382bfc93fc7adbc9d1561d197d90ff3",
+  "words": 4374
  },
  {
   "slug": "andrew-huberman",
@@ -900,16 +900,16 @@
   "url": "https://www.hubermanlab.com/episode/essentials-optimize-your-exercise-program-with-science-based-tools-jeff-cavaliere",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "e762a15e94e7fd6811a88698bb8eeb4c9f78d33cd81f0261a1b452cbcc2a3177",
-  "words": 6021
+  "sha256": "e6df7d706729b19dbcee1a91e91dfe7dd215869e09cc06f25731ded709feac2c",
+  "words": 5974
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-psychedelics-neurostimulation-for-brain-rewiring-nolan-williams",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "9543f717a1a331cc5af5fcc4b5c13613e9150850f9250c4725560c4968c5a6d5",
-  "words": 5266
+  "sha256": "691b2c29a3bd6870aa9ef073f4567bdea08232826b97534d8f57986997cbb9c5",
+  "words": 5142
  },
  {
   "slug": "andrew-huberman",
@@ -924,40 +924,40 @@
   "url": "https://www.hubermanlab.com/episode/essentials-science-of-stress-testosterone-aggression-motivation-robert-sapolsky",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "29ef5ba04c3dec1e56b2119af2fdefafd2e08f68c105657481da487452f47525",
-  "words": 3069
+  "sha256": "9300e48b28911bf19dddd604166a9b5787de26bfb68cc0bc9847d7ca32061217",
+  "words": 2988
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-the-biology-of-aggression-mating-and-arousal-david-anderson",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "ef671a67b4503d6917430f5c8a3d2309270fd8f3a0771823abc2c7e98639b140",
-  "words": 4213
+  "sha256": "1afe81bce50f02bdd47e6a8a4c348390cd9d85b8a1b5b0e837dc1140c2a59ab0",
+  "words": 4143
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-the-biology-of-taste-perception-and-sugar-craving-charles-zuker",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "37c3081acf115fe28a664549e4c0eeed7aeb210c9bc0ecf5c0ba92dd7f87b7f9",
-  "words": 3763
+  "sha256": "26dca598edc06e0f2c16030255b301810c23ce3d805417b279f757fdbcb49d6c",
+  "words": 3716
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-the-neuroscience-of-speech-language-and-music-erich-jarvis",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "5e8b8ea5772e7a5e3f984de6bbbd9d311a07c3f80bd7130c81b2d2b3535ed085",
-  "words": 4370
+  "sha256": "ae0ca48336b5a0476e74183a2746a7a25c0be437ff152f0d4c0cd99a14defbf5",
+  "words": 4299
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-the-science-and-practice-of-movement-ido-portal",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "24e3ad3ad3d81892f37513e119758bdf7d2e41d087b24c23a8c71a7ab1327e4c",
-  "words": 4088
+  "sha256": "c396df48ce7cdcb63a768e33402a746523fb3364555c262a595283146fe86081",
+  "words": 4017
  },
  {
   "slug": "andrew-huberman",
@@ -972,16 +972,16 @@
   "url": "https://www.hubermanlab.com/episode/essentials-the-science-of-eating-for-health-fat-loss-and-lean-muscle-layne-norton",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "ea1aa9a27709f98d526300fbc6187e633f23803854d29404f13078d6fef3e3ee",
-  "words": 4920
+  "sha256": "6c7d1530e9e0f50804113a990f051d62580f27e0f99888f22efcb1b7278efe96",
+  "words": 4918
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-the-science-of-learning-and-speaking-languages-eddie-chang",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "1729fb27354d141f87feecab47886900415d62182e83f89541a86e3a160ce7aa",
-  "words": 3934
+  "sha256": "ef7537bd036d1d2f023de9e5d70262a7de93f945993c3bdca37bfef5e34349a6",
+  "words": 3895
  },
  {
   "slug": "andrew-huberman",
@@ -996,16 +996,16 @@
   "url": "https://www.hubermanlab.com/episode/essentials-tools-for-hormone-optimization-in-males-kyle-gillett",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "a54b489d08a27a5407a2a0e400941727de1beea01528fffd6240502224389c1b",
-  "words": 3473
+  "sha256": "39c0ec2f80b7c159a71b2108309f26399af34a06a7247c077d9b96cdfab2343e",
+  "words": 3471
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/essentials-tools-for-setting-and-achieving-goals-emily-balcetis",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "c50d1f6523d5f0c26c8c947cb092552ea6072512c33b13488e674f4b024dd80d",
-  "words": 5668
+  "sha256": "05b7d2c7484b9f08a14825474556726862266c3552e9c73b336ef5b4694ec7ed",
+  "words": 5666
  },
  {
   "slug": "andrew-huberman",
@@ -1020,8 +1020,8 @@
   "url": "https://www.hubermanlab.com/episode/essentials-use-sleep-to-enhance-learning-memory-and-emotional-state-gina-poe",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "129007743324c876575e6c0101e66fa5e68b3b36b309238bc62eba560477bb7b",
-  "words": 4245
+  "sha256": "559e4d7ad010ea584ba2062b3e0a8556a83b57d071e8669023a30521ab7181cb",
+  "words": 4206
  },
  {
   "slug": "andrew-huberman",
@@ -1060,16 +1060,16 @@
   "url": "https://www.hubermanlab.com/episode/how-different-diets-impact-your-health-dr-christopher-gardner",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "bee8755ac6cc281489279112ebad119f218e669f0469f21fa09dcbf044f1fb4e",
-  "words": 8370
+  "sha256": "36da9bb2ec68ad770b2608ee5fb815c2efa609b35a9f5f83fcd3bf6b3bf3cf8e",
+  "words": 8289
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/how-dopamine-serotonin-shape-decisions-motivation-and-learning-read-montague",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "cd2b10cdbd398681fb799390659d5913bf3b9f9810f1253edd5f82c569d7abaa",
-  "words": 9365
+  "sha256": "b7209c1e60e7a322cf3e68206369d53a97adfb7cf249bc1323fdd3e86526d392",
+  "words": 9280
  },
  {
   "slug": "andrew-huberman",
@@ -1108,8 +1108,8 @@
   "url": "https://www.hubermanlab.com/episode/how-hormones-shape-sexual-orientation-and-behavior-marc-breedlove",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "37e670b5b9b7c603dd6b0e29cb21b70096dd63813775bfa3e56df4bd96013326",
-  "words": 6522
+  "sha256": "11f766c714efc03b521d2e0cf27335ebb6bb00860abed3dd63ffc23c7ff51195",
+  "words": 6451
  },
  {
   "slug": "andrew-huberman",
@@ -1124,8 +1124,8 @@
   "url": "https://www.hubermanlab.com/episode/how-nature-other-physical-environments-impact-your-focus-cognition-health-marc-berman",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "d810da4de03c25e380fbd604ad8e408212399c35c2c68492c639d04f5ecfe015",
-  "words": 8526
+  "sha256": "141f23a32b055fdb905ee773817fad27c933465b9f6ef7cbfb066d31b313dc44",
+  "words": 8433
  },
  {
   "slug": "andrew-huberman",
@@ -1148,8 +1148,8 @@
   "url": "https://www.hubermanlab.com/episode/how-women-can-improve-their-fertility-and-hormone-health-natalie-crawford",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "e8fc49141b9fdfbc31c818125b4da5ee6690b8d1c21ca4af8176d01e5342664d",
-  "words": 7200
+  "sha256": "057c007b0cd1176c1f9e36e5d3a4310d6cdeeb0b719520647ac9bb92c0557f1d",
+  "words": 7346
  },
  {
   "slug": "andrew-huberman",
@@ -1236,8 +1236,8 @@
   "url": "https://www.hubermanlab.com/episode/how-to-enhance-your-immune-system-dr-roger-seheult",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "4d69c899e457529fbc3d852e9f61ad89e717a09803674044e513d14d367a0d51",
-  "words": 11628
+  "sha256": "6770ab739e9879fbb945c80040af3095fc9a5ecc46c437849f26610b4e0b2a3a",
+  "words": 11568
  },
  {
   "slug": "andrew-huberman",
@@ -1260,16 +1260,16 @@
   "url": "https://www.hubermanlab.com/episode/how-to-improve-motivation-and-overcome-procrastination-masud-husain",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "75932f94d4fef8df27e86e91ebd5fe17c0c734fd0bd631d3b5c7511ee7d020ee",
-  "words": 9605
+  "sha256": "814248141cc51fb0a4d9e6ef84c1e086eb3987f96793ae8b10559cb9a5466335",
+  "words": 9603
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/how-to-improve-your-memory-and-cognitive-function-at-any-age-alan-castel",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "41143adea16b5f5b25cd4881514b1ddc0dc3c005ae63f0b1a6988a6b25bb15ee",
-  "words": 9769
+  "sha256": "f3adbce1c5372c05fc04772b9d8cd256fb80c6c738f20e2c2641512a01b6100f",
+  "words": 9719
  },
  {
   "slug": "andrew-huberman",
@@ -1292,8 +1292,8 @@
   "url": "https://www.hubermanlab.com/episode/how-to-increase-your-speed-mobility-longevity-with-plyometrics-sprinting-stuart-mcmillan",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "7cadaca5eaa935a1607b00cd0ab58b72c4a8d6acc404eb3cf44489203380f6ef",
-  "words": 12094
+  "sha256": "06946196c916c50b2200bc178d51d00641abd2533542e1ba7518d9da5ac9f9b1",
+  "words": 12003
  },
  {
   "slug": "andrew-huberman",
@@ -1324,8 +1324,8 @@
   "url": "https://www.hubermanlab.com/episode/how-to-overcome-social-anxiety-nick-epley",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "fa5cda41865db32c4e38ccf34a46c68ae86003558be9e0a66448ad06117214e2",
-  "words": 9840
+  "sha256": "44303157baa36cfe6493fbfe0d00d45a7ffbdaeae4312b4802b753d1050883c7",
+  "words": 9248
  },
  {
   "slug": "andrew-huberman",
@@ -1356,8 +1356,8 @@
   "url": "https://www.hubermanlab.com/episode/improve-energy-longevity-by-optimizing-mitochondria-martin-picard",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "94acce82417f63cf0bf9a34a8808dd4f01bbcf9730d74a74e18b0586d918c3c7",
-  "words": 10519
+  "sha256": "c54e1eed4419d3217d1b4d98cccbf5bf6ee257942b62fb13467c30d39a903e22",
+  "words": 10429
  },
  {
   "slug": "andrew-huberman",
@@ -1372,8 +1372,8 @@
   "url": "https://www.hubermanlab.com/episode/improve-focus-with-behavioral-tools-medication-for-adhd-john-kruse",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "d6dc20bf923b698dec32d5f1d5382300e91d55f23190bd3e9a687bf352e5d7a2",
-  "words": 5188
+  "sha256": "9dfc34f80c06bd05114afbe341db35756c6fc29ff52fa73a2501f7008dff5d13",
+  "words": 5150
  },
  {
   "slug": "andrew-huberman",
@@ -1396,8 +1396,8 @@
   "url": "https://www.hubermanlab.com/episode/male-roles-obligations-and-options-for-building-a-fulfilling-life-scott-galloway",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "7b30d8dbaa919480a1a672913f94105d2d13390f633ede7ac16f1189c1ac43bf",
-  "words": 8975
+  "sha256": "9530fc43c353ab56a656d13d4d0f3f1ab8cea052844aebdc516b77b4166c9297",
+  "words": 8703
  },
  {
   "slug": "andrew-huberman",
@@ -1412,8 +1412,8 @@
   "url": "https://www.hubermanlab.com/episode/master-self-control-overcome-procrastination-kentaro-fujita",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "e391203fab2b60ad6910c3cc33277e1acf926e61a747ed42400e32f446200e37",
-  "words": 7216
+  "sha256": "5e1be7b1519d47d8e45ddbd5ff4839749304b703a1a92a4b51cbd657a9479e83",
+  "words": 7214
  },
  {
   "slug": "andrew-huberman",
@@ -1452,8 +1452,8 @@
   "url": "https://www.hubermanlab.com/episode/movement-practice-to-strengthen-your-mind-body-connection-ido-portal",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "6d822801070fa5ee4adc024007c981e4d24054124a12a687a59064fd0e5b1aab",
-  "words": 10256
+  "sha256": "b854a54b790a9eb7706b4330311b375ddd826d2037c5fa4c9d49909c54ecfbe6",
+  "words": 10254
  },
  {
   "slug": "andrew-huberman",
@@ -1508,48 +1508,48 @@
   "url": "https://www.hubermanlab.com/episode/peptides-the-science-uses-and-safety-abud-bakri",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "453145d5de83101ddd4646e2d8ca9d934c90b90dce72e018caba554821cd3c64",
-  "words": 14085
+  "sha256": "6b19c53ae882878df3c66e958d790260fc477901073a9567323376fa940f3ecc",
+  "words": 14083
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/raising-a-dog-and-mastering-calm-assertive-energy-cesar-millan",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "cbe55695284174baf24e4b056f956569071ccde5e557901c9c60ef7edc12622a",
-  "words": 11570
+  "sha256": "13d70c097d15134b3a7b9dad19c615ada2dca1e6d9ba49b5c053935c1100d64e",
+  "words": 11480
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/restore-youthfulness-and-vitality-to-the-aging-brain-and-body-tony-wyss-coray",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "1c76a7afc6bab2e791ad0a21f43d13b73dc7bc59ee6bbc7b5e12ec29c89c8603",
-  "words": 7688
+  "sha256": "123ccf3cd6ca09136acc2b51b941a97dba9f05e64d3c9d5adb3b1a9f1fbbfec3",
+  "words": 7686
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/rick-rubin-how-to-access-your-creativity",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "4d979d1e897ac9687880857b441557ec2212b53ab47fcce63425512b7467d467",
-  "words": 15982
+  "sha256": "55b060919988b268f4cc246bd9e3be5920d55215cf0543a04378e1b3468ea96c",
+  "words": 16337
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/rick-rubin-protocols-to-access-creative-energy-and-process",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "8a7448c7fc65203e3cf92f9b5c7d6e8daa1fb4103d6116773c17fde3be8f7e90",
-  "words": 11816
+  "sha256": "24b6f8e12508df98fa96055779db06d355535771ee08e71c0054d8b5785b30d1",
+  "words": 11848
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/science-and-tools-of-learning-and-memory-david-eagleman",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "7340e6bee022d2f1552cc0279c4e3401f424b245dc13f36a92e305d46bd07dbe",
-  "words": 7761
+  "sha256": "d81358f0b54cb0e8e2c7589ef565023f02a5ece6fc50a4722cc000c34a0b9d7e",
+  "words": 7759
  },
  {
   "slug": "andrew-huberman",
@@ -1580,8 +1580,8 @@
   "url": "https://www.hubermanlab.com/episode/supercharge-exercise-performance-and-recovery-with-cooling",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "9633079a0cc9013f566a750265e15c6ec98bc4f3bc8080f0e16ea6507ef15471",
-  "words": 13524
+  "sha256": "5f7e14af407bf945d3450db07b9a57bc277f399befc7f435299277ebcec88f9f",
+  "words": 13451
  },
  {
   "slug": "andrew-huberman",
@@ -1604,8 +1604,8 @@
   "url": "https://www.hubermanlab.com/episode/the-most-effective-weight-training-cardio-and-nutrition-for-women-lauren-colenso-semple",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "d7a79e32d84da4c4efc8e749db7bf5ea3e99bd0fdd034fe5cdd9698fdd767827",
-  "words": 8376
+  "sha256": "4888e555883a11126e08a4d25f8fb021b9f403b0a89c7efa92b3eb5616ae5751",
+  "words": 8329
  },
  {
   "slug": "andrew-huberman",
@@ -1732,8 +1732,8 @@
   "url": "https://www.hubermanlab.com/episode/time-perception-and-entrainment-by-dopamine-serotonin-and-hormones",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "09e3508b782e7a59e79cf657e9048ed81c923c262e625a3c03782ec571d319a7",
-  "words": 11658
+  "sha256": "7f1f6b32537ccfcf9709a27e36cf6e568aefaf305ddd6b71c9c56c2b63c5fdab",
+  "words": 11612
  },
  {
   "slug": "andrew-huberman",
@@ -1764,8 +1764,8 @@
   "url": "https://www.hubermanlab.com/episode/tools-to-bolster-your-mental-health-and-confidence-paul-conti",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "0e6a73b56c2f2b976f5cc25c34a0fb3d4c173a9ac9077e463b365bdde0064093",
-  "words": 7703
+  "sha256": "6630efa348cccae77c121e559ca0c786a3d02bfac9a66fe4d6650cedca0c1033",
+  "words": 7622
  },
  {
   "slug": "andrew-huberman",
@@ -1780,8 +1780,8 @@
   "url": "https://singjupost.com/transcript-diary-of-a-ceo-interview-w-neuroscientist-andrew-huberman/",
   "method": "colon/Andrew Huberman|Dr. Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "45d486093c5ed127ee5a7c6d326fda2414df1dd4469ff7c4412dcd16d0f3ceb2",
-  "words": 21112
+  "sha256": "a0724f90a4dbead7897bdccd4d4666a540f65c9bec6835f1b940f8caa6eb5926",
+  "words": 20988
  },
  {
   "slug": "andrew-huberman",
@@ -1876,16 +1876,16 @@
   "url": "https://www.hubermanlab.com/episode/using-play-to-rewire-and-improve-your-brain",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "c435f42e663553f23bf1abe4e76c46511a6c09f43f6058ec9297dac9a08facc3",
-  "words": 17976
+  "sha256": "111772a55ac3fe71d449461c889c864ad29dcc8ea3ed1426257cc042010684ba",
+  "words": 17897
  },
  {
   "slug": "andrew-huberman",
   "url": "https://www.hubermanlab.com/episode/using-salt-to-optimize-mental-and-physical-performance",
   "method": "line/Andrew Huberman",
   "kind": "Speaker turns",
-  "sha256": "53595d23e8e6ebf290be5e4e5d74fbd495bc0778e5c1262536f9ea34d78f9902",
-  "words": 19786
+  "sha256": "95d099fca123b228ee535bfb802d1cca31d1ca444b4b07bd6e0da9ea880a1965",
+  "words": 19745
  },
  {
   "slug": "andrew-huberman",
@@ -9220,8 +9220,8 @@
   "url": "https://www.acquired.fm/episodes/charlie-munger",
   "method": "colon/Charlie",
   "kind": "Speaker turns",
-  "sha256": "968c078d4ea5983ba6a8a477c947ec9fd2bb8b62824e6f5162eb94c7952d4439",
-  "words": 6021
+  "sha256": "7b3446d7719e3da92999e2e772f2fe1507f4131f5308723ab8157542966a6199",
+  "words": 5900
  },
  {
   "slug": "charlie-munger",
@@ -9348,8 +9348,8 @@
   "url": "https://singjupost.com/fo512-raj-shamani-w-chris-williamson-on-champion-mentality-transcript/",
   "method": "colon/Chris Williamson",
   "kind": "Speaker turns",
-  "sha256": "89e3db9809d18f2a5c1ba6e2946f29f0bda1bfb36cfd5c310d6b97f814b88138",
-  "words": 17589
+  "sha256": "39c4b2bfe00edeba33aa0624bb0edc5b76f9be3301c039fe8091884f3a3ec89f",
+  "words": 17474
  },
  {
   "slug": "chris-williamson",
@@ -10964,8 +10964,8 @@
   "url": "https://singjupost.com/mel-robbins-podcast-w-james-clear-on-becoming-37-78x-better-transcript/",
   "method": "colon/James Clear",
   "kind": "Speaker turns",
-  "sha256": "e455af18a8e0a403d26a3118ebbccf58ecd871193067bc030f5dd5d679f9b33a",
-  "words": 13469
+  "sha256": "c25cd847233cde77024ec08c652cf4d4c906029df79b09d0018cab6c8fd5c789",
+  "words": 13402
  },
  {
   "slug": "james-clear",
@@ -12380,16 +12380,16 @@
   "url": "https://www.hubermanlab.com/episode/jocko-willink-how-to-become-resilient-forge-your-identity-and-lead-others",
   "method": "line/Jocko Willink",
   "kind": "Speaker turns",
-  "sha256": "6d9e5d67607ea49d0fe03df2f968cae899aaa9f17b53943ae52253e6902b86a6",
-  "words": 22229
+  "sha256": "080a4b670668b712f0be39b9d88ab0edd4bd764bbe37f0e0e02a53adc2c1dd5a",
+  "words": 22224
  },
  {
   "slug": "jocko-willink",
   "url": "https://tim.blog/2018/06/04/the-tim-ferriss-show-transcripts-jocko-willink-on-discipline-leadership-and-overcoming-doubt/",
   "method": "colon/Jocko Willink",
   "kind": "Speaker turns",
-  "sha256": "3435e38c8f02791036f50beca1c1c72a9c2e562428e2b8c3986775176879f6f8",
-  "words": 2219
+  "sha256": "ec4115bffcd5b721b3329f68cecb655d431f4332531f48bc09bb6a0673112563",
+  "words": 731
  },
  {
   "slug": "jocko-willink",
@@ -20350,5 +20350,637 @@
   "kind": "Memoir · selected chapters",
   "sha256": "7dfe35c10cd79e5c4b102ee82a7d93536bb723d9dddbcd6f3ab9d7f9e0d1bdaf",
   "words": 31827
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/science-of-attraction-compatibility-and-romance-dr-paul-eastwick",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "2870dad70e63b1693a10362ce4cbe97a4e8c832a4e1dfcdc9179ecfbcb730da2",
+  "words": 12082
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/cultivating-awe-and-emotional-connection-dr-dacher-keltner",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "de1a6ab572fec8ca2604013672362b50cfeddd34390b9c6ce4dd2b4958b07eb0",
+  "words": 9894
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/using-stem-cells-to-cure-autism-epilepsy-and-schizophrenia-dr-sergiu-pasca",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "f14cb26b9eb42f64b528106cf60cb23243a21ceffb6eba1ba6720f199f2a4a05",
+  "words": 6799
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/male-vs-female-brain-differences-how-they-arise-from-genes-hormones-dr-nirao-shah",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e1a0632d54b71a25fab7d915757ecd3cef8fad4ec1b4028d71692574094a9f8d",
+  "words": 12026
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/health-effects-and-risks-of-kratom-opioids-and-other-natural-occurring-medicines-dr-chris-mccurdy",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "eba0eec1cc433b5ccf2a20f27fe4d2b13725fb8a345258670967721344d77742",
+  "words": 10653
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/healing-from-grief-loss-dr-mary-frances-oconnor",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "89732f58d03d933304b1a7903e3a88a51720fcaa4c410e896cb288d83cff4686",
+  "words": 7183
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/behaviors-that-alter-your-genes-to-improve-your-health-performance-dr-melissa-ilardo",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e73a5736cb1826d1994f4415c26851a4b030be9e695db31966823a0aa3ceb6a6",
+  "words": 8905
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/understand-what-pets-actually-want-need-dr-karolina-westlund",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "ef6ff3d4fb621f4635284451596f0ef5c5e86c14d60757c8beeb15bbae4de1ff",
+  "words": 7940
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/transform-your-mental-health-with-diet-lifestyle-dr-chris-palmer",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "6b7f423acf0b03749b085506cdf534753269702a34a17c87d0cbab56109404f3",
+  "words": 6815
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-ellen-langer-using-your-mind-to-control-your-physical-health-longevity",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5901ea1b6ffe0c519936cb06b62b8885326980170eb8d4f2438b51ad4296a4e2",
+  "words": 9306
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-brian-keating-charting-the-architecture-of-the-universe-human-life",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5c613623daf9c75face723eaf11f03bfcf70f1789d7cb0fc042c9c43e9ccfe08",
+  "words": 10612
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-becky-kennedy-overcoming-guilt-building-tenacity-in-kids-adults",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "b7e72caf3c49f8095caa9fad24ba84c6970c276916e62f1a135d6733a39b4f5a",
+  "words": 13565
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-laurie-santos-how-to-achieve-true-happiness-using-science-based-protocols",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "74bce0b75720a0bba08082940b56685c6009433c0d085323514bdf602740d3bd",
+  "words": 12993
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-bernardo-huberman-how-to-use-curiosity-focus-to-create-a-joyful-meaningful-life",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "8540faa92b4146bcee234b43eb55b17f39353dd16a8d29bd9c1bcf26706e5f2b",
+  "words": 10829
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-kelly-starrett-how-to-improve-your-mobility-posture-flexibility",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "270c482af8e804a20710e84c615c23db240908d413983248deb4454a80c5faf7",
+  "words": 13332
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-ethan-kross-how-to-control-your-inner-voice-increase-your-resilience",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "0937648febe5e2fcef0120a62b1b0769c81a766d56509f0756dff6f20fb62bfc",
+  "words": 10838
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-terry-sejnowski-how-to-improve-at-learning-using-neuroscience-ai",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "1d174ed99074c0a0111e827a622f064b16f739dbf8bfdae5c2b203c7b35a337e",
+  "words": 10854
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-allan-schore-how-relationships-shape-your-brain",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "629d37fd36da21c9ea1b4d5e601cc82078bfd9183d6b43717c65c8e03f7a5bb9",
+  "words": 4846
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-shanna-swan-how-to-safeguard-your-hormone-health-fertility",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "9e39a831416dd063aa7c5b7d2f85b0e997988cc0155acf62465750c02fed6787",
+  "words": 8222
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-charan-ranganath-how-to-improve-memory-focus-using-science-protocols",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "c5ce7b50cbd0640967dcbea800ecc20c2b252bd702bd5b0d77f01e064bedc3de",
+  "words": 8011
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-victor-carrion-how-to-heal-from-post-traumatic-stress-disorder",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "fc1be9871cad85b3569212f2acf443943523617fe762d82992c9340cbd24d746",
+  "words": 8010
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-marc-brackett-how-to-increase-your-emotional-intelligence",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "6513f58e56b5eef4fb92fba54a86f51b77aaedbe1f7d018b2a3dadc5dc46bd04",
+  "words": 8116
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-jamil-zaki-how-to-cultivate-a-positive-growth-oriented-mindset",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "185c7458312cc5bf11bcfd383517859cfbb739a8cec5ef70bd76e8d9285ee057",
+  "words": 5408
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-teo-soleymani-how-to-improve-protect-your-skin-health-appearance",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "9b50027c1cb7198fd228b68c612962dfbd29be95e22dc79bc29ca41a1ab01957",
+  "words": 5093
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-layne-norton-tools-for-nutrition-fitness",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "64dd8b3b3efba9120f97b5fac42240256fa4a306420e86fd0d72ac3667155c6e",
+  "words": 10491
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-martha-beck-accessing-your-best-self-with-mind-body-practices-belief-testing-imagination",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e49f199144947b8aa65d08086b733496656bd9d3cc5db1179b56a831e367fc87",
+  "words": 11553
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-peter-attia-supplements-for-longevity-their-efficacy",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "ce6b219a3ea7de973ccf310163649b84d295a41c7861f0542ae9b0a7349a06e3",
+  "words": 7782
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-stacy-sims-female-specific-exercise-nutrition-for-health-performance-longevity",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "80bc2777030b677adc52f43a5444fbc1cccf2444a6eb23504355fc8a210b93ba",
+  "words": 9888
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-stuart-mcgill-build-a-strong-pain-proof-back",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "65b53b0125d47f6c1daa2850ba1afdb70fbc131600452cc9e8840933983ff1d9",
+  "words": 7038
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-matthew-hill-how-cannabis-impacts-health-the-potential-risks",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "737fc39e65f5e1a3b6a573d468eb6d3ef57004a7249a9d5bc9721307d5271613",
+  "words": 10215
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-gabrielle-lyon-how-to-exercise-eat-for-optimal-health-longevity",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "134a470d27e3d3ba65c6650216cec6c2aeb97283e0351e0241ad941ec88a6a30",
+  "words": 9764
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-zachary-knight-the-science-of-hunger-medications-to-combat-obesity",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5b5b9755fd3bbbefd37a60a52ee2d925913b0f4212fbdbbfb62e17ed8c7c1538",
+  "words": 6832
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-jonathan-haidt-how-smartphones-social-media-impact-mental-health-the-realistic-solutions",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "6699181b9bca097920ab1837d8881411eb3621fb626272a570986785748ab9c0",
+  "words": 9814
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-mary-claire-haver-how-to-navigate-menopause-perimenopause-for-maximum-health-vitality",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "ef1de1c7eeffc39cff711e0a16b3284a8e931c48d53dc63f1dc4a795427609d2",
+  "words": 7976
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-diego-bohorquez-the-science-of-your-gut-sense-the-gut-brain-axis",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "6c82d00eb392fab596009e7b9f8cf0c465f1628f452895d571eaf1feeda1621c",
+  "words": 9950
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-gary-steinberg-how-to-improve-brain-health-offset-neurodegeneration",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "fa5e24c15ad6fe791f8bc91dd2f8311fd0c82ca02322e06aba93e0a4e9a5d619",
+  "words": 7299
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matt-walker-the-science-of-dreams-nightmares-lucid-dreaming",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "0edf86f2f2f090f78082efe5956151fbb7153c336d50c1c71555902be072b989",
+  "words": 5634
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-casey-means-transform-your-health-by-improving-metabolism-hormone-blood-sugar-regulation",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "f2659d1db62c78963c2d27aea60d4259451cbf6ea0040bd00dd33e0a507a89b2",
+  "words": 9155
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matt-walker-improve-sleep-to-boost-mood-emotional-regulation",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "7c2c7138098167778fe1906fc5eec9bc819489a494721380754ef3b8242f076c",
+  "words": 5266
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matt-walker-using-sleep-to-improve-learning-creativity-memory",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "8ebc220f263074559de490e6057d6e0aa84208a019392b77d48bbad33ca4bce3",
+  "words": 6853
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-bonnie-halpern-felsher-vaping-alcohol-use-other-risky-youth-behaviors",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "24f9195f373baa950cbc93c279f53d534fb70611ba885f96354410e5b22411c9",
+  "words": 8341
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matt-walker-how-to-structure-your-sleep-use-naps-time-caffeine",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "be57d0d7b489ca05e239fbe1ffbf76cc2a9e681569347098feba6df112819739",
+  "words": 3702
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matthew-walker-protocols-to-improve-your-sleep",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "9a00cd43159ce58c39f53d9f0088c0af6385165d53d78c61fe5f735363aeabea",
+  "words": 6108
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-matthew-walker-the-biology-of-sleep-your-unique-sleep-needs",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "6adc02d8f91a14e710e03b8572c2efa89945da33c1421998e93a60bb4e9dfd5e",
+  "words": 5106
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-ej-chichilnisky-how-the-brain-works-curing-blindness-how-to-navigate-a-career-path",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "42cdbfe5119ac459ed3b45732490a2b4574b5687781b4f670ba4f8eee16b7edb",
+  "words": 7399
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-becky-kennedy-protocols-for-excellent-parenting-improving-relationships-of-all-kinds",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "47258345ad59caab01114c86f9939178d8f681b8af49bada5b148295a86515b4",
+  "words": 8898
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-mark-desposito-how-to-optimize-cognitive-function-brain-health",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "7aa4e2fad7869ef0740b5ee3317dee0da5dcabac9482806f5aadeb6cea7969c7",
+  "words": 9774
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-kay-tye-the-biology-of-social-interactions-and-emotions",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e8c6c3b9751a3bb213da0516a85d2519346479b7809f79195d7e79d59d56e95e",
+  "words": 8041
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/journal-club-with-dr-peter-attia-effects-of-light-dark-on-mental-health-treatments-for-cancer",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "0fb9e4e0ae863df0563d66ea1ed7147a3a9e63eaa0f36d29abbdb92d1045ca9e",
+  "words": 13544
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-robert-lustig-how-sugar-processed-foods-impact-your-health",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "a95157e0b62f761b3dcd046c1eb733ccd357c4cc5563acb571edefaaefe543dc",
+  "words": 12739
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-karen-parker-the-causes-treatments-for-autism",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "8275f393fd9d028b9123e0cb3c1ad023e235273b82d9acd0eafdd57853b6cc23",
+  "words": 10590
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-adam-grant-how-to-unlock-your-potential-motivation-unique-abilities",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5c96e1f6818c2146e7bcf7cb2a9ca860a64d4c89a4927e1f54f23aab17b8dc76",
+  "words": 14730
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-natalie-crawford-female-hormone-health-fertility-vitality",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "b5fea8245ffa3ab378664879522d441bb269dc6b7b7a4b736c7d192884e5c650",
+  "words": 10513
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-michael-eisenberg-improving-male-sexual-health-function-fertility",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "f90f11ebfd1839ff7c6380eb73c95d5a71bc13c2912ab19915d19fa6f698adec",
+  "words": 11004
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-lisa-feldman-barrett-how-to-understand-emotions",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e9218a779377615c047ad81cef80428cbdd85b420a6af156297d4996fdce37f1",
+  "words": 7340
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/guest-series-dr-paul-conti-tools-and-protocols-for-mental-health",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "a9fab1b3af47b0915e814e2e0f5d8de1ffab801088fe49f1bb93969fa75e8e6c",
+  "words": 8090
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/us-surgeon-general-dr-vivek-murthy-efforts-challenges-in-promoting-public-health",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "e71966edec1ee2e265bce9683e0e2f9b915ada5c27b7cf216158557a70bce2eb",
+  "words": 7633
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/journal-club-with-dr-peter-attia-metformin-for-longevity-and-the-power-of-belief-effects",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "204b94dedcc436c2db70eaa3f3fba81e9ab63951b86ea2cca2439ed98eaadf90",
+  "words": 11719
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-david-linden-life-death-and-the-neuroscience-of-your-unique-experience",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "361f5f71b9fc319e532392232c449c5aaf2182ad464a85b354537ee47942f3ab",
+  "words": 7318
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-rena-improving-sexual-and-urological-health-in-males-and-females",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "17b5ee733629ec668b4c001aac8157ce9b233fcbc5402b2865e96d01228a59d7",
+  "words": 13210
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-maya-shankar-how-to-shape-your-identity-and-goals",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "2c0563f991b7862e8224619cf31e9d57aa2c4db86027bbfe1493236b393b1d63",
+  "words": 9476
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-robert-malenka-how-your-brains-reward-circuits-drive-your-choices",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "7905f27dc7400fa3663b19e1a51c9aac82a5a9075f6887bd7885b5c67f282908",
+  "words": 8750
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-jeffrey-goldberg-how-to-improve-your-eye-health-and-offset-vision-loss",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "008bfa8537fcc84464e35fc383cb3a70545656d38650814cfcc2b6bc8453245c",
+  "words": 6612
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-noam-sobel-how-smells-influence-our-hormones-health-and-behavior",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5eb6d15436bcbd7b9274b9f95234e0126dc866e28e4a9b81f4a80c0492b544cb",
+  "words": 9239
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-matthew-macdougall-neuralink-and-technologies-to-enhance-human-brains",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "115e084434dce30e31403653141c25a1c3929c6adef3bb01f39b7268df2f3752",
+  "words": 8984
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-elissa-epel-control-stress-for-healthy-eating-metabolism-and-aging",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "3f62513b0d0405b401bec6ce028079021ed76ffb398b74b0863777ba535f7bfe",
+  "words": 9070
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-peter-attia-improve-vitality-emotional-and-physical-health-and-lifespan",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "02a77260359521f04049ce0bc78d284c538b255e31d883e32cd1313799599c50",
+  "words": 8597
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-jack-feldman-breathing-for-mental-physical-health-and-performance",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "1cb9d7210219d7b72ccb61f010e93b5161f921c83acb9965199b161b8fc6ac44",
+  "words": 5913
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "8d94d79a2a2870e25944e7b0f8e93b50b5aa7bba469bc9275e7817cb50419d0a",
+  "words": 8029
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-david-berson-your-brains-logic-and-function",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "5d49ecb20b06a6017e559bdb9c9a3a05a67373f0c4f4b0a437895e857bf23e01",
+  "words": 7082
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-david-buss-how-humans-select-and-keep-romantic-partners-in-short-and-long-term",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "60c9102abab2a59a2f7037c48be3e1f9274ed3025bf91c121e6249de4f44fcc7",
+  "words": 4918
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-duncan-french-how-to-exercise-for-strength-gains-and-hormone-optimization",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "de439f5235a6fcba421d9367f366ebf704383137e6b1cd535cf3d8fe6f6a90ed",
+  "words": 5771
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-samer-hattar-timing-light-food-exercise-for-better-sleep-energy-mood",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "b09a0d5f43dfeade75735917a9c32857c5e986924c767dc6c0054ca98efe3943",
+  "words": 9326
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-craig-heller-using-temperature-for-performance-brain-and-body-health",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "2e76fdd691078652cfd80849d4ef2aeefcbe3e5f9c10b79350d4c4a2181faedc",
+  "words": 8813
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-matthew-johnson-psychedelic-medicine",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "214b31d4256c9cf5b5fe5bd850db0bf1ef73bc68a795f1fa2bee02099d7e2c5a",
+  "words": 10968
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-robert-sapolsky-science-of-stress-testosterone-and-free-will",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "89fab9437438cf2cd4ad015e6150a08d0276372accbb641fe7aa9d265c5168c9",
+  "words": 4463
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-anna-lembke-understanding-and-treating-addiction",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "b3c629c8733bff35c2ebad1925b19c892668edcc82a2510df214b55a5ec08cd0",
+  "words": 8943
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-matthew-walker-the-science-and-practice-of-perfecting-your-sleep",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "4f0e35f45b15b437e4eb73b9e1cd00e52b731473b9cca72211848f12e5c63905",
+  "words": 11089
+ },
+ {
+  "url": "https://www.hubermanlab.com/episode/dr-lex-fridman-machines-creativity-and-love",
+  "slug": "andrew-huberman",
+  "kind": "Interview transcript",
+  "method": "line/Andrew Huberman",
+  "sha256": "76edebf1e053c3575e83140d7630ef5210bad5cae98140b73e5b1cd0a3a505c6",
+  "words": 8635
  }
 ]

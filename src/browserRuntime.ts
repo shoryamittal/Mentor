@@ -1,10 +1,6 @@
-export const local = false,
+export const local = import.meta.env.MODE === "render",
   cloud = false;
-function unavailable(): never {
-  throw Error("Generative providers require the Node server.");
+export function structured(): never {
+  throw Error("Cloud inference requires the Node server.");
 }
-export {
-  unavailable as structured,
-  unavailable as localApplication,
-  unavailable as localLesson,
-};
+export { localApplication, localLesson } from "../server/local";

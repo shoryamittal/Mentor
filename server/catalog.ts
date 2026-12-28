@@ -41,7 +41,12 @@ export function searchCatalog(
     ...new Set(query.toLowerCase().match(/[a-z0-9]+/g) ?? []),
   ].slice(0, 12);
   const matches = (trainingOnly ? trainingIndex : index)
-    .filter((d) => (!slug || d.page.slug === slug) && d.page.url !== except)
+    .filter(
+      (d) =>
+        (!slug || d.page.slug === slug) &&
+        d.page.url !== except &&
+        (!except || !d.page.discovery),
+    )
     .map((d) => {
       const score = words.reduce(
         (sum, w) =>
@@ -89,7 +94,12 @@ export function relatedPage(question: string, note: Reading) {
   if (!words.length) return;
   const unique = [...new Set(words)].slice(0, 12);
   const top = index
-    .filter((d) => d.page.slug === note.slug && d.page.url !== note.url)
+    .filter(
+      (d) =>
+        d.page.slug === note.slug &&
+        d.page.url !== note.url &&
+        !d.page.discovery,
+    )
     .map((d) => {
       const title = new Set(d.title.match(/[a-z0-9]+/g));
       const score = unique.reduce(

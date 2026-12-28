@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { letterGuide, letters, splitLetters } from "./letters";
+import passages from "./rockefeller.json";
 import type { Reading } from "./shared";
 
 const key = "mentor-council.letters.v1";
@@ -45,6 +46,7 @@ export function Letters({
   const [warning, warn] = useState("");
   const [title, summary, question] = letters[index];
   const n = index + 1;
+  const passage = passages[index];
   const complete = done.includes(index);
   function update(next: number, list = done) {
     const state = { index: next, done: list };
@@ -157,24 +159,52 @@ export function Letters({
           </a>
         </div>
       </article>
+      <details className="paper memoir" key={"memoir" + n}>
+        <summary>In his own words · Memoir, chapter {passage.chapter}</summary>
+        <p>
+          Compare this theme with Rockefeller’s account in{" "}
+          <em>Random Reminiscences of Men and Events</em> (1909). This excerpt
+          comes from the memoir, separate from the attributed letter.
+        </p>
+        <blockquote>{passage.text}</blockquote>
+        <a
+          className="text"
+          href={
+            "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html#CHAPTER_" +
+            passage.chapter +
+            ":~:text=" +
+            encodeURIComponent(passage.text.split(" ").slice(0, 10).join(" "))
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          Read in context <ArrowUpRight />
+        </a>
+      </details>
       <details className="paper">
         <summary>Read alongside your own copy</summary>
         <p>
-          Open a plain text file with headings like “Letter 1” on separate
-          lines. Your text stays in this tab until you leave the reader. Only
-          your place and progress are saved.
+          Open an unencrypted EPUB or plain text file with headings like “Letter
+          1” on separate lines. Your text stays in this tab until you leave the
+          reader. Only your place and progress are saved.
         </p>
         <input
           type="file"
           aria-label="Open your letters file"
-          accept=".txt,text/plain"
+          accept=".txt,.epub,text/plain,application/epub+zip"
           onChange={async (e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
             if (!file) return;
             try {
-              if (file.size > 4_000_000) throw Error();
-              const result = splitLetters(await file.text());
+              const epub = /\.epub$/i.test(file.name);
+              if (file.size > (epub ? 16_000_000 : 4_000_000)) throw Error();
+              const text = epub
+                ? (await import("./epub")).epubText(
+                    new Uint8Array(await file.arrayBuffer()),
+                  )
+                : await file.text();
+              const result = splitLetters(text);
               const first = Number(Object.keys(result)[0]);
               if (!first) throw Error();
               attach(result);
@@ -182,7 +212,7 @@ export function Letters({
               warn("");
             } catch {
               warn(
-                "Choose a text file under 4 MB with numbered Letter or Chapter headings.",
+                "Use numbered Letter or Chapter headings in a TXT file under 4 MB or a DRM-free EPUB under 16 MB.",
               );
             }
           }}
@@ -194,6 +224,17 @@ export function Letters({
         )}
       </details>
       {warning && <p role="alert">{warning}</p>}
+      <p>
+        <a
+          className="text"
+          href="https://archive.org/details/luokefeilexiejie0000luok"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Library record · Chinese edition <ArrowUpRight />
+        </a>{" "}
+        Access depends on library borrowing rights.
+      </p>
       <h3>Check the historical record</h3>
       <p>
         For independently edited correspondence, see{" "}

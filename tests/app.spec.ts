@@ -309,3 +309,60 @@ test("Rockefeller guide, private text, progress and memoir attribution", async (
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
 });
+
+test("read all 38 private EPUB chapters in order with separate historical sources", async ({
+  page,
+}) => {
+  const { zipSync, strToU8 } = await import("fflate");
+  const files: Record<string, Uint8Array> = {
+    "META-INF/container.xml": strToU8(
+      '<container><rootfiles><rootfile full-path="book/package.opf"/></rootfiles></container>',
+    ),
+  };
+  const numbers = Array.from({ length: 38 }, (_, i) => i + 1);
+  files["book/package.opf"] = strToU8(
+    "<package><manifest>" +
+      numbers
+        .map((i) => '<item id="s' + i + '" href="' + i + '.xhtml"/>')
+        .join("") +
+      "</manifest><spine>" +
+      numbers.map((i) => '<itemref idref="s' + i + '"/>').join("") +
+      "</spine></package>",
+  );
+  for (const i of numbers)
+    files["book/" + i + ".xhtml"] = strToU8(
+      '<html xmlns="http://www.w3.org/1999/xhtml"><body><h1>Letter ' +
+        i +
+        "</h1><p>Private reading " +
+        i +
+        "</p><script>hidden content</script></body></html>",
+    );
+  await navigate(page, "Academy");
+  await page.getByRole("button", { name: "38 Letters", exact: true }).click();
+  await page.getByText("Read alongside your own copy").click();
+  await page
+    .getByLabel("Open your letters file")
+    .setInputFiles({
+      name: "letters.epub",
+      mimeType: "application/epub+zip",
+      buffer: Buffer.from(zipSync(files)),
+    });
+  await expect(page.getByText("Close copy (38 letters)")).toBeVisible();
+  const seen = new Set();
+  for (const i of numbers) {
+    await page.getByLabel("Choose letter").selectOption(String(i - 1));
+    await expect(page.locator(".copy p")).toHaveText("Private reading " + i);
+    seen.add(await page.locator(".memoir blockquote").textContent());
+  }
+  expect(seen.size).toBe(38);
+  await page.locator(".memoir summary").click();
+  await expect(page.locator(".memoir a")).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.gutenberg\.org\/cache\/epub\/17090\//,
+  );
+  await page.getByText("Close copy (38 letters)").click();
+  await expect(page.locator(".copy")).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
+    "Private reading",
+  );
+});

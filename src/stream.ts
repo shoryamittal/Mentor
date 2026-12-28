@@ -5,8 +5,11 @@ export async function streamChat(
   signal: AbortSignal,
   progress: (replies: Reply[]) => void,
 ): Promise<State> {
-  if (import.meta.env.MODE === "standalone")
-    return (await import("./standalone")).chat(payload, signal);
+  if (
+    import.meta.env.MODE === "standalone" ||
+    import.meta.env.MODE === "render"
+  )
+    return (await import("./standalone")).chat(payload, signal, progress);
   const res = await fetch("/api/chat", {
     method: "POST",
     signal,

@@ -17,7 +17,7 @@ const lines = [
     distinct(notes) +
     " URLs. Its further reading index contains " +
     format(catalog.length) +
-    " pages. Across the two sets there are " +
+    " links. Across the two sets there are " +
     format(distinct([...notes, ...catalog])) +
     " distinct URLs.",
   "",
@@ -37,7 +37,7 @@ const lines = [
   "",
   "A selection can be a single article, letter, lecture, abstract, interview segment, newsletter section or book. A source can occur in multiple columns. Some works span multiple pages and a single document can contain separately signed sections. Coverage falls short of 1,000 verified works and 30 years of material per person. The data is particularly limited for Frankl, whose two translated excerpts share one PBS page.",
   "",
-  "| Mentor | Checked passages | Cited URLs | Indexed pages | Training selections | Words | Training examples | Held-out examples | Baseline loss | Model loss |",
+  "| Mentor | Checked passages | Cited URLs | Indexed links | Training selections | Words | Training examples | Held-out examples | Baseline loss | Model loss |",
   "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ...mentors.map((m) => {
     const owned = (s) => s.slug === m.slug;
@@ -59,6 +59,36 @@ const lines = [
       " |"
     );
   }),
+  "",
+  "## How to interpret index counts",
+  "",
+  format(
+    mentors.filter(
+      (m) => catalog.filter((p) => p.slug === m.slug).length >= 1000,
+    ).length,
+  ) +
+    " mentors have at least 1,000 indexed links each. The goal of 1,000 independently verified works per mentor remains open. A link can lead to a translation, a different edition of the same book, a news story, a library record, a publisher page or a podcast with multiple speakers.",
+  "",
+  format(catalog.filter((p) => p.discovery).length) +
+    " additional discovery records are marked with `discovery` in the catalog. They are excluded from the training manifest, answer evidence and automatic topic recommendations. The archive collects title and URL metadata, with filters for name, subject and duplicates. A shared name or a misleading catalog description can still produce false matches. Metadata was retrieved from the indexes below. Audio was not downloaded and full texts were not verified for this set.",
+  "",
+  "| Discovery source | Links |",
+  "| --- | ---: |",
+  ...Object.entries(
+    catalog
+      .filter((p) => p.discovery)
+      .reduce((n, p) => {
+        const key = p.kind.split(" · ")[0];
+        n[key] = (n[key] || 0) + 1;
+        return n;
+      }, {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, n]) => "| " + name + " | " + format(n) + " |"),
+  "",
+  "Publisher feeds include Naval, Huberman Lab, The Game, The Cal Newport Show, Jocko Podcast, Warrior Kid, The Jordan B. Peterson Podcast, Modern Wisdom and The Peter Attia Drive. Feed links point to the publisher’s episode page, Apple Podcasts or an audio URL supplied by the publisher. Some open a third-party audio player or use a measurement redirect.",
+  "",
+  "The 38 Rockefeller study pairings use 38 separate extracts from the 1909 memoir. They are verified against chapter text with `python scripts/check_memoir.py`. They are not counted as 38 additional works or used as evidence of authorship of the collection attributed to Rockefeller.",
   "",
   "## What the models learn",
   "",

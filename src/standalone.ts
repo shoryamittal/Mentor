@@ -1,10 +1,16 @@
 import mentors from "../server/canon.json";
-import { answer } from "../server/engine.ts";
+import { answer, lesson, local, mentor } from "../server/engine.ts";
 import { readings } from "../server/library.ts";
 import { training } from "../server/models.ts";
 import { searchCatalog } from "../server/catalog.ts";
 import { applyChange, change } from "../server/changes.ts";
-import type { Question, State, Entry } from "./shared";
+import {
+  forReading,
+  type Reply,
+  type Question,
+  type State,
+  type Entry,
+} from "./shared";
 
 const key = "mentor-council.workspace.v1";
 function read(): State {
@@ -34,7 +40,18 @@ function save(state: State) {
 export function request(path: string, payload?: unknown) {
   const state = read();
   if (path === "data")
-    return { mentors, state, readings, training, local: false, live: false };
+    return { mentors, state, readings, training, local, live: local };
+  if (path === "lesson" && local) {
+    const { slug, sourceId, goal } = payload as {
+      slug: string;
+      sourceId?: string;
+      goal: string;
+    };
+    const m = mentor(slug);
+    const s = readings.find((r) => r.slug === slug && r.id === sourceId);
+    if (sourceId && !s) throw Error("Wrong mentor");
+    return lesson(s ? forReading(m, s) : m, goal);
+  }
   if (path !== "change") throw Error("This action needs a server.");
   applyChange(state, change.parse(payload));
   return save(state);
@@ -63,7 +80,11 @@ function recall(entries: Entry[], question: string) {
   }
   return hit;
 }
-export async function chat(payload: object, signal: AbortSignal) {
+export async function chat(
+  payload: object,
+  signal: AbortSignal,
+  progress: (items: Reply[]) => void,
+) {
   signal.throwIfAborted();
   const q = payload as Question;
   const before = localStorage.getItem(key);
@@ -73,7 +94,12 @@ export async function chat(payload: object, signal: AbortSignal) {
     turns: [],
   };
   const entry = state.memory ? recall(state.entries, q.question) : undefined;
-  const turn = await answer(q, thread.turns, entry);
+  const history = thread.turns.map((t) =>
+    t.memory && (!state.memory || !state.entries.some((e) => e.id === t.memory))
+      ? { ...t, replies: t.replies.map((r) => ({ ...r, step: "", body: "" })) }
+      : t,
+  );
+  const turn = await answer(q, history, entry, { signal, progress });
   signal.throwIfAborted();
   if (localStorage.getItem(key) !== before)
     throw Error(

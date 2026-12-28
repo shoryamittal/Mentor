@@ -8,7 +8,15 @@ A personal mentorship app for thinking through decisions, practicing mental mode
 
 [Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshoryamittal%2FMentor) · [Deploy on Render](https://render.com/deploy?repo=https://github.com/shoryamittal/Mentor)
 
-The included `vercel.json` and `render.yaml` build a static Guide edition with `npm run build:static`. Serve the contents of `dist-static/` over HTTPS. The browser loads all trained word models, references and lessons. It runs routing, the roundtable, exercises and journal matching locally. No API key, external database or inference service is used. Each browser stores its own unencrypted workspace in local storage on that origin. Export it from settings before clearing browser data or moving to a new address. Avoid shared browser profiles for sensitive notes.
+### Render · Generative AI
+The free Node web service in `render.yaml` serves the browser application. Choose **Download AI** to fetch the pinned [Qwen3 1.7B Q4_K_M](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF) directly from Hugging Face. This download is 1.11 GB and can take several minutes. Keep Council chat open during setup. Use an up-to-date desktop browser with at least 4 GB of free RAM and 2 GB of free disk space. Some phones and private windows lack enough storage or memory. A free Render service can take a minute to wake up after inactivity.
+
+The browser checks the model digest, saves the weights when supported and runs generation locally through WebAssembly. Use **Start AI** on later visits. Workspace settings can remove the model while keeping your notes. The model download reveals your network address to the hosting provider. Questions, journal matches, private book files and generated text stay on your device. No app API key is required. Each site address has a separate browser workspace.
+
+For local testing, run `npm ci --include=dev`, `npm run build:render` and `npm run start:render`. The server uses PORT or 10000 and exposes GET /healthz. In another terminal, run `npm run test:device`. It starts an isolated temporary Chromium profile and downloads the model. With a previously verified copy on disk, use `MODEL_FILE="$PWD/data/qwen.gguf" npm run test:device` to exercise recovery from a failed network request and a damaged model. `APP_URL` selects a deployed site.
+
+### Vercel · Guide
+The included `vercel.json` builds a static Guide edition with `npm run build:static`. Serve the contents of `dist-static/` over HTTPS. The browser loads all trained word models, references and lessons. It runs routing, the roundtable, exercises and journal matching locally. No API key, external database or inference service is used. Each browser stores its own unencrypted workspace in local storage on that origin. Export it from settings before clearing browser data or moving to a new address. Avoid shared browser profiles for sensitive notes.
 
 Use `npm run check:static` to build and run the desktop and phone tests for this edition. These tests also check for unexpected network requests. For generative replies, personalized lessons and SQLite storage, use the Node edition below.
 
@@ -45,7 +53,7 @@ An OpenAI key takes precedence. With no key, the server uses the installed local
 
 ## The 38 Letters
 
-Open **Academy → 38 Letters** or start from John D. Rockefeller’s profile. Each letter has a short original study note, a reflection question and a source link. The reader remembers your place in this browser. You can open your own numbered plain text copy for side-by-side reading. Its text stays in memory until you leave the reader.
+Open **Academy → 38 Letters** or start from John D. Rockefeller’s profile. Each letter has a short original study note, a reflection question and a source link. The reader remembers your place in this browser. Each study note is paired with a different verified extract from Rockefeller’s 1909 memoir and a link to its chapter. You can open your own numbered text file (up to 4 MB) or DRM-free EPUB (up to 16 MB, with up to 12 MB of chapter markup) for side-by-side reading. Use Letter 1 or Chapter 1 headings through number 38. Its text stays in memory until you leave the reader.
 
 ![Reading guide with chapter navigation and progress](docs/letters.png)
 
@@ -59,7 +67,7 @@ The [2021 edition](https://openlibrary.org/books/OL50534999M) is attributed to R
 
 **Ask another mentor** carries over your question and clears the previous reading. Each speaker has a separate prompt, reasoning method, source and history filter. Roundtable passes the previous suggested action without its author's identity. The closing verdict combines the three exercises. If the match is indirect or generation fails, you still get a labeled exercise. **Test yourself** asks you to link an exercise to its idea and explains the answer. The daily practice cycles through all 120 readings.
 
-**Further reading** searches a separate index of over 3,000 pages that were publicly accessible at collection time. These include chapters, interviews, abstracts, organizational publications and secondary commentary. They are leads for independent study. Only the checked passages supply claims for answers. See the [coverage and methodology](docs/research.md) for the breakdown by person.
+**Further reading** searches a separate index of over 19,000 links including metadata from publisher feeds and library databases. Some works require separate access. The number of URLs differs from the number of distinct works. These include chapters, interviews, abstracts, organizational publications and secondary commentary. They are leads for independent study. Only the checked passages supply claims for answers. See the [coverage and methodology](docs/research.md) for the breakdown by person.
 
 **Training sources** lists the selections used to build each mentor’s word model. Filter by mentor to see the number of sources, words and training examples. The models learned from attributed material including essays, letters, speeches, speaker turns, translations and coauthored work. Each model helps select a reading and ranks words from that reading for the generator. Qwen and OpenAI retain their original base weights.
 
@@ -69,9 +77,9 @@ Coverage varies widely. The collection falls short of 1,000 verified references 
 
 The Node edition is designed for personal use on a trusted server. A random HttpOnly cookie identifies the workspace for a browser. Clearing cookies loses the link to that workspace. Settings include a JSON export. Protect the database and backups as private documents. SQLite stores the text unencrypted in `data/council.sqlite` by default. Keep the data directory on persistent storage.
 
-The Express server binds to loopback by default. Public hosting requires an authentication layer, TLS, appropriate data retention and cost controls. The optional `npm run cloud` command listens on all interfaces for an access-controlled preview. Do not expose a server carrying API credentials directly to the public.
+The personal SQLite server binds to loopback by default. Public hosting requires an authentication layer, TLS, appropriate data retention and cost controls. The optional `npm run cloud` command listens on all interfaces for an access-controlled preview. Do not expose a server carrying API credentials directly to the public.
 
-Local and guide processing keep user content on the app server. In OpenAI mode the question, recent chat context and at most one relevant journal entry (when enabled) may be sent to OpenAI. A personalized lesson sends the learning goal. Deleting a journal item removes it from retrieval. Delete any conversations containing it separately. Stopping a request cancels local generation, but an external provider may already have processed a submitted request.
+In the personal Node edition, local and guide processing keep user content on the app server. In OpenAI mode the question, recent chat context and at most one relevant journal entry (when enabled) may be sent to OpenAI. A personalized lesson sends the learning goal. Deleting a journal item removes it from retrieval. Delete any conversations containing it separately. Stopping a request cancels local generation, but an external provider may already have processed a submitted request.
 
 Each profile has a curated reading list, framework, source note, exercise and contemporary example. The search index contains metadata and selected keywords. Full texts stay with their publishers. Verify important claims against the cited work. AI responses can be wrong. Seek qualified advice for medical, mental health, financial or legal decisions.
 
@@ -100,6 +108,7 @@ To independently verify the short search phrases, install Python 3 and Poppler's
 ```sh
 python -m pip install requests beautifulsoup4 lxml
 python scripts/verify_sources.py
+python scripts/check_memoir.py
 ```
 
 This contacts the original publishers. The release check matched 120 of 120 search phrases across 89 URLs. The script reports inaccessible pages separately from missing phrases. Pages can change and servers may block automated requests. Verify the speaker and the interpretation by reading the surrounding text.

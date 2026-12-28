@@ -244,3 +244,23 @@ test("every curriculum reading can be found with a practical question", async ()
   }
   assert.equal(seen.size, readings.length);
 });
+
+test("publisher and library metadata are separate from inference and training records", () => {
+  const fresh = catalog.filter((d) => d.discovery);
+  assert.ok(fresh.length > 12000);
+  const metadata = new Set(fresh.map((d) => d.url));
+  assert.ok(readings.every((r) => !metadata.has(r.url)));
+  for (const r of readings) {
+    assert.ok(
+      searchCatalog(r.concept, r.slug, 3, r.url).pages.every(
+        (p) => !metadata.has(p.url),
+      ),
+    );
+  }
+  for (const m of profiles) {
+    const training = searchCatalog("", m.slug, 5000, "", true);
+    for (const record of training.pages) {
+      assert.ok(!metadata.has(record.url));
+    }
+  }
+});

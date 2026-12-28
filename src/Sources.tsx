@@ -60,7 +60,10 @@ function Further({
     if (related) params.set("related", related);
     const timer = setTimeout(async () => {
       try {
-        if (import.meta.env.MODE === "standalone") {
+        if (
+          import.meta.env.MODE === "standalone" ||
+          import.meta.env.MODE === "render"
+        ) {
           const r = (await import("./standalone")).findPages(params);
           if (!c.signal.aborted) set(r);
           return;
@@ -94,9 +97,10 @@ function Further({
         </p>
       ) : (
         <p>
-          {results.total.toLocaleString()} indexed pages · Ranked by title and
-          topic. Includes interviews, related organizations and commentary.
-          These pages are for exploration and may include other speakers.
+          {results.total.toLocaleString()} indexed links · Includes publication
+          records, episodes and commentary. Index entries can include guests and
+          different editions of a work. See Checked passages for evidence used
+          in answers.
         </p>
       )}
       {results.pages.map((p) => (

@@ -15,3 +15,4 @@ training/cache/
 
 dist-static/
 .vercel/
+dist-render/

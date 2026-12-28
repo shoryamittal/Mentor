@@ -1,19 +1,12 @@
 services:
   - type: web
-    name: the-mentor-council
-    runtime: static
-    buildCommand: npm ci --include=dev && npm run build:static
-    staticPublishPath: ./dist-static
+    name: the-mentor-council-ai
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build:render
+    startCommand: npm run start:render
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
         value: 24.22.3
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: no-referrer
-      - path: /*
-        name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"

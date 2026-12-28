@@ -1,3 +1,5 @@
+import { DeviceSetup } from "./DeviceSetup";
+const deviceAI = import.meta.env.MODE === "render";
 import { Letters } from "./LetterReader";
 import {
   TrainingSummary,
@@ -59,7 +61,10 @@ import { day, streak, forReading, dailyReading } from "./shared";
 import "./style.css";
 
 async function api<T>(path: string, payload?: unknown): Promise<T> {
-  if (import.meta.env.MODE === "standalone")
+  if (
+    import.meta.env.MODE === "standalone" ||
+    import.meta.env.MODE === "render"
+  )
     return (await import("./standalone")).request(path, payload) as T;
   const response = await fetch(
     "/api/" + path,
@@ -217,6 +222,7 @@ function ornament() {
 type ModalName =
   "profile" | "select" | "mentor" | "entry" | "lesson" | "delete";
 function App({ data }: { data: Data }) {
+  const [ready, onReady] = useState(!deviceAI);
   const [state, set] = useState(data.state),
     [page, setPage] = useState<Page>("Council chat"),
     [modal, show] = useState<ModalName>();
@@ -375,6 +381,10 @@ function App({ data }: { data: Data }) {
       write("");
       return;
     }
+    if (!ready) {
+      notify("Start Qwen3 above the question to generate a reply.");
+      return;
+    }
     const targeted = selected && mode !== "Roundtable" ? "Direct" : mode;
     if (selected) {
       choose(selected);
@@ -458,6 +468,9 @@ function App({ data }: { data: Data }) {
   function composer() {
     return (
       <div className="composer">
+        {deviceAI && (
+          <DeviceSetup ready={ready} onReady={onReady} disabled={busy} />
+        )}
         {mode === "Direct" && (
           <div className="direct-context">
             <Portrait m={direct} />
@@ -775,7 +788,9 @@ function App({ data }: { data: Data }) {
                 <small>
                   {t.live
                     ? "AI interpretation"
-                    : "Guide mode · Curated exercises"}
+                    : deviceAI
+                      ? "Curated exercise · No generated answer"
+                      : "Guide mode · Curated exercises"}
                   {t.memory ? " · Journal context used" : ""}
                 </small>
               </article>
@@ -1133,6 +1148,8 @@ function App({ data }: { data: Data }) {
   }
   function personalize(m: Mentor) {
     if (!data.live) return null;
+    if (!ready)
+      return <p>Start Qwen3 in Council chat to personalize this lesson.</p>;
     return (
       <form
         className="add row"
@@ -1285,6 +1302,28 @@ function App({ data }: { data: Data }) {
                 defaultValue={state.name}
               />
             </label>
+            {deviceAI && (
+              <button
+                type="button"
+                className="text"
+                disabled={busy}
+                onClick={async () => {
+                  try {
+                    await (await import("./device")).removeModel();
+                    onReady(false);
+                    notify(
+                      "Model removed. Your notes and chats are still here.",
+                    );
+                  } catch {
+                    notify(
+                      "Unable to remove AI. Close other tabs and try again.",
+                    );
+                  }
+                }}
+              >
+                Remove downloaded AI
+              </button>
+            )}
             <label className="row">
               <input
                 name="memory"
@@ -1294,8 +1333,11 @@ function App({ data }: { data: Data }) {
               Use relevant journal entries in chats
             </label>
             <p>
-              {import.meta.env.MODE === "standalone"
-                ? "Guide mode runs the trained word models and selects checked readings in your browser."
+              {import.meta.env.MODE === "standalone" ||
+              import.meta.env.MODE === "render"
+                ? deviceAI
+                  ? "Qwen3 runs on this device. Only the model download contacts Hugging Face. Your questions and journal stay in your browser."
+                  : "Guide mode runs the trained word models and selects checked readings in your browser."
                 : data.local
                   ? "Local AI runs Qwen3 1.7B on this server. Your chats and journal context stay on this server."
                   : data.live
@@ -1303,7 +1345,8 @@ function App({ data }: { data: Data }) {
                     : "Guide mode uses local topic matching and curated exercises. Run npm run setup:local or set OPENAI_API_KEY in .env and restart the server to enable AI."}
             </p>
             <p>
-              {import.meta.env.MODE === "standalone"
+              {import.meta.env.MODE === "standalone" ||
+              import.meta.env.MODE === "render"
                 ? "Your workspace stays in this browser on this site. Export it before clearing site data or changing addresses."
                 : "Data is stored on this server for this browser. Clearing cookies disconnects your workspace."}{" "}
               Removing an entry does not erase past replies.
@@ -1507,7 +1550,15 @@ function App({ data }: { data: Data }) {
             <span>
               {state.name}
               <small>
-                {data.local ? "Local AI" : data.live ? "AI mode" : "Guide mode"}
+                {deviceAI
+                  ? ready
+                    ? "On-device AI"
+                    : "Set up AI"
+                  : data.local
+                    ? "Local AI"
+                    : data.live
+                      ? "AI mode"
+                      : "Guide mode"}
               </small>
             </span>
             <Settings />

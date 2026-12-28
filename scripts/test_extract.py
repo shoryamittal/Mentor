@@ -18,12 +18,24 @@ class Extraction(unittest.TestCase):
                         ("Host", "intro"),
                         ("Guest", "first"),
                         ("Other Guest", "another opinion"),
+                        ("Dr. Pașca", "other speaker's opinion"),
+                        ("Speaker 3", "another turn"),
+                        ("O'Connor", "another turn"),
                         ("Guest", "last"),
                         ("Host", "bye"),
                     ]
                 )
                 self.assertEqual(extract(transcript, method + "/Guest"), "first last")
                 self.assertEqual(extract(transcript, method + "/Someone"), "")
+
+    def test_spliced_turn(self):
+        self.assertEqual(
+            extract(
+                "Host:\nOne. Dr. Guest Name: Never include this.\nHost:\nTwo.",
+                "line/Host",
+            ),
+            "One. Two.",
+        )
 
     def test_newsletter(self):
         source = "sent by\nJames Clear\n3 IDEAS FROM ME\n“first”\n2 QUOTES FROM OTHERS\nsecond"

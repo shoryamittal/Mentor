@@ -1,37 +1,61 @@
 # Source coverage and training
 
-The Mentor Council has 120 checked passages from 89 URLs. Its further reading index contains 3,428 pages. Across the two sets there are 3,429 distinct URLs.
+The Mentor Council has 120 checked passages from 89 URLs. Its further reading index contains 19,603 links. Across the two sets there are 19,604 distinct URLs.
 
-The training collection includes 2,544 selections from 2,543 URLs, totaling 7,049,336 words before filtering and splitting. Training used 1,114,976 examples. The validation sets used 49,355 and the held-out sets used 132,178. Each example predicts one vocabulary word from six previous content words. Windows within a block overlap.
+The training collection includes 2,623 selections from 2,622 URLs, totaling 7,743,087 words before filtering and splitting. Training used 1,204,503 examples. The validation sets used 49,354 and the held-out sets used 142,834. Each example predicts one vocabulary word from six previous content words. Windows within a block overlap.
 
 A selection can be a single article, letter, lecture, abstract, interview segment, newsletter section or book. A source can occur in multiple columns. Some works span multiple pages and a single document can contain separately signed sections. Coverage falls short of 1,000 verified works and 30 years of material per person. The data is particularly limited for Frankl, whose two translated excerpts share one PBS page.
 
-| Mentor | Checked passages | Cited URLs | Indexed pages | Training selections | Words | Training examples | Held-out examples | Baseline loss | Model loss |
+| Mentor | Checked passages | Cited URLs | Indexed links | Training selections | Words | Training examples | Held-out examples | Baseline loss | Model loss |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Marcus Aurelius | 5 | 4 | 18 | 12 | 44,718 | 5,275 | 536 | 5.7257 | 5.7043 |
-| Naval Ravikant | 5 | 5 | 53 | 14 | 90,637 | 10,592 | 945 | 6.3044 | 6.1327 |
-| James Clear | 5 | 5 | 671 | 667 | 411,556 | 66,976 | 7,905 | 6.8459 | 6.4296 |
-| Warren Buffett | 5 | 4 | 33 | 27 | 307,343 | 56,895 | 6,992 | 6.7604 | 5.9749 |
-| Andrew Huberman | 5 | 5 | 355 | 173 | 2,052,827 | 300,197 | 37,285 | 6.8879 | 6.1893 |
-| Alex Hormozi | 5 | 5 | 73 | 65 | 370,584 | 47,897 | 5,725 | 6.7390 | 6.3795 |
-| David Goggins | 5 | 3 | 8 | 3 | 37,662 | 3,202 | 290 | 5.3454 | 5.1658 |
-| Cal Newport | 5 | 5 | 868 | 845 | 498,989 | 84,538 | 9,563 | 6.8811 | 6.6714 |
-| Robert Greene | 5 | 5 | 62 | 56 | 137,661 | 20,106 | 2,277 | 6.8726 | 6.7116 |
-| Jocko Willink | 5 | 3 | 79 | 4 | 70,332 | 7,220 | 738 | 5.9479 | 5.7344 |
-| Jordan B. Peterson | 5 | 3 | 27 | 11 | 121,036 | 14,716 | 1,637 | 6.6637 | 6.4781 |
-| Carl Gustav Jung | 5 | 3 | 14 | 2 | 307,770 | 52,069 | 6,194 | 6.9525 | 6.6197 |
-| Nassim Nicholas Taleb | 5 | 5 | 41 | 30 | 17,231 | 1,545 | 118 | 5.1448 | 4.8654 |
-| Chris Williamson | 5 | 4 | 18 | 18 | 233,698 | 28,128 | 3,244 | 6.7942 | 6.6409 |
-| Charlie Munger | 5 | 2 | 21 | 6 | 57,058 | 8,221 | 910 | 6.2706 | 6.0411 |
-| Ray Dalio | 5 | 3 | 28 | 15 | 90,905 | 13,116 | 1,436 | 6.2347 | 5.6054 |
-| Viktor Frankl | 5 | 2 | 9 | 1 | 2,306 | 284 | 21 | 4.2328 | 4.1051 |
-| Seneca | 5 | 2 | 137 | 126 | 412,937 | 60,060 | 7,265 | 6.9284 | 6.7706 |
-| Richard Feynman | 5 | 3 | 125 | 116 | 791,173 | 167,138 | 20,357 | 6.5207 | 5.5766 |
-| Peter Attia | 5 | 5 | 589 | 202 | 319,672 | 54,451 | 6,112 | 6.9689 | 6.2984 |
-| Elon Musk | 5 | 4 | 69 | 49 | 281,170 | 39,942 | 4,451 | 6.8190 | 6.3403 |
-| Bill Gates | 5 | 5 | 79 | 65 | 176,988 | 36,149 | 4,289 | 6.7936 | 6.4486 |
-| Jensen Huang | 5 | 4 | 41 | 36 | 183,256 | 32,526 | 3,562 | 6.6606 | 6.1322 |
-| John D. Rockefeller | 5 | 1 | 10 | 1 | 31,827 | 3,733 | 326 | 5.7737 | 5.6292 |
+| Marcus Aurelius | 5 | 4 | 1173 | 12 | 44,718 | 5,275 | 536 | 5.7257 | 5.7043 |
+| Naval Ravikant | 5 | 5 | 389 | 14 | 90,637 | 10,592 | 945 | 6.3044 | 6.1327 |
+| James Clear | 5 | 5 | 870 | 667 | 411,489 | 66,977 | 7,890 | 6.8476 | 6.4351 |
+| Warren Buffett | 5 | 4 | 1017 | 27 | 307,343 | 56,895 | 6,992 | 6.7604 | 5.9749 |
+| Andrew Huberman | 5 | 5 | 649 | 252 | 2,748,414 | 390,013 | 47,921 | 6.8745 | 6.2167 |
+| Alex Hormozi | 5 | 5 | 1348 | 65 | 370,544 | 47,915 | 5,724 | 6.7561 | 6.3937 |
+| David Goggins | 5 | 3 | 309 | 3 | 37,662 | 3,202 | 290 | 5.3454 | 5.1658 |
+| Cal Newport | 5 | 5 | 1389 | 845 | 498,989 | 84,538 | 9,563 | 6.8811 | 6.6714 |
+| Robert Greene | 5 | 5 | 217 | 56 | 137,661 | 20,106 | 2,277 | 6.8726 | 6.7116 |
+| Jocko Willink | 5 | 3 | 1149 | 4 | 68,839 | 6,953 | 771 | 5.9174 | 5.7258 |
+| Jordan B. Peterson | 5 | 3 | 1003 | 11 | 121,036 | 14,716 | 1,637 | 6.6637 | 6.4781 |
+| Carl Gustav Jung | 5 | 3 | 1364 | 2 | 307,770 | 52,069 | 6,194 | 6.9525 | 6.6197 |
+| Nassim Nicholas Taleb | 5 | 5 | 341 | 30 | 17,231 | 1,545 | 118 | 5.1448 | 4.8654 |
+| Chris Williamson | 5 | 4 | 1162 | 18 | 233,583 | 28,106 | 3,244 | 6.7942 | 6.6445 |
+| Charlie Munger | 5 | 2 | 251 | 6 | 56,937 | 8,202 | 913 | 6.2742 | 6.0572 |
+| Ray Dalio | 5 | 3 | 252 | 15 | 90,905 | 13,116 | 1,436 | 6.2347 | 5.6054 |
+| Viktor Frankl | 5 | 2 | 919 | 1 | 2,306 | 284 | 21 | 4.2328 | 4.1051 |
+| Seneca | 5 | 2 | 1099 | 126 | 412,937 | 60,060 | 7,265 | 6.9284 | 6.7706 |
+| Richard Feynman | 5 | 3 | 599 | 116 | 791,173 | 167,138 | 20,357 | 6.5207 | 5.5766 |
+| Peter Attia | 5 | 5 | 1080 | 202 | 319,672 | 54,451 | 6,112 | 6.9689 | 6.2984 |
+| Elon Musk | 5 | 4 | 1398 | 49 | 281,170 | 39,942 | 4,451 | 6.8190 | 6.3403 |
+| Bill Gates | 5 | 5 | 1008 | 65 | 176,988 | 36,149 | 4,289 | 6.7936 | 6.4486 |
+| Jensen Huang | 5 | 4 | 365 | 36 | 183,256 | 32,526 | 3,562 | 6.6606 | 6.1322 |
+| John D. Rockefeller | 5 | 1 | 252 | 1 | 31,827 | 3,733 | 326 | 5.7737 | 5.6292 |
+
+## How to interpret index counts
+
+12 mentors have at least 1,000 indexed links each. The goal of 1,000 independently verified works per mentor remains open. A link can lead to a translation, a different edition of the same book, a news story, a library record, a publisher page or a podcast with multiple speakers.
+
+16,096 additional discovery records are marked with `discovery` in the catalog. They are excluded from the training manifest, answer evidence and automatic topic recommendations. The archive collects title and URL metadata, with filters for name, subject and duplicates. A shared name or a misleading catalog description can still produce false matches. Metadata was retrieved from the indexes below. Audio was not downloaded and full texts were not verified for this set.
+
+| Discovery source | Links |
+| --- | ---: |
+| Publisher feed | 4,955 |
+| Apple Podcasts | 3,517 |
+| Open Library | 3,186 |
+| The Guardian | 1,824 |
+| Crossref | 1,789 |
+| Semantic Scholar | 377 |
+| Internet Archive | 188 |
+| PubMed | 129 |
+| Related article | 78 |
+| CORE | 32 |
+| Author or publisher page | 21 |
+
+Publisher feeds include Naval, Huberman Lab, The Game, The Cal Newport Show, Jocko Podcast, Warrior Kid, The Jordan B. Peterson Podcast, Modern Wisdom and The Peter Attia Drive. Feed links point to the publisher’s episode page, Apple Podcasts or an audio URL supplied by the publisher. Some open a third-party audio player or use a measurement redirect.
+
+The 38 Rockefeller study pairings use 38 separate extracts from the 1909 memoir. They are verified against chapter text with `python scripts/check_memoir.py`. They are not counted as 38 additional works or used as evidence of authorship of the collection attributed to Rockefeller.
 
 ## What the models learn
 

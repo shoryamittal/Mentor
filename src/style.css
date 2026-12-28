@@ -1633,3 +1633,43 @@ footer .text {
     padding: 8px 5px;
   }
 }
+
+.device {
+  display: block;
+  padding: 0 0 13px;
+  margin: 0 0 13px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.device small {
+  display: block;
+}
+.device button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.device [role="alert"] {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.device input {
+  width: 100%;
+}
+.device.ready {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 13px;
+}
+.memoir blockquote {
+  font:
+    1.12rem/1.65 "Source Serif 4 Variable",
+    Georgia,
+    serif;
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--accent);
+}
