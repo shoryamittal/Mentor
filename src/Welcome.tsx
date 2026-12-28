@@ -1,3 +1,4 @@
+import { Consent } from "./Usage";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -172,6 +173,7 @@ export function Welcome({
             <ArrowLeft /> Back
           </button>
         )}
+        {import.meta.env.MODE === "render" && <Consent />}
         <div className="progress-dots">
           {[0, 1, 2].map((n) => (
             <i key={n} className={step === n ? "selected" : ""} />

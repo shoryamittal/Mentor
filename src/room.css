@@ -1266,3 +1266,46 @@ dialog.share {
     width: min(76%, 285px);
   }
 }
+
+.consent {
+  margin: 22px auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  max-width: 820px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+.consent > div:first-child {
+  flex: 1 1 310px;
+}
+.consent strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+.consent small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.consent .row {
+  gap: 8px;
+}
+.consent button {
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 13px;
+}
+.consent button:hover {
+  background: var(--soft);
+}

@@ -1,3 +1,4 @@
+import { track } from "./Usage";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -107,6 +108,7 @@ function Reminder({ today }: { today: string }) {
     );
     a.download = "mentor-council.ics";
     a.click();
+    track("reminder");
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
   return (

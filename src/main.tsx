@@ -1,4 +1,6 @@
 const hostedAI = import.meta.env.MODE === "render";
+import { Consent, track, trackChange, useVisits } from "./Usage";
+import type { Feature } from "./metrics";
 import { Letters } from "./LetterReader";
 import {
   Inspector,
@@ -276,6 +278,34 @@ function App({ data }: { data: Data }) {
     comparing("");
     setFocus("");
   };
+  useVisits();
+  useEffect(() => {
+    const sections: Record<string, Feature> = {
+      "Frameworks Lab": "lab",
+      Constellation: "map",
+      Sources: "library",
+      "Test yourself": "quiz",
+      "38 Letters": "letters",
+    };
+    const views: Partial<Record<Page, Feature>> = {
+      "Daily 1%": "daily",
+      Progress: "progress",
+      History: "history",
+      "Action list": "tasks",
+      Journal: "journalView",
+      Academy: sections[section] ?? "academy",
+    };
+    const feature = views[page];
+    if (feature) track(feature);
+  }, [page, section]);
+  useEffect(() => {
+    if (inspected) track("source");
+  }, [inspected]);
+  useEffect(() => {
+    if (modal === "duel") track("duelView");
+    if (modal === "audit") track("checkin");
+    if (modal === "mentor" || modal === "lesson") track(modal);
+  }, [modal]);
   function navigate(target: Page) {
     customize(undefined);
     setPage(target);
@@ -343,6 +373,7 @@ function App({ data }: { data: Data }) {
     loading(true);
     try {
       set(await api<State>("change", body));
+      trackChange(body);
       notify(message);
       return true;
     } catch (err) {
@@ -450,6 +481,7 @@ function App({ data }: { data: Data }) {
           report,
         ),
       );
+      track(challenge ? "cross" : targeted === "Roundtable" ? "round" : "chat");
       write("");
       cross(undefined);
     } catch (error) {
@@ -768,6 +800,7 @@ function App({ data }: { data: Data }) {
                 </div>
               )}
               {composer()}
+              {hostedAI && <Consent />}
               <section className="featured">
                 <div className="row between">
                   <h2>
@@ -1315,6 +1348,7 @@ function App({ data }: { data: Data }) {
               goal: new FormData(e.currentTarget).get("goal"),
             });
             customize(result);
+            if (result.live) track("adapt");
             notify(
               result.live
                 ? "Lesson personalized"
@@ -1490,6 +1524,7 @@ function App({ data }: { data: Data }) {
             }}
           >
             <h2>Workspace settings</h2>
+            {hostedAI && <Consent settings />}
             <label>
               Workspace name
               <input
@@ -1891,19 +1926,26 @@ function App({ data }: { data: Data }) {
   );
 }
 const root = createRoot(document.getElementById("root")!);
-api<Data>("data")
-  .then((data) => {
-    mentors = data.mentors;
-    root.render(<App data={data} />);
-  })
-  .catch(() =>
-    root.render(
-      <div className="empty">
-        Couldn’t load your Council.{" "}
-        <button onClick={() => location.reload()}>
-          <RotateCcw />
-          Retry
-        </button>
-      </div>,
-    ),
+if (hostedAI && /^\/analytics\/?$/.test(location.pathname)) {
+  document.documentElement.classList.add("dark");
+  document.title = "Analytics · The Mentor Council";
+  void import("./Analytics").then(({ Analytics }) =>
+    root.render(<Analytics />),
   );
+} else
+  api<Data>("data")
+    .then((data) => {
+      mentors = data.mentors;
+      root.render(<App data={data} />);
+    })
+    .catch(() =>
+      root.render(
+        <div className="empty">
+          Couldn’t load your Council.{" "}
+          <button onClick={() => location.reload()}>
+            <RotateCcw />
+            Retry
+          </button>
+        </div>,
+      ),
+    );

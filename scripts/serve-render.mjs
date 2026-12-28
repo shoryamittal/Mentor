@@ -1,3 +1,4 @@
+import { mountAnalytics } from "../server/analytics.ts";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
@@ -29,6 +30,17 @@ app.use((_req, res, next) => {
   });
   next();
 });
+const analytics = mountAnalytics(app, {
+  url: process.env.ANALYTICS_REDIS_URL,
+  admin: process.env.ANALYTICS_ADMIN_KEY,
+  salt: process.env.ANALYTICS_SALT,
+});
+app.get("/analytics", (_req, res) =>
+  res
+    .set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" })
+    .type("html")
+    .send(html),
+);
 app.get("/healthz", (_req, res) =>
   res.json({ status: "ok", model: "LFM2.5-350M", inference: "server" }),
 );
@@ -165,4 +177,4 @@ app.use(
 const server = app.listen(Number(process.env.PORT || 10000), "0.0.0.0", () =>
   console.log("Serving The Mentor Council with server-side inference"),
 );
-process.on("SIGTERM", () => server.close());
+process.on("SIGTERM", () => server.close(() => analytics?.disconnect()));

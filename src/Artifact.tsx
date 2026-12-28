@@ -1,3 +1,4 @@
+import { track } from "./Usage";
 import { useState, useEffect, useRef } from "react";
 import { Pause, Play, Share2, Copy, Download, X } from "lucide-react";
 import type { Reading } from "./shared";
@@ -59,6 +60,7 @@ export function Listen({ text }: { text: string }) {
     };
     api.cancel();
     api.resume();
+    phrase.onstart = () => track("listen");
     api.speak(phrase);
     status("playing");
   }
@@ -233,6 +235,7 @@ export function Share({
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
       }
+      track("share");
     } catch {
       notice(
         copy
