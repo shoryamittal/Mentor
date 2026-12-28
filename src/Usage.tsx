@@ -128,7 +128,7 @@ export function Consent({ settings = false }: { settings?: boolean }) {
         </small>
         {settings && (
           <small>
-            Live records expire after 90 days. Encrypted backups expire within 7
+            Live records expire after 90 days. Encrypted backups expire within 8
             more days. Turning this off removes the ID from this browser and
             stops new reports.
           </small>
