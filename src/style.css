@@ -1634,35 +1634,10 @@ footer .text {
   }
 }
 
-.device {
+.hosted-notice {
   display: block;
-  padding: 0 0 13px;
-  margin: 0 0 13px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-  line-height: 1.55;
-}
-.device small {
-  display: block;
-}
-.device button {
-  min-height: 36px;
-  padding: 7px 12px;
-  font-size: 14px;
-}
-.device [role="alert"] {
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-.device input {
-  width: 100%;
-}
-.device.ready {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  color: var(--accent);
-  font-size: 13px;
+  margin: 0 0 10px;
+  line-height: 1.45;
 }
 .memoir blockquote {
   font:
@@ -1672,4 +1647,14 @@ footer .text {
   margin: 1.2em 0;
   padding-left: 1em;
   border-left: 2px solid var(--accent);
+}
+.reader-results {
+  display: grid;
+  gap: 4px;
+  max-height: 16rem;
+  overflow: auto;
+}
+.reader-results .text {
+  text-align: left;
+  justify-content: flex-start;
 }

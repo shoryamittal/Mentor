@@ -264,3 +264,22 @@ test("publisher and library metadata are separate from inference and training re
     }
   }
 });
+
+test("hosted lesson lookup is unambiguous and record checks stay distinct from evidence", () => {
+  assert.equal(new Set(readings.map((r) => r.concept)).size, readings.length);
+  const labels = new Set([
+    "Publisher feed matched",
+    "Training text hash matched",
+    "Catalog metadata matched",
+    "Page title matched",
+  ]);
+  for (const r of catalog) {
+    if (r.check) assert.ok(labels.has(r.check));
+    if (r.discovery) assert.notEqual(r.check, "Training text hash matched");
+  }
+  for (const m of profiles) {
+    const choices = readings.filter((r) => r.concept === m.framework);
+    assert.equal(choices.length, 1);
+    assert.equal(choices[0].slug, m.slug);
+  }
+});

@@ -1,5 +1,4 @@
-import { DeviceSetup } from "./DeviceSetup";
-const deviceAI = import.meta.env.MODE === "render";
+const hostedAI = import.meta.env.MODE === "render";
 import { Letters } from "./LetterReader";
 import {
   TrainingSummary,
@@ -222,7 +221,6 @@ function ornament() {
 type ModalName =
   "profile" | "select" | "mentor" | "entry" | "lesson" | "delete";
 function App({ data }: { data: Data }) {
-  const [ready, onReady] = useState(!deviceAI);
   const [state, set] = useState(data.state),
     [page, setPage] = useState<Page>("Council chat"),
     [modal, show] = useState<ModalName>();
@@ -381,10 +379,6 @@ function App({ data }: { data: Data }) {
       write("");
       return;
     }
-    if (!ready) {
-      notify("Start Qwen3 above the question to generate a reply.");
-      return;
-    }
     const targeted = selected && mode !== "Roundtable" ? "Direct" : mode;
     if (selected) {
       choose(selected);
@@ -468,8 +462,11 @@ function App({ data }: { data: Data }) {
   function composer() {
     return (
       <div className="composer">
-        {deviceAI && (
-          <DeviceSetup ready={ready} onReady={onReady} disabled={busy} />
+        {hostedAI && (
+          <small className="hosted-notice">
+            AI runs on Render · Your question and recent context are sent for
+            each reply.{state.memory ? " Journal context is on." : ""}
+          </small>
         )}
         {mode === "Direct" && (
           <div className="direct-context">
@@ -788,7 +785,7 @@ function App({ data }: { data: Data }) {
                 <small>
                   {t.live
                     ? "AI interpretation"
-                    : deviceAI
+                    : hostedAI
                       ? "Curated exercise · No generated answer"
                       : "Guide mode · Curated exercises"}
                   {t.memory ? " · Journal context used" : ""}
@@ -1148,8 +1145,6 @@ function App({ data }: { data: Data }) {
   }
   function personalize(m: Mentor) {
     if (!data.live) return null;
-    if (!ready)
-      return <p>Start Qwen3 in Council chat to personalize this lesson.</p>;
     return (
       <form
         className="add row"
@@ -1302,28 +1297,6 @@ function App({ data }: { data: Data }) {
                 defaultValue={state.name}
               />
             </label>
-            {deviceAI && (
-              <button
-                type="button"
-                className="text"
-                disabled={busy}
-                onClick={async () => {
-                  try {
-                    await (await import("./device")).removeModel();
-                    onReady(false);
-                    notify(
-                      "Model removed. Your notes and chats are still here.",
-                    );
-                  } catch {
-                    notify(
-                      "Unable to remove AI. Close other tabs and try again.",
-                    );
-                  }
-                }}
-              >
-                Remove downloaded AI
-              </button>
-            )}
             <label className="row">
               <input
                 name="memory"
@@ -1335,8 +1308,8 @@ function App({ data }: { data: Data }) {
             <p>
               {import.meta.env.MODE === "standalone" ||
               import.meta.env.MODE === "render"
-                ? deviceAI
-                  ? "Qwen3 runs on this device. Only the model download contacts Hugging Face. Your questions and journal stay in your browser."
+                ? hostedAI
+                  ? "Liquid AI’s LFM2.5-350M runs on Render. The server processes your question or goal, the last question for this mentor and, if enabled, a matching journal excerpt. The app does not store them on the server."
                   : "Guide mode runs the trained word models and selects checked readings in your browser."
                 : data.local
                   ? "Local AI runs Qwen3 1.7B on this server. Your chats and journal context stay on this server."
@@ -1550,10 +1523,8 @@ function App({ data }: { data: Data }) {
             <span>
               {state.name}
               <small>
-                {deviceAI
-                  ? ready
-                    ? "On-device AI"
-                    : "Set up AI"
+                {hostedAI
+                  ? "Render AI"
                   : data.local
                     ? "Local AI"
                     : data.live

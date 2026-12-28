@@ -23,16 +23,17 @@
     "build:static": "tsc --noEmit && node server/models.ts && vite build --mode standalone --outDir dist-static",
     "test:static": "TEST_STATIC=1 playwright test",
     "check:static": "npm run build:static && npm run test:static",
-    "build:render": "tsc --noEmit && vite build --mode render --outDir dist-render",
-    "start:render": "node scripts/serve-render.mjs",
-    "test:device": "node tests/device.mjs"
+    "build:render": "tsc --noEmit && vite build --mode render --outDir dist-render && node scripts/compress-render.mjs && npm ci --prefix local-ai --ignore-scripts && node --use-env-proxy local-ai/install.mjs --render",
+    "start:render": "MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072 node --max-old-space-size=96 --expose-gc scripts/serve-render.mjs",
+    "test:render": "node tests/render.mjs",
+    "test:pressure": "node tests/render-pressure.mjs",
+    "test:endurance": "MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072 node --max-old-space-size=96 --expose-gc tests/render-endurance.mjs",
+    "test:render-roster": "node tests/render-roster.mjs",
+    "test:render-flows": "node tests/render-flows.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/source-serif-4": "^6.0.1",
-    "@noble/hashes": "2.5.1",
-    "@wllama/wllama": "4.1.0",
-    "@wllama/wllama-compat": "4.1.0",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "fflate": "0.8.4",

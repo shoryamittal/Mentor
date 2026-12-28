@@ -26,6 +26,7 @@ type IndexResults = {
   total: number;
   pages: {
     words?: number;
+    check?: string;
     title: string;
     url: string;
     kind: string;
@@ -100,7 +101,8 @@ function Further({
           {results.total.toLocaleString()} indexed links · Includes publication
           records, episodes and commentary. Index entries can include guests and
           different editions of a work. See Checked passages for evidence used
-          in answers.
+          in answers. A title or metadata match confirms a record, not
+          authorship.
         </p>
       )}
       {results.pages.map((p) => (
@@ -109,7 +111,9 @@ function Further({
             {p.title}
             <small>
               {mentors && mentors.find((m) => m.slug === p.slug)?.name + " · "}
-              {p.kind} · {p.words && p.words.toLocaleString() + " words · "}
+              {p.kind} ·{" "}
+              {!trainingOnly && (p.check ?? "Unconfirmed record") + " · "}
+              {p.words && p.words.toLocaleString() + " words · "}
               {new URL(p.url).hostname.replace(/^www\./, "")}
             </small>
           </span>

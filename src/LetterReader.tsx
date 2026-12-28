@@ -43,6 +43,16 @@ export function Letters({
     }
   }, []);
   const [copy, attach] = useState<Record<number, string>>({});
+  const [query, search] = useState("");
+  const matches = letters
+    .map(([title, summary, prompt], i) => ({
+      i,
+      title,
+      haystack: [title, summary, prompt, passages[i].text, copy[i + 1] ?? ""]
+        .join(" ")
+        .toLowerCase(),
+    }))
+    .filter((item) => item.haystack.includes(query.trim().toLowerCase()));
   const [warning, warn] = useState("");
   const [title, summary, question] = letters[index];
   const n = index + 1;
@@ -90,6 +100,38 @@ export function Letters({
         value={done.length}
         max={letters.length}
       />
+      <details className="paper">
+        <summary>Search the 38 letters and study notes</summary>
+        <input
+          type="search"
+          aria-label="Search this reader"
+          value={query}
+          maxLength={120}
+          placeholder="Find a phrase…"
+          onChange={(e) => search(e.target.value)}
+        />
+        <small>
+          Search includes memoir passages and any copy you opened here. It stays
+          in this tab.
+        </small>
+        {query.trim() && (
+          <div className="reader-results">
+            <p>{matches.length} matching sections</p>
+            {matches.map(({ i, title }) => (
+              <button
+                className="text"
+                key={i}
+                onClick={() => {
+                  update(i);
+                  search("");
+                }}
+              >
+                Letter {i + 1} · {title}
+              </button>
+            ))}
+          </div>
+        )}
+      </details>
       <article className="paper">
         <div className="row between">
           <button
@@ -185,8 +227,9 @@ export function Letters({
         <summary>Read alongside your own copy</summary>
         <p>
           Open an unencrypted EPUB or plain text file with headings like “Letter
-          1” on separate lines. Your text stays in this tab until you leave the
-          reader. Only your place and progress are saved.
+          1”, “Letter IV” or “Chapter Thirty-Eight” on separate lines. Your text
+          stays in this tab until you leave the reader. Only your place and
+          progress are saved.
         </p>
         <input
           type="file"
@@ -217,8 +260,23 @@ export function Letters({
             }
           }}
         />
+        {Object.keys(copy).length > 0 && Object.keys(copy).length < 38 && (
+          <p>
+            Missing from your file or unrecognized headings ·{" "}
+            {letters
+              .map((_, i) => i + 1)
+              .filter((n) => !copy[n])
+              .join(", ")}
+          </p>
+        )}
         {Object.keys(copy).length > 0 && (
-          <button className="text" onClick={() => attach({})}>
+          <button
+            className="text"
+            onClick={() => {
+              attach({});
+              search("");
+            }}
+          >
             Close copy ({Object.keys(copy).length} letters)
           </button>
         )}

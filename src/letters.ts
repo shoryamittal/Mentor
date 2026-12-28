@@ -195,16 +195,55 @@ export const letters = [
   ],
 ] as const;
 
+// Accept common heading styles without interpreting prose as a chapter break.
+const units =
+  "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(
+    " ",
+  );
+const numerals = new Map<string, number>();
+for (let n = 1; n <= letters.length; n++) {
+  const ten = Math.floor(n / 10),
+    unit = n % 10;
+  numerals.set(String(n), n);
+  numerals.set(
+    "x".repeat(ten) +
+      ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"][unit],
+    n,
+  );
+  numerals.set(
+    n < 20
+      ? units[n]
+      : (ten === 2 ? "twenty" : "thirty") + (unit ? " " + units[unit] : ""),
+    n,
+  );
+}
 export function splitLetters(text: string) {
-  const chunks = text
-    .replace(/\r\n?/g, "\n")
-    .split(/^[ \t]*(?:letter|chapter)[ \t]+(\d{1,2})\b[^\n]*$/gim);
   const result: Record<number, string> = {};
-  for (let i = 1; i < chunks.length; i += 2) {
-    const n = Number(chunks[i]);
-    const section = chunks[i + 1]?.trim();
-    if (n > 0 && n <= letters.length && section)
-      result[n] = [result[n], section].filter(Boolean).join("\n\n");
+  const pages = text
+    .replace(/\r\n?/g, "\n")
+    .split(
+      /^[ \t]*(?:letter|chapter)[ \t]+(?:no\.?[ \t]*|#)?(\d{1,2}|[xiv]+|(?:twenty|thirty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b[^\n]*$/gim,
+    );
+  let current = 0;
+  for (let i = 1; i < pages.length; i += 2) {
+    const raw = pages[i]
+      .toLowerCase()
+      .replace("-", " ")
+      .replace(/^0(?=\d)/, "");
+    const n = numerals.get(raw);
+    if (!n && !/^\d+$/.test(raw)) {
+      if (current)
+        result[current] = (
+          (result[current] ?? "") +
+          "\n" +
+          pages[i + 1]
+        ).trim();
+      continue;
+    }
+    current = n ?? 0;
+    const section = pages[i + 1].trim();
+    if (current && section)
+      result[current] = [result[current], section].filter(Boolean).join("\n\n");
   }
   return result;
 }

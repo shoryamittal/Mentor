@@ -15,17 +15,21 @@ import {
 const key = "mentor-council.workspace.v1";
 function read(): State {
   const raw = localStorage.getItem(key);
-  return raw
-    ? JSON.parse(raw)
-    : {
-        name: "My workspace",
-        entries: [],
-        actions: [],
-        chats: [],
-        lessons: [],
-        days: [],
-        memory: true,
-      };
+  if (raw) {
+    const state: State = JSON.parse(raw);
+    if (local && !localStorage.getItem(key + ".serverConsent"))
+      state.memory = false;
+    return state;
+  }
+  return {
+    name: "My workspace",
+    entries: [],
+    actions: [],
+    chats: [],
+    lessons: [],
+    days: [],
+    memory: !local,
+  };
 }
 function save(state: State) {
   try {
@@ -53,8 +57,12 @@ export function request(path: string, payload?: unknown) {
     return lesson(s ? forReading(m, s) : m, goal);
   }
   if (path !== "change") throw Error("This action needs a server.");
-  applyChange(state, change.parse(payload));
-  return save(state);
+  const update = change.parse(payload);
+  applyChange(state, update);
+  save(state);
+  if (local && update.op === "profile")
+    localStorage.setItem(key + ".serverConsent", "1");
+  return state;
 }
 function recall(entries: Entry[], question: string) {
   const ignore = new Set(
