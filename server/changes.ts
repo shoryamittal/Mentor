@@ -1,3 +1,4 @@
+import { duelFor, outcomes } from "../src/duels.ts";
 import { z } from "zod";
 import { slugSchema } from "./engine.ts";
 import type { State } from "../src/shared.ts";
@@ -32,6 +33,18 @@ export const change = z.discriminatedUnion("op", [
   z.object({ op: z.literal("check"), id, date, checked: z.boolean() }),
   z.object({ op: z.literal("learn"), slug: slugSchema }),
   z.object({ op: z.literal("daily"), date }),
+  z.object({
+    op: z.literal("duel"),
+    date,
+    key: z.string().max(32),
+    side: z.union([z.literal(0), z.literal(1)]),
+  }),
+  z.object({
+    op: z.literal("reviewDuel"),
+    date,
+    played: date,
+    outcome: z.enum(outcomes),
+  }),
   z.object({
     op: z.literal("welcome"),
     goal: z
@@ -71,6 +84,24 @@ export const change = z.discriminatedUnion("op", [
 ]);
 export function applyChange(s: State, c: z.infer<typeof change>) {
   switch (c.op) {
+    case "duel": {
+      if (
+        s.duels?.some((p) => p.date === c.date) ||
+        duelFor(s, c.date).key !== c.key
+      )
+        break;
+      (s.duels ??= []).push({ date: c.date, key: c.key, side: c.side });
+      applyChange(s, { op: "daily", date: c.date });
+      break;
+    }
+    case "reviewDuel": {
+      const record = s.duels?.find((p) => p.date === c.played);
+      if (record && c.played < c.date && !record.outcome) {
+        record.outcome = c.outcome;
+        applyChange(s, { op: "daily", date: c.date });
+      }
+      break;
+    }
     case "welcome": {
       if (s.welcome !== undefined) break;
       s.welcome = c.goal;

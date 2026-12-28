@@ -1,3 +1,4 @@
+import { DuelHistory } from "./Duel";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
   ChevronLeft,
@@ -410,8 +411,15 @@ export function Progress({ mentors, notes, state, today, study }: Props) {
         />
       </div>
       <small>
-        Daily card +10 XP · Completed action +20 XP · Saved canvas +30 XP
+        Daily card or duel +10 XP · Completed action +20 XP · Saved canvas +30
+        XP
       </small>
+      <DuelHistory
+        state={state}
+        mentors={mentors}
+        notes={notes}
+        study={study}
+      />
       <div className="paper">
         <h2>365 days of practice</h2>
         <small>

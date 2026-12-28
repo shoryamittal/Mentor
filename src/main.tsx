@@ -64,6 +64,7 @@ import type {
 import { day, forReading } from "./shared";
 import "./style.css";
 import "./room.css";
+import { DuelBanner, Duel } from "./Duel";
 import { Trace, Pending, Tension, stance, Accountability } from "./Chamber";
 import { Lab, Constellation } from "./Academy";
 import { Daily, Progress } from "./Ritual";
@@ -205,6 +206,7 @@ function Modal({
   );
 }
 type ModalName =
+  | "duel"
   | "palette"
   | "audit"
   | "profile"
@@ -726,6 +728,15 @@ function App({ data }: { data: Data }) {
               <p>Bring a decision. Explore the thinking behind each answer.</p>
             </div>
             <div className="center">
+              {mode === "Auto" && (
+                <DuelBanner
+                  mentors={mentors}
+                  state={state}
+                  today={today}
+                  open={() => show("duel")}
+                  busy={busy}
+                />
+              )}
               {mode !== "Direct" && (
                 <div className="situations">
                   {situations.map(([title, q, slug], i) => (
@@ -1330,6 +1341,20 @@ function App({ data }: { data: Data }) {
   }
   function popup() {
     switch (modal) {
+      case "duel":
+        return (
+          <Duel
+            key={today}
+            state={state}
+            today={today}
+            mentors={mentors}
+            notes={data.readings}
+            write={change}
+            busy={busy}
+            save={buttonSave}
+            progress={() => navigate("Progress")}
+          />
+        );
       case "audit":
         return (
           <Accountability

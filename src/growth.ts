@@ -1,3 +1,4 @@
+import { chosen } from "./duels.ts";
 import { day, type State, type Mentor, type Reading } from "./shared.ts";
 export type Write = (body: object, message?: string) => Promise<boolean>;
 export type CanvasDoc = {
@@ -124,12 +125,14 @@ export function metrics(state: State, mentors: Mentor[], notes: Reading[]) {
   const add = (slug?: string) => {
     if (slug && group(slug) >= 0) counts[group(slug)]++;
   };
+  for (const entry of state.duels ?? []) add(chosen(entry)[0].split("/")[0]);
   for (const item of state.practice ?? [])
     add(notes.find((r) => r.id === item.id)?.slug);
   for (const doc of state.canvases ?? []) add(tools[doc.tool]?.slugs[0]);
   const done = state.actions.filter((a) => a.done);
   for (const a of done) add(mentors.find((m) => m.name === a.source)?.slug);
   const xp =
+    (state.duels?.length ?? 0) * 10 +
     (state.practice?.length ?? 0) * 10 +
     done.length * 20 +
     (state.canvases?.length ?? 0) * 30;

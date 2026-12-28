@@ -228,3 +228,60 @@ test("briefing selects the offline voice, changes speed and stops on navigation"
     ),
   ).toContain("image/png");
 });
+
+test("daily duel, calendar, results, source ownership and next-day review", async ({
+  page,
+}) => {
+  test.setTimeout(55000);
+  await page.clock.setFixedTime(new Date("2027-12-31T11:00:00"));
+  await page.reload();
+  await page.getByText("Focus & Procrastination").click();
+  await page.getByText("Get my first challenge").click();
+  await page.getByText("Accept Challenge").click();
+  const banner = page.getByRole("button", { name: "Daily Duel", exact: true });
+  await expect(banner).toContainText("zero motivation");
+  await banner.click();
+  await page.locator(".duel-paths button").first().click();
+  await expect(page.locator(".duel-result")).toContainText("+10 XP");
+  await expect(page.locator(".duel-reveal")).toContainText("James Clear");
+  await page.getByText(/See Cal Newport/).click();
+  await expect(page.locator(".duel-reveal")).toContainText("Cal Newport");
+  await page.locator(".duel .basis summary").click();
+  await expect(page.locator(".inspector blockquote")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByText("Back to my pick").click();
+  await page.locator(".duel-remind summary").click();
+  await page.getByLabel("Reminder time").fill("14:05");
+  const download = page.waitForEvent("download");
+  await page.getByText("Download .ics").click();
+  const ics = await readFile(await (await download).path(), "utf8");
+  expect(ics).toContain("DTSTART:20280101T140500");
+  expect(ics).not.toMatch(/RRULE|James Clear|motivation|Procrastination/);
+  await page.reload();
+  await banner.click();
+  await expect(page.locator(".duel-reveal")).toContainText("James Clear");
+  await page.getByText(/duel played/).click();
+  await expect(page.locator(".seal-grid button")).toHaveCount(24);
+  await expect(page.locator(".seal-grid .collected")).toHaveCount(1);
+  await expect(page.locator(".stats")).toContainText("10 XP");
+  await page.clock.setFixedTime(new Date("2028-01-01T09:00:00"));
+  await page.reload();
+  await banner.click();
+  await expect(page.locator(".review-move")).toContainText("Make it tiny");
+  await page.getByText("Mixed", { exact: true }).click();
+  await expect(page.locator(".duel-feedback")).toContainText(
+    "Reserve the hour",
+  );
+  await page.getByText("Play today’s duel").click();
+  await page.locator(".duel-paths button").last().click();
+  await page.getByText(/duels played/).click();
+  await expect(page.locator(".stats")).toContainText("20 XP");
+  await expect(page.locator(".duel-history")).toContainText("Mixed");
+  await expect(page.locator(".seal-grid .collected")).toHaveCount(2);
+  await viewport(page);
+  await page.clock.setFixedTime(new Date("2028-01-06T09:00:00"));
+  await page.reload();
+  await banner.click();
+  await page.getByText("Skip to today’s duel").click();
+  await expect(page.locator(".duel-paths button")).toHaveCount(2);
+});

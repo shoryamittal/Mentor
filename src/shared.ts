@@ -75,6 +75,7 @@ export type State = {
   lessons: string[];
   days: string[];
   memory: boolean;
+  duels?: import("./duels.ts").PickRecord[];
   welcome?: number;
   target?: 5 | 15 | 30;
   practice?: { date: string; id: string }[];

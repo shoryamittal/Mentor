@@ -35,6 +35,18 @@ try {
       true,
     );
     const key = "mentor-council.workspace.v1";
+    await page.locator(".duel-banner").click();
+    await page
+      .locator(".duel-paths button")
+      .nth(width === 390 ? 0 : 1)
+      .click();
+    await page.locator(".duel-result").waitFor();
+    const move = await page.locator(".duel-reveal > h2").innerText();
+    await page.reload();
+    await page.locator(".duel-banner").click();
+    assert.equal(await page.locator(".duel-reveal > h2").innerText(), move);
+    assert.equal(posts.length, 0);
+    console.log(width, "Daily Duel saved locally", move);
     await page.evaluate(
       (key) =>
         localStorage.setItem(

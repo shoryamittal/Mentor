@@ -156,3 +156,67 @@ test("changing target at the cycle boundary never repeats today's completed card
   assert.equal(cards.length, 30);
   assert.equal(new Set(cards.map((c) => c.id)).size, 30);
 });
+
+import { chosen, duels, duelFor, outcomes } from "../src/duels.ts";
+test("duel choices cover the entire roster with readings from distinct mentors in every pair", () => {
+  assert.equal(duels.length, 24);
+  assert.equal(new Set(duels.map((d) => d.key)).size, 24);
+  const seen = new Set<string>();
+  for (const duel of duels) {
+    const pair = duel.paths.map(
+      ([id]) => readings.find((r) => r.id === id)!.slug,
+    );
+    assert.notEqual(...(pair as [string, string]));
+    pair.forEach((s) => seen.add(s));
+  }
+  assert.deepEqual(seen, new Set(mentors.map((m) => m.slug)));
+});
+test("one duel per active day, from any starter goal, with no repeats or duplicate XP", () => {
+  for (let start = -1; start < goals.length; start++) {
+    const state = empty();
+    state.welcome = start;
+    const cycle = new Set<string>();
+    for (let i = 0; i < 24; i++) {
+      const today = shift(date, 2 * i);
+      const d = duelFor(state, today);
+      if (!i) assert.equal(d, duels[Math.max(0, start)]);
+      cycle.add(d.key);
+      const op = { op: "duel", key: d.key, date: today, side: i % 2 };
+      applyChange(state, change.parse(op));
+      applyChange(state, change.parse({ ...op, side: 1 - (i % 2) }));
+      assert.equal(chosen(state.duels!.at(-1)!), d.paths[i % 2]);
+      assert.equal(duelFor(state, today), d);
+    }
+    assert.equal(cycle.size, 24);
+    assert.equal(duelFor(state, shift(date, 50)), duels[Math.max(0, start)]);
+    assert.equal(metrics(state, mentors, readings).xp, 240);
+    assert.equal(state.days.length, 24);
+  }
+});
+test("duel reviews must follow a choice, do not overwrite feedback, and give no extra XP", () => {
+  const state = empty();
+  const op = {
+    op: "duel",
+    date,
+    key: duelFor(state, date).key,
+    side: 0,
+  } as const;
+  assert.ok(!change.safeParse({ ...op, side: 2 }).success);
+  applyChange(state, { ...op, key: "unknown" });
+  assert.equal(state.duels?.length ?? 0, 0);
+  applyChange(state, op);
+  const tomorrow = shift(date, 1);
+  const review = {
+    op: "reviewDuel",
+    date,
+    played: date,
+    outcome: outcomes[1],
+  } as const;
+  applyChange(state, review);
+  assert.equal(state.duels?.[0]?.outcome, undefined);
+  for (const outcome of [outcomes[1], ...outcomes])
+    applyChange(state, change.parse({ ...review, date: tomorrow, outcome }));
+  assert.deepEqual(state.days, [date, tomorrow]);
+  assert.equal(metrics(state, mentors, readings).xp, 10);
+  assert.equal(state.duels?.[0]?.outcome, "Mixed");
+});
