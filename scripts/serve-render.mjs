@@ -5,8 +5,6 @@ import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { readFileSync, accessSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { Busy, complete } from "../local-ai/render.mjs";
-import { trainedWords } from "../server/models.ts";
 import {
   readings,
   checkApplication,
@@ -19,6 +17,30 @@ const base = fileURLToPath(new URL("../dist-render/", import.meta.url));
 const html = readFileSync(base + "index.html", "utf8");
 for (const [, asset] of html.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g))
   accessSync(base + asset);
+// The free service sleeps between visits. Start HTTP without making the
+// dashboard, backups and assets wait on the native model or training data.
+let inference;
+let modelState = "idle";
+function loadInference() {
+  if (!inference) {
+    modelState = "loading";
+    inference = Promise.all([
+      import("../local-ai/render.mjs"),
+      import("../server/models.ts"),
+    ]).then(
+      ([{ Busy, complete }, { trainedWords }]) => {
+        modelState = "ready";
+        return { Busy, complete, trainedWords };
+      },
+      () => {
+        modelState = "unavailable";
+        console.error("Could not initialize server inference");
+        return null;
+      },
+    );
+  }
+  return inference;
+}
 const app = express();
 app.disable("x-powered-by");
 if (process.env.RENDER) app.set("trust proxy", 1);
@@ -50,8 +72,21 @@ app.get("/analytics", (_req, res) =>
     .send(html),
 );
 app.get("/healthz", (_req, res) =>
-  res.json({ status: "ok", model: "LFM2.5-350M", inference: "server" }),
+  res.json({
+    status: "ok",
+    model: "LFM2.5-350M",
+    inference: "server",
+    modelState,
+  }),
 );
+// Start warming as soon as the main page has been sent. API clients can
+// also start the shared initialization directly on their first request.
+app.get(["/", "/index.html"], (_req, res, next) => {
+  res.once("finish", () => {
+    void loadInference();
+  });
+  next();
+});
 const input = z.strictObject({
   slug: z.string().max(60),
   sourceId: z.string().max(120),
@@ -110,6 +145,11 @@ app.post(
       controller.signal,
       AbortSignal.timeout(85000),
     ]);
+    const engine = await loadInference();
+    if (res.destroyed) return;
+    if (!engine) return res.sendStatus(503);
+    if (signal.aborted) return res.sendStatus(504);
+    const { Busy, complete, trainedWords } = engine;
     const bias = trainedWords(
       slug,
       question,
@@ -183,6 +223,6 @@ app.use(
   }),
 );
 const server = app.listen(Number(process.env.PORT || 10000), "0.0.0.0", () =>
-  console.log("Serving The Mentor Council with server-side inference"),
+  console.log("The Mentor Council HTTP server is ready"),
 );
 process.on("SIGTERM", () => server.close(() => analytics?.disconnect()));

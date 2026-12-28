@@ -399,8 +399,11 @@ export function Analytics() {
   const [busy, load] = useState(false),
     [error, warn] = useState("");
   const request = useRef<AbortController | null>(null);
+  const [connecting, showConnection] = useState(false);
   function logout() {
     request.current?.abort();
+    request.current = null;
+    showConnection(false);
     key.current = "";
     display(undefined);
     warn("");
@@ -411,42 +414,99 @@ export function Analytics() {
     return () => window.removeEventListener("pagehide", logout);
   }, []);
   async function refresh() {
-    if (busy) return;
+    if (request.current || !key.current) return;
     const controller = new AbortController();
+    const { signal } = controller;
     request.current = controller;
     load(true);
     warn("");
+    let authenticated = !!report;
+    const slow = window.setTimeout(() => showConnection(true), 2500);
+    const timeout = window.setTimeout(() => controller.abort(), 75000);
     try {
-      const res = await fetch("/api/analytics/report", {
-        cache: "no-store",
-        credentials: "omit",
-        redirect: "error",
-        signal: AbortSignal.any([
-          controller.signal,
-          AbortSignal.timeout(12000),
-        ]),
-        headers: { Authorization: "Bearer " + key.current },
-      });
-      if (res.status === 401) {
-        key.current = "";
-        display(undefined);
-        warn("Check your owner key and try again.");
+      for (let attempt = 0; attempt < 6; attempt++) {
+        if (attempt) {
+          showConnection(true);
+          await new Promise<void>((resolve) => {
+            const timer = window.setTimeout(
+              resolve,
+              Math.min(attempt * 2000, 10000),
+            );
+            signal.addEventListener(
+              "abort",
+              () => {
+                clearTimeout(timer);
+                resolve();
+              },
+              { once: true },
+            );
+          });
+        }
+        signal.throwIfAborted();
+        const res = await fetch("/api/analytics/report", {
+          cache: "no-store",
+          credentials: "omit",
+          redirect: "error",
+          signal,
+          headers: { Authorization: "Bearer " + key.current },
+        }).catch(() => null);
+        signal.throwIfAborted();
+        if (
+          !res ||
+          [502, 503, 504].includes(res.status) ||
+          res.headers.get("content-type")?.includes("text/html")
+        )
+          continue;
+        if (res.status === 401 || res.status === 403) {
+          logout();
+          warn(
+            res.status === 401
+              ? "Check your owner key and try again."
+              : "Open the dashboard directly on the Mentor Council website.",
+          );
+          return;
+        }
+        if (res.status === 429) {
+          warn("Too many refreshes. Try again in a minute.");
+          return;
+        }
+        if (!res.ok) throw Error();
+        const data = await res.json();
+        if (!Array.isArray(data?.days) || data.days.length !== 90)
+          throw Error();
+        signal.throwIfAborted();
+        authenticated = true;
+        display(data);
         return;
       }
-      if (res.status === 429) {
-        warn("Too many refreshes. Try again in a minute.");
-        return;
-      }
-      if (!res.ok) throw Error();
-      const data = await res.json();
-      if (!controller.signal.aborted) display(data);
+      throw Error();
     } catch {
-      if (!controller.signal.aborted)
+      if (request.current === controller)
         warn("Analytics is temporarily unavailable. Please retry.");
     } finally {
-      if (!controller.signal.aborted) load(false);
+      clearTimeout(slow);
+      clearTimeout(timeout);
+      if (request.current === controller) {
+        request.current = null;
+        showConnection(false);
+        load(false);
+        if (!authenticated) key.current = "";
+      }
     }
   }
+  useEffect(() => {
+    if (!report) return;
+    const update = () => {
+      if (document.visibilityState === "visible" && navigator.onLine)
+        void refresh();
+    };
+    const timer = window.setInterval(update, 60000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [report]);
   return (
     <div className="analytics">
       <div className="dash-head row between wrap">
@@ -456,7 +516,9 @@ export function Analytics() {
         </div>
         {report ? (
           <div className="row wrap">
-            <small>Updated {report.asOf.slice(11, 16)} UTC</small>
+            <small>
+              Updated {report.asOf.slice(11, 16)} UTC · Auto-refresh 1 min
+            </small>
             <button className="text" disabled={busy} onClick={refresh}>
               <RefreshCw /> Refresh
             </button>
@@ -470,6 +532,16 @@ export function Analytics() {
           </small>
         )}
       </div>
+      {connecting && (
+        <div className="dash-wait" role="status">
+          Connecting to analytics. The server can take a minute to wake up.
+          {!report && (
+            <button type="button" className="text" onClick={logout}>
+              Cancel
+            </button>
+          )}
+        </div>
+      )}
       {error && (
         <p className="dash-error" role="alert">
           {error}
@@ -482,9 +554,14 @@ export function Analytics() {
           className="dash-login dash-card"
           onSubmit={(e) => {
             e.preventDefault();
+            if (request.current) return;
             key.current = String(
               new FormData(e.currentTarget).get("key"),
             ).trim();
+            if (!key.current) {
+              warn("Enter the owner key from Render.");
+              return;
+            }
             e.currentTarget.reset();
             void refresh();
           }}
@@ -502,14 +579,31 @@ export function Analytics() {
               name="key"
               required
               autoComplete="current-password"
+              disabled={busy}
               maxLength={256}
             />
           </label>
           <button className="primary full" disabled={busy}>
             {busy ? "Opening…" : "Open dashboard"} <ArrowRight />
           </button>
+          <details className="dash-help">
+            <summary>Where do I find my owner key?</summary>
+            <p>
+              Sign in to Render and open this service’s Environment page. Reveal
+              and copy the value of <code>ANALYTICS_ADMIN_KEY</code>. Paste it
+              above.
+            </p>
+            <a
+              className="text"
+              href="https://dashboard.render.com/web/srv-dcosl85ckfvc739qedug/env"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Render settings <ArrowRight />
+            </a>
+          </details>
           <small>
-            The key stays in this tab until you sign out or refresh the page.
+            Keep the key private. Signing out or reloading this page clears it.
           </small>
         </form>
       )}

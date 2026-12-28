@@ -31,7 +31,8 @@
     "test:render-roster": "node tests/render-roster.mjs",
     "test:render-flows": "node tests/render-flows.mjs",
     "test:backups": "node tests/backups.mjs",
-    "test:delivery": "node tests/delivery.mjs"
+    "test:delivery": "node tests/delivery.mjs",
+    "test:analytics-startup": "node tests/analytics-startup.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

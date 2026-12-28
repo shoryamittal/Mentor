@@ -1929,9 +1929,16 @@ const root = createRoot(document.getElementById("root")!);
 if (hostedAI && /^\/analytics\/?$/.test(location.pathname)) {
   document.documentElement.classList.add("dark");
   document.title = "Analytics · The Mentor Council";
-  void import("./Analytics").then(({ Analytics }) =>
-    root.render(<Analytics />),
-  );
+  void import("./Analytics")
+    .then(({ Analytics }) => root.render(<Analytics />))
+    .catch(() =>
+      root.render(
+        <div role="alert" className="empty">
+          Couldn’t load analytics.{" "}
+          <button onClick={() => location.reload()}>Reload dashboard</button>
+        </div>,
+      ),
+    );
 } else
   api<Data>("data")
     .then((data) => {
