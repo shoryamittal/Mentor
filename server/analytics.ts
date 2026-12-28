@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import { rateLimit } from "express-rate-limit";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { backups, type Vault } from "./backup.ts";
 import { Redis } from "ioredis";
 import { z } from "zod";
 import { features, type MetricDay, type Report } from "../src/metrics.ts";
@@ -16,6 +17,11 @@ const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
 // Atomically count a visitor only once per UTC day even across tabs. A browser
 // record holds only its latest day and today's feature flags. No event log.
 const count = `
+if KEYS[4] then
+ if redis.call('HEXISTS',KEYS[4],'revision')==0 then return -1 end
+ redis.call('HINCRBY',KEYS[4],'revision',1)
+ redis.call('HSET',KEYS[4],'changed',ARGV[5])
+end
 local day=ARGV[1]
 local feature=ARGV[2]
 local ttl=tonumber(ARGV[3])
@@ -53,6 +59,7 @@ export function mountAnalytics(
     salt?: string;
     clock?: () => number;
     prefix?: string;
+    backup?: { vault: Vault; key: Buffer; cron: string };
   },
 ) {
   const { url, admin, salt, clock = Date.now, prefix = "council:v1:" } = config;
@@ -74,6 +81,27 @@ export function mountAnalytics(
       })
     : null;
   db?.on("error", () => {}); // Keep analytics failures isolated from chat and avoid logging credentials.
+  const backup =
+    db && config.backup
+      ? backups(db, prefix, clock, config.backup.vault, config.backup.key)
+      : null;
+  if (db && backup) {
+    const tick = () => {
+      if (db.status === "ready") void backup.run().catch(() => {});
+    };
+    db.on("ready", tick);
+    const timer = setInterval(tick, 60000);
+    timer.unref();
+    db.on("end", () => clearInterval(timer));
+  }
+  const authorized = (authorization: string | undefined, secret?: string) => {
+    if (!secret || secret.length < 32) return false;
+    const expected = Buffer.from("Bearer " + secret);
+    const supplied = Buffer.from(authorization ?? "");
+    return (
+      expected.length === supplied.length && timingSafeEqual(expected, supplied)
+    );
+  };
   const router = express.Router();
   app.use("/api/analytics", router);
   router.use((req, res, next) => {
@@ -99,6 +127,19 @@ export function mountAnalytics(
       standardHeaders: true,
       validate: { xForwardedForHeader: false },
     });
+  router.post("/backup", limit(10), async (req, res) => {
+    if (!authorized(req.get("authorization"), config.backup?.cron))
+      return res.sendStatus(401);
+    if (!backup || db?.status !== "ready") return res.sendStatus(503);
+    try {
+      await backup.run();
+      const { daily, latest } = await backup.status();
+      if (!daily || iso(daily) !== iso(clock())) throw Error();
+      res.json({ daily, latest });
+    } catch {
+      res.sendStatus(503);
+    }
+  });
   router.post(
     "/event",
     limit(180),
@@ -116,17 +157,21 @@ export function mountAnalytics(
       const now = clock(),
         day = iso(now);
       try {
-        await db.eval(
+        await backup?.ensure();
+        const result = await db.eval(
           count,
-          3,
+          backup ? 4 : 3,
           prefix + "v:" + id,
           prefix + "d:" + day,
           prefix + "d:" + iso(now - dayMs),
+          ...(backup ? [backup.meta] : []),
           day,
           input.data.feature,
           retention * 86400,
           iso(now - dayMs),
+          now,
         );
+        if (result === -1) throw Error();
         res.sendStatus(204);
       } catch {
         res.sendStatus(503);
@@ -135,16 +180,12 @@ export function mountAnalytics(
   );
   router.get("/report", limit(30), async (req, res) => {
     if (!configured) return res.sendStatus(503);
-    const expected = Buffer.from("Bearer " + admin);
-    const supplied = Buffer.from(req.get("authorization") ?? "");
-    if (
-      expected.length !== supplied.length ||
-      !timingSafeEqual(expected, supplied)
-    )
+    if (!authorized(req.get("authorization"), admin))
       return res.sendStatus(401);
     if (!db || db.status !== "ready") return res.sendStatus(503);
     const now = clock();
     try {
+      await backup?.ensure();
       const dates = Array.from({ length: retention }, (_, i) =>
         iso(now - (retention - 1 - i) * dayMs),
       );
@@ -172,6 +213,7 @@ export function mountAnalytics(
       });
       const report: Report = {
         asOf: new Date(now).toISOString(),
+        backup: await backup?.status(),
         since: days.find((d) => d.visitors)?.date ?? iso(now),
         days,
       };

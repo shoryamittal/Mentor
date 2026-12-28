@@ -1,0 +1,4 @@
+{
+  "crons": [{ "path": "/api/daily", "schedule": "17 0 * * *" }],
+  "functions": { "api/daily.mjs": { "maxDuration": 240 } }
+}

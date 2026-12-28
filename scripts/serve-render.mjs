@@ -1,3 +1,4 @@
+import { privateVault } from "../server/backup.ts";
 import { mountAnalytics } from "../server/analytics.ts";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
@@ -34,6 +35,13 @@ const analytics = mountAnalytics(app, {
   url: process.env.ANALYTICS_REDIS_URL,
   admin: process.env.ANALYTICS_ADMIN_KEY,
   salt: process.env.ANALYTICS_SALT,
+  backup: process.env.ANALYTICS_BLOB_TOKEN
+    ? {
+        vault: privateVault(process.env.ANALYTICS_BLOB_TOKEN),
+        key: Buffer.from(process.env.ANALYTICS_BACKUP_KEY || "", "base64url"),
+        cron: process.env.ANALYTICS_CRON_SECRET || "",
+      }
+    : undefined,
 });
 app.get("/analytics", (_req, res) =>
   res

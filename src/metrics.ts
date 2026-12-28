@@ -45,4 +45,17 @@ export type MetricDay = {
     Record<Feature, { uses: number; users: number; back: number }>
   >;
 };
-export type Report = { asOf: string; since: string; days: MetricDay[] };
+export type BackupStatus = {
+  latest: number;
+  daily: number;
+  pending: boolean;
+  failed: boolean;
+  recovered: number;
+  fallback: boolean;
+};
+export type Report = {
+  backup?: BackupStatus;
+  asOf: string;
+  since: string;
+  days: MetricDay[];
+};

@@ -128,8 +128,9 @@ export function Consent({ settings = false }: { settings?: boolean }) {
         </small>
         {settings && (
           <small>
-            Analytics records expire after 90 days. Turning this off removes the
-            ID from this browser and stops new reports.
+            Live records expire after 90 days. Encrypted backups expire within 7
+            more days. Turning this off removes the ID from this browser and
+            stops new reports.
           </small>
         )}
       </div>

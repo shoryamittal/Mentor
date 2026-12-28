@@ -89,6 +89,14 @@ function Dashboard({ report }: { report: Report }) {
   const span = showDay ? title : "Last " + range + " days";
   const choose = (d: MetricDay) => select(focus === d.date ? "" : d.date);
   const top = ranking[0];
+  const backup = report.backup;
+  const timestamp = (t: number) =>
+    new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  const delayed =
+    backup &&
+    (backup.failed ||
+      !backup.daily ||
+      Date.parse(report.asOf) - backup.daily > 26 * 3600000);
   return (
     <>
       <div className="row wrap between dash-title">
@@ -124,6 +132,22 @@ function Dashboard({ report }: { report: Report }) {
           : "No visits recorded in this window"}{" "}
         · Today is in progress
       </p>
+      {backup && (
+        <div className={delayed ? "dash-error" : "dash-scope"} role="status">
+          <strong>{delayed ? "Backup delayed" : "Automatic backups"}</strong>
+          {backup.latest
+            ? " · Last verified " + timestamp(backup.latest)
+            : " · Waiting for first verified copy"}
+          {backup.pending && " · New activity pending"}
+          {backup.recovered > 0 && (
+            <div>
+              Recovered from {timestamp(backup.recovered)}
+              {backup.fallback ? " after a newer copy failed verification" : ""}
+              . Later activity may be missing.
+            </div>
+          )}
+        </div>
+      )}
       <div className="dash-stats">
         {[
           [

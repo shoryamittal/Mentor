@@ -29,11 +29,13 @@
     "test:pressure": "node tests/render-pressure.mjs",
     "test:endurance": "MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072 node --max-old-space-size=96 --expose-gc tests/render-endurance.mjs",
     "test:render-roster": "node tests/render-roster.mjs",
-    "test:render-flows": "node tests/render-flows.mjs"
+    "test:render-flows": "node tests/render-flows.mjs",
+    "test:backups": "node tests/backups.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/source-serif-4": "^6.0.1",
+    "@vercel/blob": "3.0.1",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "fflate": "0.8.4",
