@@ -1,6 +1,8 @@
+import { liveBuffer } from "./buffer.ts";
 import express, { type Express } from "express";
 import { rateLimit } from "express-rate-limit";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { randomUUID, createHmac, timingSafeEqual } from "node:crypto";
+import { dayMs, iso, record } from "./record.ts";
 import { backups, type Vault } from "./backup.ts";
 import { Redis } from "ioredis";
 import { z } from "zod";
@@ -10,46 +12,7 @@ const event = z.strictObject({
   visitor: z.uuidv4(),
   feature: z.enum(["visit", ...features]),
 });
-const dayMs = 86400000;
 const retention = 90;
-const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-
-// Atomically count a visitor only once per UTC day even across tabs. A browser
-// record holds only its latest day and today's feature flags. No event log.
-const count = `
-if KEYS[4] then
- if redis.call('HEXISTS',KEYS[4],'revision')==0 then return -1 end
- redis.call('HINCRBY',KEYS[4],'revision',1)
- redis.call('HSET',KEYS[4],'changed',ARGV[5])
-end
-local day=ARGV[1]
-local feature=ARGV[2]
-local ttl=tonumber(ARGV[3])
-local last=redis.call('HGET',KEYS[1],'last')
-if last and last>day then return 0 end
-if last~=day then
- redis.call('HINCRBY',KEYS[2],'visitors',1)
- if last then redis.call('HINCRBY',KEYS[2],'returning',1) end
- if last==ARGV[4] then
-  redis.call('HINCRBY',KEYS[2],'previous',1)
-  if redis.call('EXISTS',KEYS[3])==1 then
-   for _,name in ipairs(redis.call('HKEYS',KEYS[1])) do
-    if name~='last' then redis.call('HINCRBY',KEYS[3],'back:'..name,1) end
-   end
-  end
- end
- redis.call('DEL',KEYS[1])
- redis.call('HSET',KEYS[1],'last',day)
- redis.call('EXPIRE',KEYS[1],ttl)
- redis.call('EXPIRE',KEYS[2],ttl)
-end
-if feature~='visit' then
- redis.call('HINCRBY',KEYS[2],feature,1)
- if redis.call('HSETNX',KEYS[1],feature,1)==1 then
-  redis.call('HINCRBY',KEYS[2],'u:'..feature,1)
- end
-end
-return 1`;
 
 export function mountAnalytics(
   app: Express,
@@ -85,14 +48,39 @@ export function mountAnalytics(
     db && config.backup
       ? backups(db, prefix, clock, config.backup.vault, config.backup.key)
       : null;
+  const buffer =
+    db && backup ? liveBuffer(db, prefix, backup.meta, clock) : null;
+  async function prepare() {
+    await backup?.ensure();
+    await buffer?.restore();
+  }
+  let schedule = () => {};
   if (db && backup) {
     const tick = () => {
-      if (db.status === "ready") void backup.run().catch(() => {});
+      if (db.status !== "ready") return;
+      void (async () => {
+        await prepare();
+        await backup.run();
+        await buffer?.confirm();
+      })().catch(() => {});
+    };
+    // Coalesce bursts without waiting for the minute timer. The snapshot
+    // budget is enforced in Redis across web service instances.
+    let pending: NodeJS.Timeout | undefined;
+    schedule = () => {
+      pending ??= setTimeout(() => {
+        pending = undefined;
+        tick();
+      }, 3000);
+      pending.unref();
     };
     db.on("ready", tick);
     const timer = setInterval(tick, 60000);
     timer.unref();
-    db.on("end", () => clearInterval(timer));
+    db.on("end", () => {
+      clearInterval(timer);
+      clearTimeout(pending);
+    });
   }
   const authorized = (authorization: string | undefined, secret?: string) => {
     if (!secret || secret.length < 32) return false;
@@ -132,6 +120,7 @@ export function mountAnalytics(
       return res.sendStatus(401);
     if (!backup || db?.status !== "ready") return res.sendStatus(503);
     try {
+      await prepare();
       await backup.run();
       const { daily, latest } = await backup.status();
       if (!daily || iso(daily) !== iso(clock())) throw Error();
@@ -149,29 +138,33 @@ export function mountAnalytics(
         return res.sendStatus(204);
       const input = event.safeParse(req.body);
       if (!input.success) return res.sendStatus(400);
-      if (!db || db.status !== "ready") return res.sendStatus(503);
-      const id = createHmac("sha256", salt!)
-        .update(input.data.visitor)
-        .digest("hex")
-        .slice(0, 32);
+      if (!db) return res.sendStatus(503);
+      const uuid = req.get("Idempotency-Key");
+      if (uuid !== undefined && !z.uuidv4().safeParse(uuid).success)
+        return res.sendStatus(400);
+      const digest = (data: string) =>
+        createHmac("sha256", salt!).update(data).digest("hex").slice(0, 32);
+      const visitor = digest(input.data.visitor);
       const now = clock(),
-        day = iso(now);
+        feature = input.data.feature;
+      const id = digest([visitor, uuid ?? randomUUID(), feature].join("/"));
+      const time = Number(req.get("X-Event-Time"));
+      const at =
+        uuid && Number.isSafeInteger(time) && time <= now && time >= now - dayMs
+          ? time
+          : now;
+      const entry = { id, visitor, at, feature };
       try {
-        await backup?.ensure();
-        const result = await db.eval(
-          count,
-          backup ? 4 : 3,
-          prefix + "v:" + id,
-          prefix + "d:" + day,
-          prefix + "d:" + iso(now - dayMs),
-          ...(backup ? [backup.meta] : []),
-          day,
-          input.data.feature,
-          retention * 86400,
-          iso(now - dayMs),
-          now,
-        );
-        if (result === -1) throw Error();
+        if (db.status !== "ready") throw Error();
+        await prepare();
+        const result = await record(db, prefix, backup?.meta, entry, now);
+        if (result !== 2) buffer?.remember(entry);
+        if (result === 1 && uuid) schedule();
+        if (backup && uuid && result !== 2) {
+          // Keep a local retry copy until a verified snapshot covers this receipt.
+          res.set("Retry-After", result === 1 ? "15" : "300").sendStatus(202);
+          return;
+        }
         res.sendStatus(204);
       } catch {
         res.sendStatus(503);
@@ -185,7 +178,7 @@ export function mountAnalytics(
     if (!db || db.status !== "ready") return res.sendStatus(503);
     const now = clock();
     try {
-      await backup?.ensure();
+      await prepare();
       const dates = Array.from({ length: retention }, (_, i) =>
         iso(now - (retention - 1 - i) * dayMs),
       );

@@ -77,6 +77,25 @@ const fields = new Set([
   ...features.flatMap((f) => [f, "u:" + f, "back:" + f]),
 ]);
 function validRow([name, expiry, hash]: Row, at: number) {
+  if (/^e:[a-f0-9]{32}$/.test(name) || /^r:[a-f0-9]{32}$/.test(name)) {
+    if (
+      !Number.isSafeInteger(expiry) ||
+      expiry <= at ||
+      expiry > at + 2 * day + 60000
+    )
+      return false;
+    if (name.startsWith("e:"))
+      return Object.keys(hash).length === 1 && /^\d+$/.test(hash.seen);
+    return Object.entries(hash).every(
+      ([date, value]) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        /^1?,/.test(value) &&
+        value
+          .split(",")
+          .slice(1)
+          .every((name) => !name || flags.has(name)),
+    );
+  }
   const visitor = /^v:[a-f0-9]{32}$/.test(name);
   return (
     Number.isSafeInteger(expiry) &&
@@ -130,7 +149,7 @@ async function capture(
     const [next, keys] = await db.scan(
       cursor,
       "MATCH",
-      prefix + "[dv]:*",
+      prefix + "[dver]:*",
       "COUNT",
       200,
     );
@@ -170,11 +189,13 @@ local rows=cjson.decode(ARGV[3])
 for _,row in ipairs(rows) do
  local key=ARGV[2]..row[1]
  if redis.call('EXISTS',key)==0 then
+  -- Restored receipts are covered by the installed snapshot at revision 0.
+  if string.sub(row[1],1,2)=='e:' then row[3].seen='0' end
   for field,value in pairs(row[3]) do redis.call('HSET',key,field,value) end
   redis.call('PEXPIREAT',key,row[2])
  end
 end
-redis.call('HSET',KEYS[2],'revision',0,'saved',0,'latest',ARGV[4],'daily',ARGV[5],'recovered',ARGV[4],'fallback',ARGV[6])
+redis.call('HSET',KEYS[2],'generation',ARGV[1],'revision',0,'saved',0,'latest',ARGV[4],'daily',ARGV[5],'recovered',ARGV[4],'fallback',ARGV[6])
 return 1`;
 const confirm = `
 if redis.call('GET',KEYS[1])~=ARGV[1] or redis.call('EXISTS',KEYS[2])==0 then return 0 end
@@ -206,7 +227,16 @@ export function backups(
     }
   }
   async function bootstrap() {
-    if (await db.exists(meta)) return;
+    // Create a generation token for live stores from earlier releases.
+    if (
+      await db.eval(
+        "if redis.call('HEXISTS',KEYS[1],'revision')==1 then redis.call('HSETNX',KEYS[1],'generation',ARGV[1]); return 1 end return 0",
+        1,
+        meta,
+        randomUUID(),
+      )
+    )
+      return;
     await exclusive(async (owner) => {
       if (await db.exists(meta)) return;
       // Adopt pre-backup installations without altering their keys.
@@ -295,7 +325,7 @@ export function backups(
     if (now - Number(state.latest) >= 3600000) return "hourly";
     // Render can sleep after 15 quiet minutes. Cover short sessions early
     // without turning every event into a paid storage operation.
-    if (Number(state.early || 0) < 4 && now - Number(state.changed) >= 300000)
+    if (Number(state.early || 0) < 4 && now - Number(state.changed) >= 2500)
       return "early";
   }
   async function checkpoint() {

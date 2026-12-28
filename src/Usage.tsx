@@ -1,3 +1,4 @@
+import { enqueue, retryDelivery, discard } from "./delivery";
 import { useEffect, useState } from "react";
 import type { Feature } from "./metrics";
 const key = "council.analytics.v1";
@@ -16,20 +17,12 @@ function preference() {
     return "off";
   }
 }
-// No workspace object, URL, form data, or arbitrary event names can enter a payload.
-export function track(feature: Feature | "visit") {
-  if (!enabled || blocked()) return;
+function permission() {
   const visitor = preference();
-  if (!visitor || visitor === "off") return;
-  void fetch("/api/analytics/event", {
-    method: "POST",
-    body: JSON.stringify({ visitor, feature }),
-    headers: { "Content-Type": "application/json" },
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-    keepalive: true,
-    mode: "same-origin",
-  }).catch(() => {});
+  return blocked() || !visitor || visitor === "off" ? null : visitor;
+}
+export function track(feature: Feature | "visit") {
+  if (enabled) enqueue(feature, permission);
 }
 export function trackChange(value: object) {
   const { op, checked, saved } = value as {
@@ -70,6 +63,7 @@ export function trackChange(value: object) {
 export function useVisits() {
   useEffect(() => {
     if (!enabled) return;
+    const stop = retryDelivery(permission);
     let sent = "";
     const visit = () => {
       const now = new Date().toISOString().slice(0, 10);
@@ -84,6 +78,7 @@ export function useVisits() {
     window.addEventListener("pointerdown", visit);
     window.addEventListener("keydown", visit);
     return () => {
+      stop();
       document.removeEventListener("visibilitychange", visit);
       window.removeEventListener("pageshow", visit);
       window.removeEventListener("pointerdown", visit);
@@ -106,6 +101,7 @@ export function Consent({ settings = false }: { settings?: boolean }) {
   const active = !!value && value !== "off" && !blocked();
   function choose(allow: boolean) {
     try {
+      if (!allow) discard();
       localStorage.setItem(key, allow ? crypto.randomUUID() : "off");
       window.dispatchEvent(new Event("analytics-change"));
       if (allow) track("visit");
@@ -124,13 +120,14 @@ export function Consent({ settings = false }: { settings?: boolean }) {
         <small>
           {blocked()
             ? "Your browser privacy settings disable analytics."
-            : "Optional. Share a random browser ID and feature names to count visits and returns. Your writing stays out. Change this in workspace settings."}
+            : "Optional. Share a random browser ID, feature names and event times to count visits and returns. Your writing stays out. Change this in workspace settings."}
         </small>
         {settings && (
           <small>
-            Live records expire after 90 days. Encrypted backups expire within 8
-            more days. Turning this off removes the ID from this browser and
-            stops new reports.
+            Unconfirmed events retry on this browser for up to 24 hours. Live
+            records expire after 90 days. Encrypted backups expire within 8 more
+            days. Turning this off removes the ID from this browser and stops
+            new reports.
           </small>
         )}
       </div>

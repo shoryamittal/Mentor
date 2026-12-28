@@ -130,7 +130,7 @@ try {
   const [path, data] = [...files][0];
   for (const text of [a, "visitors", admin, cron, salt, visitorKey.slice(-32)])
     assert.ok(!data.includes(text));
-  assert.equal(openBackup(key, path, data).rows.length, 2);
+  assert.equal(openBackup(key, path, data).rows.length, 4);
   assert.throws(() => openBackup(randomBytes(32), path, data));
   assert.throws(() => openBackup(key, path.replace("daily", "hourly"), data));
   assert.throws(() => openBackup(key, path, data.subarray(0, -1)));
@@ -147,6 +147,17 @@ try {
   await Promise.all(Array.from({ length: 40 }, () => record(b)));
   await worker.run();
   assert.equal(files.size, 1);
+  const pending = await report();
+  assert.equal(pending.backup.pending, true);
+  await stopRedis();
+  await waitFor(() => db.status !== "ready");
+  child = await startRedis();
+  await ready();
+  assert.deepEqual((await report()).days, pending.days);
+  assert.equal(files.size, 1);
+  console.log(
+    "Real Redis restart recovered all 40 unsnapshotted writes without a browser retry",
+  );
   now += 3600001;
   offline = true;
   await assert.rejects(worker.run());

@@ -138,12 +138,16 @@ function Dashboard({ report }: { report: Report }) {
           {backup.latest
             ? " · Last verified " + timestamp(backup.latest)
             : " · Waiting for first verified copy"}
-          {backup.pending && " · New activity pending"}
+          <div>
+            {backup.pending
+              ? "Live counts include events awaiting the next backup."
+              : "All live counts are in the verified backup."}
+          </div>
           {backup.recovered > 0 && (
             <div>
               Recovered from {timestamp(backup.recovered)}
               {backup.fallback ? " after a newer copy failed verification" : ""}
-              . Later activity may be missing.
+              . Recent events may still be syncing from browsers.
             </div>
           )}
         </div>
