@@ -108,7 +108,7 @@ Each profile has a curated reading list, framework, source note, exercise and co
 - React, TypeScript, Vite and self-hosted fonts in `src/`. Original generated illustrations live in `public/`.
 - Express endpoints in `server/index.ts`. The app reads `GET /api/data` and `GET /api/catalog`, writes validated mutations through `POST /api/change` and calls `POST /api/chat/route`, `POST /api/chat` or `POST /api/lesson` for mentorship. Chat accepts JSON or streams updates when the client requests `application/x-ndjson`.
 - `server/store.ts` seeds 24 mentor records, stores versioned workspaces and indexes entries with SQLite FTS5. Keyword matching uses stemming and relevance ranking. A transaction prevents a pending model reply from overwriting newer changes.
-- `server/engine.ts` handles scoring, debate panels and model validation. The optional runtime in `local-ai/` uses constrained JSON generation. Only validated final answers are stored.
+- `server/engine.ts` handles scoring, debate panels and model validation. The optional runtime in `local-ai/` uses constrained JSON generation. Only validated final answers are stored. Personalized Academy lessons also check that the selected mentor’s reading remains the evidence boundary: unsupported numerical claims, off-topic examples and known contradictions fall back to the curated lesson. These are heuristic checks, not proof that generated advice is correct.
 
 ```sh
 npx playwright install chromium

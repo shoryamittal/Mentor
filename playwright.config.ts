@@ -1,15 +1,23 @@
 import { defineConfig } from "@playwright/test";
 import { existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 const standalone = process.env.TEST_STATIC === "1";
+// A distro can ship a wrapper whose Chromium binary is missing. Use the
+// Playwright-managed browser unless the system executable can actually start.
+const systemChromium = "/usr/bin/chromium";
+const systemAvailable =
+  existsSync(systemChromium) &&
+  spawnSync(systemChromium, ["--version"], {
+    stdio: "ignore",
+    timeout: 10000,
+  }).status === 0;
 export default defineConfig({
   testDir: "./tests",
   testMatch: "*.spec.ts",
   use: {
     baseURL: standalone ? "http://127.0.0.1:3345" : "http://127.0.0.1:3344",
     launchOptions: {
-      executablePath: existsSync("/usr/bin/chromium")
-        ? "/usr/bin/chromium"
-        : undefined,
+      executablePath: systemAvailable ? systemChromium : undefined,
     },
   },
   webServer: standalone

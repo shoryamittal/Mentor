@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import profiles from "../server/canon.json" with { type: "json" };
+import { readings } from "../server/evidence.ts";
+import { forReading } from "../src/shared.ts";
 process.env.OPENAI_API_KEY = "mock";
 const { answer, lesson } = await import("../server/engine.ts");
 const q = {
@@ -24,9 +26,9 @@ test("structured model routing, scoped context and lesson generation with mocked
     { body: "Record a baseline metric for each team." },
     {
       idea: "Idea",
-      modern: "Application",
-      step: "Practice",
-      reflection: "Question",
+      modern: "Separate the facts of a setback from the judgment you added.",
+      step: "Write down the fact and your assumption.",
+      reflection: "What judgment can you set aside?",
     },
   ];
   const inputs: string[] = [];
@@ -108,4 +110,61 @@ test("foreign attributions, fabricated sources and off-topic prose never reach s
     assert.ok(result.replies[0].sourceId?.startsWith("jensen-huang/"));
     assert.notEqual(result.replies[0].body, bad.body);
   }
+});
+
+test("generated lessons retain the selected reading and reject unsupported claims", async (t) => {
+  const m = profiles[0];
+  let payload = {
+    idea: "Historical context",
+    modern: "Separate the fact from your judgment of a rejection.",
+    step: "Write your assumption down.",
+    reflection: "Which judgment can you set aside?",
+  };
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      choices: [{ message: { content: JSON.stringify(payload) } }],
+    }),
+  );
+  const good = await lesson(m, "handle criticism");
+  assert.equal(good.live, true);
+  assert.equal(good.modern, payload.modern);
+  assert.equal(good.idea, m.idea);
+  for (const modern of [
+    "Reviewing your judgment increases performance by 97%.",
+    "Cook rice and pick a favorite color.",
+    "Bill Gates says to examine your judgment.",
+  ]) {
+    payload = { ...payload, modern };
+    const result = await lesson(m, "handle criticism");
+    assert.equal(result.live, false, modern);
+    assert.equal(result.modern, m.modern);
+  }
+});
+
+test("a pinned non-default lesson uses that reading's contradiction checks", async (t) => {
+  const m = profiles.find((p) => p.slug === "jocko-willink")!;
+  const reading = readings.find(
+    (r) => r.id === "jocko-willink/decentralized-command",
+  )!;
+  const pinned = forReading(m, reading);
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              idea: "Delegate",
+              modern: "Empower your teammate to decide within the mission.",
+              step: "Centralize every decision and require your approval.",
+              reflection: "Which decision belongs with the teammate?",
+            }),
+          },
+        },
+      ],
+    }),
+  );
+  const result = await lesson(pinned, "delegate effectively");
+  assert.equal(result.live, false);
+  assert.equal(result.idea, reading.claim);
+  assert.equal(result.step, reading.action);
 });
