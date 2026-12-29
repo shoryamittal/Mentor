@@ -2,6 +2,7 @@ import { trainedWords } from "./models.ts";
 import { relatedPage } from "./catalog.ts";
 import {
   supportedNumbers,
+  readings,
   isRelevant,
   staysOnTopic,
   selectReading,
@@ -346,17 +347,42 @@ export async function answer(
       : undefined;
   return { ...base, live: replies.some((r) => r.generated), replies, verdict };
 }
+// Lessons use the same evidence boundary as chat. The curated idea is always
+// retained; model-written examples, steps and reflections are not accepted
+// just because their JSON is valid or they avoid impersonation.
+function validLesson(
+  m: Mentor,
+  goal: string,
+  candidate: Pick<Lesson, "modern" | "step" | "reflection">,
+) {
+  const source = readings.find(
+    (r) => r.slug === m.slug && r.concept === m.framework,
+  );
+  if (!source) return false;
+  const text = [candidate.modern, candidate.step, candidate.reflection].join(
+    " ",
+  );
+  const knownContext = [
+    goal,
+    m.idea,
+    m.modern,
+    m.step,
+    m.reflection,
+    "24-hour step",
+  ].join(" ");
+  return (
+    checkApplication(m, text) &&
+    staysOnTopic(source, candidate.modern) &&
+    staysOnTopic(source, text) &&
+    supportedNumbers(text, knownContext, source)
+  );
+}
+
 export async function lesson(m: Mentor, goal: string): Promise<Lesson> {
   if (local)
     try {
       const learned = await localLesson(m, goal);
-      if (
-        checkApplication(
-          m,
-          [learned.modern, learned.step, learned.reflection].join(" "),
-        )
-      )
-        return learned;
+      if (validLesson(m, goal, learned)) return learned;
     } catch {
       console.warn("Using local lesson");
     }
@@ -383,12 +409,7 @@ export async function lesson(m: Mentor, goal: string): Promise<Lesson> {
           reflection: paragraph,
         }),
       );
-      if (
-        checkApplication(
-          m,
-          [result.modern, result.step, result.reflection].join(" "),
-        )
-      )
+      if (validLesson(m, goal, result))
         return { ...result, idea: m.idea, slug: m.slug, live: true };
     } catch {
       console.warn("Using local lesson");
