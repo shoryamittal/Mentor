@@ -1,0 +1,150 @@
+[
+  {
+    "id": "jocko-willink/extreme-ownership",
+    "name": "Extreme ownership",
+    "trigger_conditions": [
+      "leadership",
+      "blame",
+      "team",
+      "fault",
+      "mistake",
+      "failure",
+      "missed",
+      "deadline",
+      "responsibility",
+      "accountability"
+    ],
+    "variables_required": [
+      "breakdown",
+      "leader actions",
+      "communication gap"
+    ],
+    "step_by_step_diagnostic": [
+      "Record breakdown, leader actions, communication gap. Mark missing evidence.",
+      "Which part of the failure could clearer leadership have prevented?",
+      "Name the instruction you left unclear, send the correction and confirm the team heard the same objective.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Taking ownership can become micromanagement if roles remain unclear."
+    ],
+    "source_id": "jocko-willink/extreme-ownership"
+  },
+  {
+    "id": "jocko-willink/decentralized-command",
+    "name": "Decentralized command",
+    "trigger_conditions": [
+      "delegation",
+      "control",
+      "micromanage",
+      "delegate",
+      "authority",
+      "autonomy",
+      "team",
+      "management",
+      "scale"
+    ],
+    "variables_required": [
+      "mission",
+      "purpose",
+      "decision boundary"
+    ],
+    "step_by_step_diagnostic": [
+      "Record mission, purpose, decision boundary. Mark missing evidence.",
+      "Can the person closest to the work act without waiting for permission?",
+      "Give one teammate the outcome, limits and escalation condition. Ask them to explain their plan before they act.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Taking ownership can become micromanagement if roles remain unclear."
+    ],
+    "source_id": "jocko-willink/decentralized-command"
+  },
+  {
+    "id": "jocko-willink/prioritize-and-execute",
+    "name": "Prioritize and execute",
+    "trigger_conditions": [
+      "crisis",
+      "pressure",
+      "urgent",
+      "overwhelmed",
+      "emergency",
+      "priorities",
+      "chaos",
+      "prioritize",
+      "execution"
+    ],
+    "variables_required": [
+      "urgent issues",
+      "available people",
+      "time"
+    ],
+    "step_by_step_diagnostic": [
+      "Record urgent issues, available people, time. Mark missing evidence.",
+      "Which problem makes every other one harder to solve?",
+      "Name the most dangerous unresolved issue, announce one priority and set a time to reassess.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Taking ownership can become micromanagement if roles remain unclear."
+    ],
+    "source_id": "jocko-willink/prioritize-and-execute"
+  },
+  {
+    "id": "jocko-willink/tactical-detachment",
+    "name": "Tactical detachment",
+    "trigger_conditions": [
+      "anger",
+      "defensive",
+      "argument",
+      "conflict",
+      "emotions",
+      "listening",
+      "pressure",
+      "disagree"
+    ],
+    "variables_required": [
+      "observed conflict",
+      "other view",
+      "next move"
+    ],
+    "step_by_step_diagnostic": [
+      "Record observed conflict, other view, next move. Mark missing evidence.",
+      "What can you hear once you stop defending your position?",
+      "Relax your hands and step back before you reply. Repeat the concern you heard and check it with the speaker.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Taking ownership can become micromanagement if roles remain unclear."
+    ],
+    "source_id": "jocko-willink/tactical-detachment"
+  },
+  {
+    "id": "jocko-willink/earning-a-hearing",
+    "name": "Earning a hearing",
+    "trigger_conditions": [
+      "relationships",
+      "conflict",
+      "delivery",
+      "trust",
+      "rapport",
+      "persuasion",
+      "feedback"
+    ],
+    "variables_required": [
+      "audience",
+      "shared goal",
+      "evidence"
+    ],
+    "step_by_step_diagnostic": [
+      "Record audience, shared goal, evidence. Mark missing evidence.",
+      "What would make this person willing to hear a difficult observation from you?",
+      "Before giving difficult feedback, discuss a shared problem that feels less charged. Ask how the other person sees it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Taking ownership can become micromanagement if roles remain unclear."
+    ],
+    "source_id": "jocko-willink/earning-a-hearing"
+  }
+]

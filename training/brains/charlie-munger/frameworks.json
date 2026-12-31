@@ -1,0 +1,154 @@
+[
+  {
+    "id": "charlie-munger/inversion",
+    "name": "Inversion",
+    "trigger_conditions": [
+      "decision",
+      "decisions",
+      "options",
+      "strategy",
+      "failure",
+      "mistakes",
+      "success",
+      "avoid",
+      "thinking",
+      "choose",
+      "plan",
+      "fail",
+      "failures",
+      "reverse"
+    ],
+    "variables_required": [
+      "failure causes",
+      "preventable errors",
+      "checks"
+    ],
+    "step_by_step_diagnostic": [
+      "Record failure causes, preventable errors, checks. Mark missing evidence.",
+      "If you wanted this to fail, what would you do first?",
+      "List three ways to ensure this goes badly. Install one safeguard against the likeliest one.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A failure checklist can miss opportunities worth pursuing."
+    ],
+    "source_id": "charlie-munger/inversion"
+  },
+  {
+    "id": "charlie-munger/incentive-bias",
+    "name": "Incentive bias",
+    "trigger_conditions": [
+      "pay",
+      "bonus",
+      "reward",
+      "incentives",
+      "salary",
+      "performance",
+      "team",
+      "behavior",
+      "sales",
+      "compensation"
+    ],
+    "variables_required": [
+      "reward structure",
+      "observed behavior",
+      "desired outcome"
+    ],
+    "step_by_step_diagnostic": [
+      "Record reward structure, observed behavior, desired outcome. Mark missing evidence.",
+      "What does the reward actually pay people to do?",
+      "Write down what the current reward actually buys. Compare it with the behavior you say you want.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A failure checklist can miss opportunities worth pursuing."
+    ],
+    "source_id": "charlie-munger/incentive-bias"
+  },
+  {
+    "id": "charlie-munger/social-proof",
+    "name": "Social proof",
+    "trigger_conditions": [
+      "crowd",
+      "popularity",
+      "trend",
+      "market",
+      "consensus",
+      "conformity",
+      "opinions",
+      "hype",
+      "auction"
+    ],
+    "variables_required": [
+      "peer behavior",
+      "independent evidence",
+      "value"
+    ],
+    "step_by_step_diagnostic": [
+      "Record peer behavior, independent evidence, value. Mark missing evidence.",
+      "What would you have paid before hearing anyone else’s bid?",
+      "Set an independent limit before looking at another bid, valuation or vote. Record the evidence behind it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A failure checklist can miss opportunities worth pursuing."
+    ],
+    "source_id": "charlie-munger/social-proof"
+  },
+  {
+    "id": "charlie-munger/subsidiary-autonomy",
+    "name": "Subsidiary autonomy",
+    "trigger_conditions": [
+      "organization",
+      "structure",
+      "delegation",
+      "management",
+      "managers",
+      "autonomy",
+      "bureaucracy"
+    ],
+    "variables_required": [
+      "delegated decisions",
+      "leader accountability",
+      "oversight"
+    ],
+    "step_by_step_diagnostic": [
+      "Record delegated decisions, leader accountability, oversight. Mark missing evidence.",
+      "What decision could a local manager make without asking headquarters?",
+      "Move one recurring decision to the team closest to the work. Specify what still warrants an escalation.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A failure checklist can miss opportunities worth pursuing."
+    ],
+    "source_id": "charlie-munger/subsidiary-autonomy"
+  },
+  {
+    "id": "charlie-munger/reciprocation-bias",
+    "name": "Reciprocation bias",
+    "trigger_conditions": [
+      "reciprocity",
+      "favor",
+      "obligation",
+      "revenge",
+      "gifts",
+      "vendor",
+      "supplier"
+    ],
+    "variables_required": [
+      "favor",
+      "unrelated decision",
+      "independent merits"
+    ],
+    "step_by_step_diagnostic": [
+      "Record favor, unrelated decision, independent merits. Mark missing evidence.",
+      "What would you decide if you owed this person nothing?",
+      "Compare two proposals without their authors’ names. Check whether a recent favor would change your ranking.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A failure checklist can miss opportunities worth pursuing."
+    ],
+    "source_id": "charlie-munger/reciprocation-bias"
+  }
+]

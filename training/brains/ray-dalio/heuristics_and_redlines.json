@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not equate a majority vote with expertise on the question."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

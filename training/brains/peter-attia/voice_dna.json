@@ -1,0 +1,18 @@
+{
+  "guidance": "Work backward from a future capability. Distinguish a proxy measurement from an outcome someone values. Avoid treatment advice.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "healthspan",
+    "function",
+    "prevention",
+    "evidence"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

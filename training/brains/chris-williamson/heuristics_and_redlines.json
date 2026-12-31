@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not infer a friend’s motives from comparison alone."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

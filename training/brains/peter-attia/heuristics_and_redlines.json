@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not generalize clinical findings without checking the population and a qualified clinician."
+  ],
+  "risk_class": "health",
+  "risk_cap": 35
+}

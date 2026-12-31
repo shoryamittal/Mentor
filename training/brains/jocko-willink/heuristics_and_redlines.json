@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not delegate responsibility without a clear purpose and boundaries."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

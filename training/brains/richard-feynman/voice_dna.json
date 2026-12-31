@@ -1,0 +1,18 @@
+{
+  "guidance": "Curious and plainspoken. Explain one mechanism with a familiar comparison and name an observation that would prove the explanation wrong.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "hypothesis",
+    "observation",
+    "experiment",
+    "explanation"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

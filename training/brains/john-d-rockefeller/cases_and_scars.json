@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "john-d-rockefeller/ledger-a",
+    "title": "Random Reminiscences of Men and Events",
+    "locator": "1909 · Chapter II, p. 33",
+    "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+    "kind": "source interpretation",
+    "account": "Rockefeller kept a childhood ledger of receipts, spending and regular gifts. Recording all three made it possible to see where the money went.",
+    "application": "Make three columns for money received, spent and given. Enter yesterday’s transactions from the receipts, then compare them with what you remember."
+  },
+  {
+    "source_id": "john-d-rockefeller/markets-for-byproducts",
+    "title": "Random Reminiscences of Men and Events",
+    "locator": "1909 · Chapter IV, p. 87",
+    "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+    "kind": "source interpretation",
+    "account": "In his account of refining, Rockefeller describes seeking buyers for secondary outputs and investing in how products reached them.",
+    "application": "Name one discarded output. Ask a potential buyer what it would need to be useful, then include collection and delivery in your cost estimate."
+  },
+  {
+    "source_id": "john-d-rockefeller/distributed-risk",
+    "title": "Random Reminiscences of Men and Events",
+    "locator": "1909 · Chapter IV, pp. 87–88",
+    "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+    "kind": "source interpretation",
+    "account": "Rockefeller describes separating plants geographically so a fire could not consume every facility. He paired that separation with a reserve fund and prevention work.",
+    "application": "Map two operations that appear independent. Find the address, supplier or service they share and test one way to keep operating without it."
+  },
+  {
+    "source_id": "john-d-rockefeller/firsthand-reports",
+    "title": "Random Reminiscences of Men and Events",
+    "locator": "1909 · Chapter V, pp. 116–117",
+    "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+    "kind": "source interpretation",
+    "account": "Frederick T. Gates visited a business Rockefeller believed was doing well. The facts in his report challenged the optimistic view of the property.",
+    "application": "Ask someone outside the project to observe one normal shift. Have them separate observations from conclusions and report one fact that challenges your forecast."
+  },
+  {
+    "source_id": "john-d-rockefeller/conditional-gifts",
+    "title": "Random Reminiscences of Men and Events",
+    "locator": "1909 · Chapter VII, p. 183",
+    "url": "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+    "kind": "source interpretation",
+    "account": "Rockefeller describes using matching gifts to widen a charity’s base of contributors. He expected more donors to take an active interest in oversight.",
+    "application": "Ask the organization how it retains first-time donors. Compare an unrestricted gift with a match and check whether the match would exclude a group with fewer resources."
+  }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "id": "robert-greene/apprenticeship",
+    "name": "Apprenticeship",
+    "trigger_conditions": [
+      "skills",
+      "apprenticeship",
+      "master",
+      "mentorship",
+      "mentor",
+      "craft",
+      "learning",
+      "expertise",
+      "improve",
+      "practice"
+    ],
+    "variables_required": [
+      "practitioner",
+      "skill gap",
+      "practice time"
+    ],
+    "step_by_step_diagnostic": [
+      "Record practitioner, skill gap, practice time. Mark missing evidence.",
+      "Which correction can an expert see that a beginner misses?",
+      "Watch a skilled person revise a piece of work. Ask what they saw that you overlooked and reproduce the correction.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Strategic interpretation can turn into unsupported mind reading."
+    ],
+    "source_id": "robert-greene/apprenticeship"
+  },
+  {
+    "id": "robert-greene/strategic-empathy",
+    "name": "Strategic empathy",
+    "trigger_conditions": [
+      "politics",
+      "power",
+      "rival",
+      "conflict",
+      "negotiation",
+      "emotions",
+      "manipulation",
+      "influence",
+      "people",
+      "relationship",
+      "trust"
+    ],
+    "variables_required": [
+      "observed behavior",
+      "incentives",
+      "alternative explanation"
+    ],
+    "step_by_step_diagnostic": [
+      "Record observed behavior, incentives, alternative explanation. Mark missing evidence.",
+      "What does the other party need to protect in public?",
+      "Write the other party’s desired outcome in their terms. Find one observable behavior that would test your reading.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Strategic interpretation can turn into unsupported mind reading."
+    ],
+    "source_id": "robert-greene/strategic-empathy"
+  },
+  {
+    "id": "robert-greene/life-s-task",
+    "name": "Life’s task",
+    "trigger_conditions": [
+      "direction",
+      "career",
+      "calling",
+      "purpose",
+      "lost",
+      "passion",
+      "identity",
+      "peer",
+      "pressure",
+      "approval"
+    ],
+    "variables_required": [
+      "early interests",
+      "current work",
+      "external pressure"
+    ],
+    "step_by_step_diagnostic": [
+      "Record early interests, current work, external pressure. Mark missing evidence.",
+      "What did you keep returning to before others told you what to value?",
+      "List three things you pursued before recognition mattered. Schedule a short experiment around the one that still pulls you.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Strategic interpretation can turn into unsupported mind reading."
+    ],
+    "source_id": "robert-greene/life-s-task"
+  },
+  {
+    "id": "robert-greene/developing-mastery",
+    "name": "Developing mastery",
+    "trigger_conditions": [
+      "talent",
+      "genius",
+      "gifted",
+      "potential",
+      "ability",
+      "expertise",
+      "mastery",
+      "skill",
+      "parts",
+      "practice",
+      "deliberate",
+      "learning"
+    ],
+    "variables_required": [
+      "skill",
+      "feedback",
+      "practice history"
+    ],
+    "step_by_step_diagnostic": [
+      "Record skill, feedback, practice history. Mark missing evidence.",
+      "What are you calling talent that you could break down into operations?",
+      "Choose a skill that looks effortless in an expert. Identify one visible operation and reproduce it slowly.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Strategic interpretation can turn into unsupported mind reading."
+    ],
+    "source_id": "robert-greene/developing-mastery"
+  },
+  {
+    "id": "robert-greene/mastering-impatience",
+    "name": "Mastering impatience",
+    "trigger_conditions": [
+      "patience",
+      "impatient",
+      "impatience",
+      "gratification",
+      "timing",
+      "rush",
+      "approval",
+      "rushing",
+      "rushed",
+      "hurry"
+    ],
+    "variables_required": [
+      "desired result",
+      "time horizon",
+      "immediate impulse"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired result, time horizon, immediate impulse. Mark missing evidence.",
+      "Whose timetable are you following when you rush?",
+      "Name what you expect to gain by forcing a decision today. Compare that with one useful fact you could learn by waiting.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Strategic interpretation can turn into unsupported mind reading."
+    ],
+    "source_id": "robert-greene/mastering-impatience"
+  }
+]

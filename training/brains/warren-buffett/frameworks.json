@@ -1,0 +1,164 @@
+[
+  {
+    "id": "warren-buffett/durable-advantage",
+    "name": "Durable advantage",
+    "trigger_conditions": [
+      "investing",
+      "stock",
+      "invest",
+      "company",
+      "market",
+      "moat",
+      "competition",
+      "price",
+      "profit",
+      "advantage",
+      "business",
+      "portfolio"
+    ],
+    "variables_required": [
+      "capital invested",
+      "returns",
+      "competitive threat"
+    ],
+    "step_by_step_diagnostic": [
+      "Record capital invested, returns, competitive threat. Mark missing evidence.",
+      "What would a competitor have to spend years copying?",
+      "Describe in one sentence why a well-funded competitor could still fail to take this business’s customers.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past returns do not prove a durable advantage."
+    ],
+    "source_id": "warren-buffett/durable-advantage"
+  },
+  {
+    "id": "warren-buffett/capital-allocation",
+    "name": "Capital allocation",
+    "trigger_conditions": [
+      "cost",
+      "sunk",
+      "costs",
+      "acquisition",
+      "capital",
+      "allocate",
+      "allocation",
+      "cheap",
+      "bad",
+      "deal",
+      "value",
+      "exit",
+      "quit",
+      "reinvest",
+      "reinvestment",
+      "cash",
+      "investments"
+    ],
+    "variables_required": [
+      "capital alternatives",
+      "expected return",
+      "downside"
+    ],
+    "step_by_step_diagnostic": [
+      "Record capital alternatives, expected return, downside. Mark missing evidence.",
+      "Would you buy what you already own at today’s price?",
+      "Imagine you had the remaining money in cash today. Write which project would earn it if you had no prior stake.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past returns do not prove a durable advantage."
+    ],
+    "source_id": "warren-buffett/capital-allocation"
+  },
+  {
+    "id": "warren-buffett/correcting-mistakes",
+    "name": "Correcting mistakes",
+    "trigger_conditions": [
+      "mistakes",
+      "management",
+      "trust",
+      "failure",
+      "admit",
+      "accountability",
+      "errors",
+      "integrity",
+      "reputation",
+      "delay",
+      "hire",
+      "hiring",
+      "fix",
+      "correct",
+      "error"
+    ],
+    "variables_required": [
+      "original thesis",
+      "new evidence",
+      "exit cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record original thesis, new evidence, exit cost. Mark missing evidence.",
+      "What is the price of waiting to correct an error you already recognize?",
+      "Identify a decision you now believe was wrong. Give a concrete correction an owner and a deadline.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past returns do not prove a durable advantage."
+    ],
+    "source_id": "warren-buffett/correcting-mistakes"
+  },
+  {
+    "id": "warren-buffett/the-economics-of-float",
+    "name": "The economics of float",
+    "trigger_conditions": [
+      "insurance",
+      "float",
+      "cash",
+      "liabilities",
+      "balance",
+      "payments",
+      "reserves"
+    ],
+    "variables_required": [
+      "premiums",
+      "claims timing",
+      "underwriting cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record premiums, claims timing, underwriting cost. Mark missing evidence.",
+      "How much of the apparent cash balance is owed to someone else?",
+      "On a cash-flow sketch, distinguish money you own from money you hold temporarily for others. Mark when each obligation falls due.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past returns do not prove a durable advantage."
+    ],
+    "source_id": "warren-buffett/the-economics-of-float"
+  },
+  {
+    "id": "warren-buffett/price-and-value-in-buybacks",
+    "name": "Price and value in buybacks",
+    "trigger_conditions": [
+      "buybacks",
+      "repurchase",
+      "valuation",
+      "shareholder",
+      "shares",
+      "intrinsic"
+    ],
+    "variables_required": [
+      "price",
+      "estimated value",
+      "alternative uses"
+    ],
+    "step_by_step_diagnostic": [
+      "Record price, estimated value, alternative uses. Mark missing evidence.",
+      "At which price would the remaining owners lose value?",
+      "For a fictional company, estimate what one share represents before and after a repurchase. Repeat at a higher price.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past returns do not prove a durable advantage."
+    ],
+    "source_id": "warren-buffett/price-and-value-in-buybacks"
+  }
+]

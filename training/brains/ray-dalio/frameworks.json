@@ -1,0 +1,160 @@
+[
+  {
+    "id": "ray-dalio/facing-reality",
+    "name": "Facing reality",
+    "trigger_conditions": [
+      "mistakes",
+      "failure",
+      "truth",
+      "feedback",
+      "painful",
+      "mistake",
+      "reflection",
+      "problem",
+      "failed",
+      "reality",
+      "evidence",
+      "predictions",
+      "actual",
+      "results",
+      "outcome"
+    ],
+    "variables_required": [
+      "desired outcome",
+      "observed facts",
+      "uncomfortable gap"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired outcome, observed facts, uncomfortable gap. Mark missing evidence.",
+      "Where is the gap between your forecast and what happened?",
+      "Compare a written prediction with what happened and identify the observation you were most tempted to discount.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past expertise can be irrelevant to a new situation."
+    ],
+    "source_id": "ray-dalio/facing-reality"
+  },
+  {
+    "id": "ray-dalio/systems-design",
+    "name": "Systems design",
+    "trigger_conditions": [
+      "process",
+      "cycle",
+      "system",
+      "recurring",
+      "repeat",
+      "habit",
+      "team",
+      "company",
+      "operations",
+      "design",
+      "goals"
+    ],
+    "variables_required": [
+      "inputs",
+      "process",
+      "outputs"
+    ],
+    "step_by_step_diagnostic": [
+      "Record inputs, process, outputs. Mark missing evidence.",
+      "Which part of the system keeps reproducing the problem?",
+      "Sketch one input, the decision rule and its output. Change one rule and state which result should move.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past expertise can be irrelevant to a new situation."
+    ],
+    "source_id": "ray-dalio/systems-design"
+  },
+  {
+    "id": "ray-dalio/radical-open-mindedness",
+    "name": "Radical open-mindedness",
+    "trigger_conditions": [
+      "disagree",
+      "conflict",
+      "blind",
+      "spot",
+      "judgment",
+      "views",
+      "opposing",
+      "debate",
+      "advice",
+      "perspective",
+      "decision"
+    ],
+    "variables_required": [
+      "disagreement",
+      "competing evidence",
+      "blind spots"
+    ],
+    "step_by_step_diagnostic": [
+      "Record disagreement, competing evidence, blind spots. Mark missing evidence.",
+      "Who has the strongest case against your view?",
+      "Ask someone with a strong record in this area to identify the weakest assumption in your plan. Write their objection in terms they accept.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past expertise can be irrelevant to a new situation."
+    ],
+    "source_id": "ray-dalio/radical-open-mindedness"
+  },
+  {
+    "id": "ray-dalio/debt-service-pressure",
+    "name": "Debt service pressure",
+    "trigger_conditions": [
+      "income",
+      "debt",
+      "payments",
+      "borrowing",
+      "budget",
+      "credit",
+      "cycle",
+      "spending"
+    ],
+    "variables_required": [
+      "debt service",
+      "income",
+      "other spending"
+    ],
+    "step_by_step_diagnostic": [
+      "Record debt service, income, other spending. Mark missing evidence.",
+      "What spending gets crowded out when payments grow faster than income?",
+      "Draw the monthly inflows and required payments of a hypothetical business. Recalculate its remaining room after a revenue drop.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past expertise can be irrelevant to a new situation."
+    ],
+    "source_id": "ray-dalio/debt-service-pressure"
+  },
+  {
+    "id": "ray-dalio/weighing-expertise",
+    "name": "Weighing expertise",
+    "trigger_conditions": [
+      "expertise",
+      "experts",
+      "votes",
+      "voting",
+      "evidence",
+      "track",
+      "record",
+      "committee"
+    ],
+    "variables_required": [
+      "question",
+      "relevant track record",
+      "view"
+    ],
+    "step_by_step_diagnostic": [
+      "Record question, relevant track record, view. Mark missing evidence.",
+      "Whose track record is relevant to this particular decision?",
+      "Record a team’s prediction before the meeting. Compare the majority view with the view of people who have been accurate on similar calls.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Past expertise can be irrelevant to a new situation."
+    ],
+    "source_id": "ray-dalio/weighing-expertise"
+  }
+]

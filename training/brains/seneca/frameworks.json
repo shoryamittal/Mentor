@@ -1,0 +1,157 @@
+[
+  {
+    "id": "seneca/time-as-property",
+    "name": "Time as property",
+    "trigger_conditions": [
+      "time",
+      "waste",
+      "age",
+      "mortality",
+      "busy",
+      "life",
+      "regrets",
+      "schedule",
+      "urgency",
+      "delay",
+      "distractions"
+    ],
+    "variables_required": [
+      "time spent",
+      "obligations",
+      "chosen priorities"
+    ],
+    "step_by_step_diagnostic": [
+      "Record time spent, obligations, chosen priorities. Mark missing evidence.",
+      "Which demand on your time has escaped scrutiny?",
+      "Account for yesterday’s hours as carefully as expenses. Reclaim one unexamined commitment for a chosen use.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Reflection should not delay help when someone needs it urgently."
+    ],
+    "source_id": "seneca/time-as-property"
+  },
+  {
+    "id": "seneca/delay-before-judgment",
+    "name": "Delay before judgment",
+    "trigger_conditions": [
+      "anger",
+      "angry",
+      "emotion",
+      "temper",
+      "insult",
+      "email",
+      "stress",
+      "frustration",
+      "argument",
+      "hurt",
+      "react"
+    ],
+    "variables_required": [
+      "offense",
+      "initial reaction",
+      "delayed judgment"
+    ],
+    "step_by_step_diagnostic": [
+      "Record offense, initial reaction, delayed judgment. Mark missing evidence.",
+      "What will be easier to judge after the anger passes?",
+      "Draft the response without sending it. Reread it after a walk and remove the line written only to wound.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Reflection should not delay help when someone needs it urgently."
+    ],
+    "source_id": "seneca/delay-before-judgment"
+  },
+  {
+    "id": "seneca/adversity-and-character",
+    "name": "Adversity and character",
+    "trigger_conditions": [
+      "adversity",
+      "failure",
+      "loss",
+      "character",
+      "challenge",
+      "courage",
+      "difficulty",
+      "setbacks",
+      "trial",
+      "resilience",
+      "hardship",
+      "strength",
+      "strengths"
+    ],
+    "variables_required": [
+      "existing adversity",
+      "available support",
+      "response"
+    ],
+    "step_by_step_diagnostic": [
+      "Record existing adversity, available support, response. Mark missing evidence.",
+      "What capacity has this trial revealed that comfort could not?",
+      "Identify one capacity a difficulty has already made you practice. Use it deliberately in one safe situation today.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Reflection should not delay help when someone needs it urgently."
+    ],
+    "source_id": "seneca/adversity-and-character"
+  },
+  {
+    "id": "seneca/intention-behind-a-gift",
+    "name": "Intention behind a gift",
+    "trigger_conditions": [
+      "gifts",
+      "gratitude",
+      "kindness",
+      "benefits",
+      "giving",
+      "help",
+      "motives",
+      "favors"
+    ],
+    "variables_required": [
+      "gift",
+      "intention",
+      "recipient need"
+    ],
+    "step_by_step_diagnostic": [
+      "Record gift, intention, recipient need. Mark missing evidence.",
+      "What intention made the gesture meaningful to you?",
+      "Recall a small favor. Thank the giver for the care or effort that made it possible.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Reflection should not delay help when someone needs it urgently."
+    ],
+    "source_id": "seneca/intention-behind-a-gift"
+  },
+  {
+    "id": "seneca/help-before-the-request",
+    "name": "Help before the request",
+    "trigger_conditions": [
+      "support",
+      "asking",
+      "request",
+      "generosity",
+      "burden",
+      "kindness",
+      "helping"
+    ],
+    "variables_required": [
+      "unspoken need",
+      "available help",
+      "recipient preference"
+    ],
+    "step_by_step_diagnostic": [
+      "Record unspoken need, available help, recipient preference. Mark missing evidence.",
+      "What task could you offer to take off someone’s hands?",
+      "Offer one specific, low-pressure form of help. Leave the other person free to decline it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Reflection should not delay help when someone needs it urgently."
+    ],
+    "source_id": "seneca/help-before-the-request"
+  }
+]

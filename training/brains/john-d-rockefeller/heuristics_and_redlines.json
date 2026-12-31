@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not rely on optimistic reports without checking firsthand evidence."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

@@ -23,6 +23,12 @@ import { pathToFileURL } from "node:url";
 const date = z.iso.date(),
   id = z.uuid(),
   line = z.string().trim().min(1).max(4000);
+const brief = z.object({
+  decision: line, options: z.array(line).min(2).max(7), metrics: line,
+  constraints: line, success: line, lean: line,
+  seating: z.enum(["Recommended", "Quick Clash", "Full War Room", "Custom"]),
+  custom: z.array(slugSchema).min(2).max(7).optional(),
+}).refine((b) => b.seating !== "Custom" || (b.custom?.length ?? 0) >= 2);
 const question = z
   .object({
     question: line,
@@ -30,6 +36,7 @@ const question = z
     mode: z.enum(["Auto", "Direct", "Roundtable"]).default("Auto"),
     slug: slugSchema.optional(),
     sourceId: z.string().max(120).optional(),
+    brief: brief.optional(),
     chatId: id.default(() => crypto.randomUUID()),
     date: date.default(() => new Date().toISOString().slice(0, 10)),
   })
@@ -152,7 +159,7 @@ export async function createApp(path: string, dev = false) {
         !chat.turns.some(
           (t) =>
             t.id === q.challenge?.turnId &&
-            t.replies.length === 3 &&
+            t.replies.length >= 3 &&
             t.replies.some((r) => r.slug === q.challenge?.slug),
         ))
     )

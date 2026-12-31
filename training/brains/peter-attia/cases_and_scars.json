@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "peter-attia/backcasting-healthspan",
+    "title": "How to Train for the Centenarian Decathlon",
+    "locator": "18:00 · backcasting",
+    "url": "https://peterattiamd.com/how-to-train-for-the-centenarian-decathlon/",
+    "kind": "source interpretation",
+    "account": "Attia starts with activities he wants to retain late in life, then works backward to capabilities that matter today.",
+    "application": "List three everyday movements you would value at age 85. Note one that is already becoming harder."
+  },
+  {
+    "source_id": "peter-attia/strength-and-function",
+    "title": "Why Do We Lose Muscle Strength with Age?",
+    "locator": "Motor units and muscle fibers",
+    "url": "https://peterattiamd.com/why-do-we-lose-muscle-strength-with-age/",
+    "kind": "source interpretation",
+    "account": "The article describes how changes in the nerves connecting to muscle fibers contribute to loss of strength. Muscle size alone misses part of the story.",
+    "application": "Choose a familiar daily task and log how easily you perform it. Discuss any unexpected loss of function with a clinician."
+  },
+  {
+    "source_id": "peter-attia/long-horizon-prevention",
+    "title": "Early Risk Assessment Markers",
+    "locator": "Cardiovascular prevention · 2021",
+    "url": "https://peterattiamd.com/early-risk-assessment-markers-to-delay-cardiovascular-disease/",
+    "kind": "source interpretation",
+    "account": "Attia argues for identifying long-term cardiovascular risk before symptoms appear. Individual screening decisions require clinical context.",
+    "application": "Write down your known family history and one question about long-term risk for your next appointment."
+  },
+  {
+    "source_id": "peter-attia/checking-study-populations",
+    "title": "Does the timing of sleep loss matter?",
+    "locator": "Study population · April 2024",
+    "url": "https://peterattiamd.com/sleep-loss-and-next-day-hunger/",
+    "kind": "source interpretation",
+    "account": "In reviewing a sleep study with fifteen young male participants, the authors question how widely the findings can be applied.",
+    "application": "Find the sample description of a health study you are considering. Ask a clinician which differences might matter in your situation."
+  },
+  {
+    "source_id": "peter-attia/questioning-blame",
+    "title": "What if we’re wrong about diabetes?",
+    "locator": "Opening patient encounters",
+    "url": "https://singjupost.com/wrong-diabetes-peter-attia-transcript/",
+    "kind": "source interpretation",
+    "account": "Attia contrasts his responses to two patients and questions why his assumptions changed how much compassion he showed.",
+    "application": "Rewrite a judgment about a health struggle as a respectful question. Discuss the uncertainty with a clinician if it affects care."
+  }
+]

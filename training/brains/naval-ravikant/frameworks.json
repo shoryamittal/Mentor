@@ -1,0 +1,155 @@
+[
+  {
+    "id": "naval-ravikant/specific-knowledge",
+    "name": "Specific knowledge",
+    "trigger_conditions": [
+      "career",
+      "talent",
+      "skills",
+      "passion",
+      "job",
+      "learn",
+      "curiosity",
+      "interest",
+      "profession",
+      "quit"
+    ],
+    "variables_required": [
+      "repeated strengths",
+      "interests",
+      "peer feedback"
+    ],
+    "step_by_step_diagnostic": [
+      "Record repeated strengths, interests, peer feedback. Mark missing evidence.",
+      "What have others always found hard that you learned for pleasure?",
+      "Ask two friends what they rely on you for. Compare their answers with what you research on your own time.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Scalable work can still depend on fragile distribution."
+    ],
+    "source_id": "naval-ravikant/specific-knowledge"
+  },
+  {
+    "id": "naval-ravikant/permissionless-leverage",
+    "name": "Permissionless leverage",
+    "trigger_conditions": [
+      "code",
+      "product",
+      "scale",
+      "wealth",
+      "income",
+      "money",
+      "build",
+      "leverage",
+      "automate",
+      "software",
+      "work",
+      "hours",
+      "media"
+    ],
+    "variables_required": [
+      "repeated task",
+      "build cost",
+      "users"
+    ],
+    "step_by_step_diagnostic": [
+      "Record repeated task, build cost, users. Mark missing evidence.",
+      "What could you make once and use a hundred times?",
+      "Take one repeated request and publish a reusable answer for its next three recipients.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Scalable work can still depend on fragile distribution."
+    ],
+    "source_id": "naval-ravikant/permissionless-leverage"
+  },
+  {
+    "id": "naval-ravikant/repeated-games",
+    "name": "Repeated games",
+    "trigger_conditions": [
+      "relationships",
+      "trust",
+      "cofounder",
+      "partners",
+      "company",
+      "team",
+      "deal",
+      "friends",
+      "compound",
+      "long",
+      "term"
+    ],
+    "variables_required": [
+      "past dealings",
+      "trust",
+      "shared horizon"
+    ],
+    "step_by_step_diagnostic": [
+      "Record past dealings, trust, shared horizon. Mark missing evidence.",
+      "Which partnership would still look attractive after a decade of repeated dealings?",
+      "Choose a collaborator you would want for ten years and honor one small promise to them ahead of schedule.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Scalable work can still depend on fragile distribution."
+    ],
+    "source_id": "naval-ravikant/repeated-games"
+  },
+  {
+    "id": "naval-ravikant/attention-to-the-present",
+    "name": "Attention to the present",
+    "trigger_conditions": [
+      "happiness",
+      "distraction",
+      "regret",
+      "joy",
+      "peace",
+      "planning",
+      "attention"
+    ],
+    "variables_required": [
+      "present activity",
+      "rumination",
+      "attention"
+    ],
+    "step_by_step_diagnostic": [
+      "Record present activity, rumination, attention. Mark missing evidence.",
+      "What are you missing while you mentally rehearse the next outcome?",
+      "On a short walk, notice when you start rehearsing a future conversation. Return to one detail in front of you.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Scalable work can still depend on fragile distribution."
+    ],
+    "source_id": "naval-ravikant/attention-to-the-present"
+  },
+  {
+    "id": "naval-ravikant/choosing-desires",
+    "name": "Choosing desires",
+    "trigger_conditions": [
+      "desire",
+      "craving",
+      "wants",
+      "fulfilled",
+      "wanting",
+      "ambition",
+      "satisfaction"
+    ],
+    "variables_required": [
+      "desired outcome",
+      "origin of desire",
+      "cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired outcome, origin of desire, cost. Mark missing evidence.",
+      "Which desire did you choose, and which did you inherit?",
+      "List three things you want. Circle the one you would still pursue if you could never announce it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Scalable work can still depend on fragile distribution."
+    ],
+    "source_id": "naval-ravikant/choosing-desires"
+  }
+]

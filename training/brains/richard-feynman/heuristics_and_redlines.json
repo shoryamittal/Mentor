@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not conceal evidence that could undermine the explanation."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

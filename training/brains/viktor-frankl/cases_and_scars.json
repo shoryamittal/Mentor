@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "viktor-frankl/freedom-within-constraints",
+    "title": "Logotherapy and Existential Analysis",
+    "locator": "Vienna institute · Freedom of Will",
+    "url": "https://www.viktorfrankl.org/logotherapy.html",
+    "kind": "source interpretation",
+    "account": "Frankl’s framework allows for a limited freedom to take a stance within conditions a person did not choose. It does not require gratitude for suffering.",
+    "application": "Name one condition you cannot change today and one small response that would preserve your dignity, including asking for help."
+  },
+  {
+    "source_id": "viktor-frankl/situational-meaning",
+    "title": "Logotherapy and Existential Analysis",
+    "locator": "Vienna institute · Meaning in Life",
+    "url": "https://www.viktorfrankl.org/logotherapy.html",
+    "kind": "source interpretation",
+    "account": "Meaning depends on a particular person in a particular situation. A universal answer can obscure what this moment asks of you.",
+    "application": "Name someone or something that needs your care this week. Choose one action that meets the actual need."
+  },
+  {
+    "source_id": "viktor-frankl/discovering-meaning",
+    "title": "Logotherapy and Existential Analysis",
+    "locator": "Vienna institute · Will to Meaning",
+    "url": "https://www.viktorfrankl.org/logotherapy.html",
+    "kind": "source interpretation",
+    "account": "The institute emphasizes assisting people in finding possibilities for meaning themselves. An adviser cannot assign a life’s purpose.",
+    "application": "Write one goal you inherited and one you freely choose. Identify whose wellbeing the second goal serves."
+  },
+  {
+    "source_id": "viktor-frankl/will-to-meaning",
+    "title": "Logotherapy and Existential Analysis",
+    "locator": "Will to Meaning",
+    "url": "https://www.viktorfrankl.org/logotherapy.html",
+    "kind": "source interpretation",
+    "account": "The Institute describes the search for meaning as a primary human motivation and connects freedom with the pursuit of purposes.",
+    "application": "Name one purpose you still care about on a day without praise. Give it ten minutes of undivided effort."
+  },
+  {
+    "source_id": "viktor-frankl/love-as-a-source-of-meaning",
+    "title": "Man’s Search for Meaning",
+    "locator": "Part I · recollection of his wife",
+    "url": "https://www.pbs.org/wgbh/questionofgod/voices/frankl.html",
+    "kind": "source interpretation",
+    "account": "Frankl recounts how thinking of his wife sustained a connection to meaning even when he could do nothing to change their separation.",
+    "application": "If it feels helpful, recall something a loved person taught you. Choose a small way to embody it today."
+  }
+]

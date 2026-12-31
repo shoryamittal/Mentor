@@ -1,0 +1,150 @@
+[
+  {
+    "id": "jordan-peterson/future-authoring",
+    "name": "Future authoring",
+    "trigger_conditions": [
+      "meaning",
+      "purpose",
+      "direction",
+      "future",
+      "goals",
+      "plan",
+      "career",
+      "chaos",
+      "order",
+      "life",
+      "aim"
+    ],
+    "variables_required": [
+      "desired future",
+      "commitments",
+      "first step"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired future, commitments, first step. Mark missing evidence.",
+      "What would an ordinary day look like if this went well for three years?",
+      "Describe an ordinary day three years from now, then choose one responsibility that day would require of you.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A vivid future can become an unrealistic standard."
+    ],
+    "source_id": "jordan-peterson/future-authoring"
+  },
+  {
+    "id": "jordan-peterson/past-authoring",
+    "name": "Past authoring",
+    "trigger_conditions": [
+      "past",
+      "regret",
+      "repeated",
+      "history",
+      "failure",
+      "mistakes",
+      "pattern",
+      "experience",
+      "autobiography"
+    ],
+    "variables_required": [
+      "life period",
+      "events",
+      "lasting effects"
+    ],
+    "step_by_step_diagnostic": [
+      "Record life period, events, lasting effects. Mark missing evidence.",
+      "How did one past event become a rule for the rest of your life?",
+      "Pick a manageable memory. Separate what happened, what you concluded then and what you would do differently now.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A vivid future can become an unrealistic standard."
+    ],
+    "source_id": "jordan-peterson/past-authoring"
+  },
+  {
+    "id": "jordan-peterson/voluntary-challenge",
+    "name": "Voluntary challenge",
+    "trigger_conditions": [
+      "fear",
+      "stuck",
+      "responsibility",
+      "courage",
+      "challenge",
+      "discipline",
+      "avoidance",
+      "comfort",
+      "risk"
+    ],
+    "variables_required": [
+      "manageable challenge",
+      "current capacity",
+      "support"
+    ],
+    "step_by_step_diagnostic": [
+      "Record manageable challenge, current capacity, support. Mark missing evidence.",
+      "What difficulty can you choose without overwhelming yourself?",
+      "Choose a responsibility that feels slightly uncomfortable and define one small part you can carry honestly today.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A vivid future can become an unrealistic standard."
+    ],
+    "source_id": "jordan-peterson/voluntary-challenge"
+  },
+  {
+    "id": "jordan-peterson/aim-directs-attention",
+    "name": "Aim directs attention",
+    "trigger_conditions": [
+      "attention",
+      "opportunities",
+      "distraction",
+      "priorities",
+      "notice",
+      "orientation"
+    ],
+    "variables_required": [
+      "chosen aim",
+      "noticed opportunities",
+      "action"
+    ],
+    "step_by_step_diagnostic": [
+      "Record chosen aim, noticed opportunities, action. Mark missing evidence.",
+      "If that aim guided your attention, what would you notice today?",
+      "Write down what you want to improve. Revisit yesterday’s calendar and circle one opportunity you overlooked.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A vivid future can become an unrealistic standard."
+    ],
+    "source_id": "jordan-peterson/aim-directs-attention"
+  },
+  {
+    "id": "jordan-peterson/reading-an-audience",
+    "name": "Reading an audience",
+    "trigger_conditions": [
+      "speaking",
+      "speech",
+      "presentation",
+      "audience",
+      "lecture",
+      "teaching",
+      "engagement",
+      "stage"
+    ],
+    "variables_required": [
+      "audience response",
+      "message",
+      "adjustment"
+    ],
+    "step_by_step_diagnostic": [
+      "Record audience response, message, adjustment. Mark missing evidence.",
+      "Where did you lose your listener, and what changed at that moment?",
+      "Rehearse a short explanation with a listener. Ask where they stopped following. Rewrite just that transition.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A vivid future can become an unrealistic standard."
+    ],
+    "source_id": "jordan-peterson/reading-an-audience"
+  }
+]

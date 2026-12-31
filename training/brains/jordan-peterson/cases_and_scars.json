@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "jordan-peterson/future-authoring",
+    "title": "Self Authoring Suite",
+    "locator": "Future Authoring · desired future",
+    "url": "https://www.selfauthoring.com/future-authoring",
+    "kind": "source interpretation",
+    "account": "The program asks the writer to imagine a desirable future in enough detail to identify the commitments that would support it.",
+    "application": "Describe an ordinary day three years from now, then choose one responsibility that day would require of you."
+  },
+  {
+    "source_id": "jordan-peterson/past-authoring",
+    "title": "Self Authoring Suite",
+    "locator": "Past Authoring · seven periods",
+    "url": "https://www.selfauthoring.com/past-authoring",
+    "kind": "source interpretation",
+    "account": "The exercise divides a life into periods and picks out significant events, giving the writer a structure for examining their effects.",
+    "application": "Pick a manageable memory. Separate what happened, what you concluded then and what you would do differently now."
+  },
+  {
+    "source_id": "jordan-peterson/voluntary-challenge",
+    "title": "Huberman Lab interview",
+    "locator": "Voluntary encounters with difficulty",
+    "url": "https://www.hubermanlab.com/episode/dr-jordan-peterson-how-to-best-guide-your-life-decisions-path",
+    "kind": "source interpretation",
+    "account": "Peterson describes voluntarily approaching a manageable edge of unfamiliarity as a way to develop capacity.",
+    "application": "Choose a responsibility that feels slightly uncomfortable and define one small part you can carry honestly today."
+  },
+  {
+    "source_id": "jordan-peterson/aim-directs-attention",
+    "title": "How to Best Guide Your Life Decisions & Path",
+    "locator": "Aim and attention",
+    "url": "https://www.hubermanlab.com/episode/dr-jordan-peterson-how-to-best-guide-your-life-decisions-path",
+    "kind": "source interpretation",
+    "account": "Peterson links selecting an aim to noticing possible paths toward it, then attending to those openings.",
+    "application": "Write down what you want to improve. Revisit yesterday’s calendar and circle one opportunity you overlooked."
+  },
+  {
+    "source_id": "jordan-peterson/reading-an-audience",
+    "title": "How to Best Guide Your Life Decisions & Path",
+    "locator": "Speaking to an audience",
+    "url": "https://www.hubermanlab.com/episode/dr-jordan-peterson-how-to-best-guide-your-life-decisions-path",
+    "kind": "source interpretation",
+    "account": "Peterson describes listening for changes in audience attention while speaking and adjusting to what he observes.",
+    "application": "Rehearse a short explanation with a listener. Ask where they stopped following. Rewrite just that transition."
+  }
+]

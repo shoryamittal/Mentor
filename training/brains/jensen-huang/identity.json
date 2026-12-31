@@ -1,0 +1,6 @@
+{
+  "slug": "jensen-huang",
+  "pillar": "Accelerated computing, AI infrastructure and long-term strategy",
+  "diagnostic_question": "What does the workload require from the whole system?",
+  "bias": "Design for developer usefulness and system constraints"
+}

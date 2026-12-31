@@ -1,0 +1,18 @@
+{
+  "guidance": "Ask a pointed question about a chosen responsibility. Sketch one concrete consequence of acting and a second consequence of continued avoidance.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "aim",
+    "responsibility",
+    "future authoring",
+    "voluntary challenge"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "bill-gates/measurement-loops",
+    "title": "Annual Letter 2013",
+    "locator": "Opening essay · measuring progress",
+    "url": "https://www.gatesfoundation.org/stories/annual-letter-2013",
+    "kind": "source interpretation",
+    "account": "Gates uses the development of steam power to explain how precise feedback makes repeated improvement possible.",
+    "application": "Define a baseline that matters to the people using the product. Run one change and compare the result against that baseline."
+  },
+  {
+    "source_id": "bill-gates/improving-instruction",
+    "title": "Annual Letter 2012",
+    "locator": "United States education · teacher development",
+    "url": "https://www.gatesfoundation.org/stories/annual-letter-2012",
+    "kind": "source interpretation",
+    "account": "Gates considers the support systems that help teachers improve, including specific feedback, alongside student outcomes.",
+    "application": "Ask one teacher to name a lesson that regularly stalls. Observe a single attempt and offer one specific change to test next time."
+  },
+  {
+    "source_id": "bill-gates/testing-development-narratives",
+    "title": "Annual Letter 2014",
+    "locator": "Myth One · Bill Gates section",
+    "url": "https://www.gatesfoundation.org/stories/annual-letter-2014",
+    "kind": "source interpretation",
+    "account": "In his section, Gates challenges a fixed picture of poor countries by tracing changes across decades rather than relying on a single snapshot.",
+    "application": "Choose a development claim. Compare the same outcome in two periods and check who the average might conceal."
+  },
+  {
+    "source_id": "bill-gates/sharing-what-failed",
+    "title": "Harvard commencement address",
+    "locator": "2007 · reporting results",
+    "url": "https://www.gatesfoundation.org/stories/bill-gates-harvard-commencement",
+    "kind": "source interpretation",
+    "account": "Gates asks people tackling complex problems to measure their results and share failures as well as successes so others can learn.",
+    "application": "Write a short public lesson from an unsuccessful test. Include what changed, the observed result and what you would try next, leaving out private details."
+  },
+  {
+    "source_id": "bill-gates/challenging-predictions-of-failure",
+    "title": "ASU-GSV Summit",
+    "locator": "Closing examples of progress",
+    "url": "https://www.gatesfoundation.org/stories/bill-gates-asu-gsv-summit",
+    "kind": "source interpretation",
+    "account": "Gates uses earlier predictions about the GI Bill to challenge pessimism about educational change.",
+    "application": "Find a past reform that faced a similar objection. Identify one condition that made it work and check whether that condition exists now."
+  }
+]

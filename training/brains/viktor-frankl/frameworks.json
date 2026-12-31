@@ -1,0 +1,155 @@
+[
+  {
+    "id": "viktor-frankl/freedom-within-constraints",
+    "name": "Freedom within constraints",
+    "trigger_conditions": [
+      "suffering",
+      "grief",
+      "loss",
+      "pain",
+      "unavoidable",
+      "freedom",
+      "hardship",
+      "choice",
+      "resilience",
+      "control",
+      "choose",
+      "stuck",
+      "constraints"
+    ],
+    "variables_required": [
+      "constraint",
+      "remaining choices",
+      "available support"
+    ],
+    "step_by_step_diagnostic": [
+      "Record constraint, remaining choices, available support. Mark missing evidence.",
+      "What freedom remains inside a condition you did not choose?",
+      "Name one condition you cannot change today and one small response that would preserve your dignity, including asking for help.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A meaning exercise can invalidate suffering if imposed from outside."
+    ],
+    "source_id": "viktor-frankl/freedom-within-constraints"
+  },
+  {
+    "id": "viktor-frankl/situational-meaning",
+    "name": "Situational meaning",
+    "trigger_conditions": [
+      "meaning",
+      "purpose",
+      "life",
+      "lost",
+      "calling",
+      "passion",
+      "direction",
+      "responsibility",
+      "future",
+      "moment",
+      "immediate",
+      "present"
+    ],
+    "variables_required": [
+      "situation",
+      "person",
+      "possible responsibility"
+    ],
+    "step_by_step_diagnostic": [
+      "Record situation, person, possible responsibility. Mark missing evidence.",
+      "What is this particular situation asking of you?",
+      "Name someone or something that needs your care this week. Choose one action that meets the actual need.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A meaning exercise can invalidate suffering if imposed from outside."
+    ],
+    "source_id": "viktor-frankl/situational-meaning"
+  },
+  {
+    "id": "viktor-frankl/discovering-meaning",
+    "name": "Discovering meaning",
+    "trigger_conditions": [
+      "advice",
+      "goals",
+      "expectations",
+      "pressure",
+      "value",
+      "parents",
+      "career",
+      "pleasing",
+      "approval",
+      "identity"
+    ],
+    "variables_required": [
+      "stated values",
+      "available possibilities",
+      "choice"
+    ],
+    "step_by_step_diagnostic": [
+      "Record stated values, available possibilities, choice. Mark missing evidence.",
+      "Whose idea of a meaningful life are you pursuing?",
+      "Write one goal you inherited and one you freely choose. Identify whose wellbeing the second goal serves.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A meaning exercise can invalidate suffering if imposed from outside."
+    ],
+    "source_id": "viktor-frankl/discovering-meaning"
+  },
+  {
+    "id": "viktor-frankl/will-to-meaning",
+    "name": "Will to meaning",
+    "trigger_conditions": [
+      "motivation",
+      "emptiness",
+      "fulfillment",
+      "purpose",
+      "goals"
+    ],
+    "variables_required": [
+      "purpose",
+      "commitment",
+      "personal meaning"
+    ],
+    "step_by_step_diagnostic": [
+      "Record purpose, commitment, personal meaning. Mark missing evidence.",
+      "What would remain worth doing if you received no recognition?",
+      "Name one purpose you still care about on a day without praise. Give it ten minutes of undivided effort.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A meaning exercise can invalidate suffering if imposed from outside."
+    ],
+    "source_id": "viktor-frankl/will-to-meaning"
+  },
+  {
+    "id": "viktor-frankl/love-as-a-source-of-meaning",
+    "name": "Love as a source of meaning",
+    "trigger_conditions": [
+      "love",
+      "loved",
+      "grief",
+      "absence",
+      "separation",
+      "family",
+      "partner",
+      "loss"
+    ],
+    "variables_required": [
+      "relationship",
+      "shared meaning",
+      "available expression"
+    ],
+    "step_by_step_diagnostic": [
+      "Record relationship, shared meaning, available expression. Mark missing evidence.",
+      "Which quality of someone you love would you like to carry into today?",
+      "If it feels helpful, recall something a loved person taught you. Choose a small way to embody it today.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A meaning exercise can invalidate suffering if imposed from outside."
+    ],
+    "source_id": "viktor-frankl/love-as-a-source-of-meaning"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "james-clear/habit-stacking",
+    "title": "Habit Stacking",
+    "locator": "The habit stacking formula",
+    "url": "https://jamesclear.com/habit-stacking",
+    "kind": "source interpretation",
+    "account": "An action you already perform supplies a specific cue for the next behavior. Choose a cue that occurs at the frequency you want.",
+    "application": "Complete “After I ___, I will ___.” Put the tool for the new behavior beside the existing cue."
+  },
+  {
+    "source_id": "james-clear/identity-based-habits",
+    "title": "Identity-Based Habits",
+    "locator": "Two steps to change your identity",
+    "url": "https://jamesclear.com/identity-based-habits",
+    "kind": "source interpretation",
+    "account": "Small wins give a person evidence for a new belief about themselves. Decide what kind of person you want to be, then collect evidence.",
+    "application": "Choose an identity and complete one action small enough to repeat tomorrow. Record it as evidence."
+  },
+  {
+    "source_id": "james-clear/two-minute-rule",
+    "title": "How to Stop Procrastinating",
+    "locator": "The two-minute rule",
+    "url": "https://jamesclear.com/how-to-stop-procrastinating",
+    "kind": "source interpretation",
+    "account": "Shrinking the entry to a habit makes it easier to practice showing up. Reading a page can be the entry to a longer reading routine.",
+    "application": "Set a timer for two minutes, complete just the opening move and give yourself permission to stop."
+  },
+  {
+    "source_id": "james-clear/deciding-in-advance",
+    "title": "How Willpower Works",
+    "locator": "Plan daily decisions the night before",
+    "url": "https://jamesclear.com/willpower-decision-fatigue",
+    "kind": "source interpretation",
+    "account": "Clear recommends settling recurring choices ahead of time so that fewer ordinary decisions have to be made on the spot.",
+    "application": "Pick tomorrow’s first task and leave its materials ready before bed."
+  },
+  {
+    "source_id": "james-clear/designing-the-environment",
+    "title": "30 One-Sentence Stories From People Who Have Built Better Habits",
+    "locator": "Environment Design, Part I",
+    "url": "https://jamesclear.com/one-sentence-habits",
+    "kind": "source interpretation",
+    "account": "Clear describes how arranging your surroundings can change what you notice and do without a fresh decision every time.",
+    "application": "Place the object needed for a helpful behavior in the path of your usual routine. Move a competing cue out of sight."
+  }
+]

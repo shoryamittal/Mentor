@@ -1,0 +1,156 @@
+[
+  {
+    "id": "james-clear/habit-stacking",
+    "name": "Habit stacking",
+    "trigger_conditions": [
+      "routine",
+      "habit",
+      "schedule",
+      "cue",
+      "daily",
+      "consistency",
+      "consistent",
+      "writing",
+      "breakfast",
+      "coffee",
+      "morning"
+    ],
+    "variables_required": [
+      "existing cue",
+      "new action",
+      "frequency"
+    ],
+    "step_by_step_diagnostic": [
+      "Record existing cue, new action, frequency. Mark missing evidence.",
+      "What reliable event could carry the new habit?",
+      "Complete “After I ___, I will ___.” Put the tool for the new behavior beside the existing cue.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient cue may not occur on difficult days."
+    ],
+    "source_id": "james-clear/habit-stacking"
+  },
+  {
+    "id": "james-clear/identity-based-habits",
+    "name": "Identity-based habits",
+    "trigger_conditions": [
+      "identity",
+      "person",
+      "self",
+      "confidence",
+      "belief",
+      "become",
+      "prove",
+      "motivation",
+      "goal"
+    ],
+    "variables_required": [
+      "desired identity",
+      "small behavior",
+      "evidence"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired identity, small behavior, evidence. Mark missing evidence.",
+      "What would count as one small vote for the person you want to become?",
+      "Choose an identity and complete one action small enough to repeat tomorrow. Record it as evidence.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient cue may not occur on difficult days."
+    ],
+    "source_id": "james-clear/identity-based-habits"
+  },
+  {
+    "id": "james-clear/two-minute-rule",
+    "name": "Two-minute rule",
+    "trigger_conditions": [
+      "busy",
+      "time",
+      "start",
+      "difficult",
+      "procrastinate",
+      "procrastination",
+      "overwhelmed",
+      "avoid",
+      "easy",
+      "lazy",
+      "reading",
+      "minutes"
+    ],
+    "variables_required": [
+      "starting friction",
+      "first action",
+      "available time"
+    ],
+    "step_by_step_diagnostic": [
+      "Record starting friction, first action, available time. Mark missing evidence.",
+      "What is the two-minute entrance to this task?",
+      "Set a timer for two minutes, complete just the opening move and give yourself permission to stop.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient cue may not occur on difficult days."
+    ],
+    "source_id": "james-clear/two-minute-rule"
+  },
+  {
+    "id": "james-clear/deciding-in-advance",
+    "name": "Deciding in advance",
+    "trigger_conditions": [
+      "decision",
+      "fatigue",
+      "choices",
+      "tired",
+      "planning",
+      "routine",
+      "automate",
+      "preparation"
+    ],
+    "variables_required": [
+      "recurring choice",
+      "default",
+      "exceptions"
+    ],
+    "step_by_step_diagnostic": [
+      "Record recurring choice, default, exceptions. Mark missing evidence.",
+      "Which daily choice could you settle tonight?",
+      "Pick tomorrow’s first task and leave its materials ready before bed.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient cue may not occur on difficult days."
+    ],
+    "source_id": "james-clear/deciding-in-advance"
+  },
+  {
+    "id": "james-clear/designing-the-environment",
+    "name": "Designing the environment",
+    "trigger_conditions": [
+      "cues",
+      "environment",
+      "layout",
+      "visibility",
+      "room",
+      "visible",
+      "desk",
+      "kitchen",
+      "friction"
+    ],
+    "variables_required": [
+      "environment",
+      "cues",
+      "friction"
+    ],
+    "step_by_step_diagnostic": [
+      "Record environment, cues, friction. Mark missing evidence.",
+      "What is the easiest behavior your room currently invites?",
+      "Place the object needed for a helpful behavior in the path of your usual routine. Move a competing cue out of sight.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient cue may not occur on difficult days."
+    ],
+    "source_id": "james-clear/designing-the-environment"
+  }
+]

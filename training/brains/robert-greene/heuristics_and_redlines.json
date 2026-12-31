@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not assume another person’s motives without evidence."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

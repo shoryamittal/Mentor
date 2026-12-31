@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "alex-hormozi/the-value-equation",
+    "title": "$100M Offers course",
+    "locator": "Lesson 3 · The Value Equation",
+    "url": "https://www.acquisition.com/training/offers4",
+    "kind": "source interpretation",
+    "account": "The offer depends on the desired result, confidence it will happen, how long it takes and what the customer must do.",
+    "application": "Ask three prospects to name the slowest or hardest part. Rewrite your offer around reducing that one cost."
+  },
+  {
+    "source_id": "alex-hormozi/lead-magnets",
+    "title": "$100M Leads course",
+    "locator": "Lesson 2 · Lead Magnet Mastery",
+    "url": "https://www.acquisition.com/training/leads3",
+    "kind": "source interpretation",
+    "account": "A useful lead magnet solves one narrow problem all the way through and reveals the next problem your paid offer addresses.",
+    "application": "Create a one-page diagnostic that delivers a result immediately. Offer it to five qualified prospects and count replies."
+  },
+  {
+    "source_id": "alex-hormozi/risk-reversal",
+    "title": "$100M Offers course",
+    "locator": "Lesson 7 · Guarantee Creation",
+    "url": "https://www.acquisition.com/training/offers8",
+    "kind": "source interpretation",
+    "account": "Conditional and unconditional guarantees distribute risk differently. Conditions should reflect actions a buyer must take to get the result.",
+    "application": "Draft a plain-language guarantee, then cost the worst plausible refund month before using it."
+  },
+  {
+    "source_id": "alex-hormozi/choosing-a-market",
+    "title": "Picking Markets",
+    "locator": "Market selection criteria",
+    "url": "https://www.acquisition.com/training/offers2",
+    "kind": "source interpretation",
+    "account": "The course weighs urgency of need, purchasing power, ease of reaching buyers and market growth when comparing niches.",
+    "application": "Compare two groups of buyers on those four criteria. Find a real customer to test the rating you are least sure of."
+  },
+  {
+    "source_id": "alex-hormozi/referrals-as-product-feedback",
+    "title": "Advertising Roadmap",
+    "locator": "Level 4 · product quality and referrals",
+    "url": "https://www.acquisition.com/training/leads16",
+    "kind": "source interpretation",
+    "account": "Hormozi treats consistent referrals as one signal that a product is ready for more advertising.",
+    "application": "Review the last five introductions from customers. Ask what result made each customer willing to recommend you."
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "cal-newport/time-blocking",
+    "name": "Time blocking",
+    "trigger_conditions": [
+      "schedule",
+      "focus",
+      "distractions",
+      "deep",
+      "work",
+      "calendar",
+      "phone",
+      "attention",
+      "concentration",
+      "planning",
+      "studying",
+      "study"
+    ],
+    "variables_required": [
+      "commitments",
+      "task duration",
+      "available blocks"
+    ],
+    "step_by_step_diagnostic": [
+      "Record commitments, task duration, available blocks. Mark missing evidence.",
+      "What deliverable is protected by your next block of time?",
+      "Block 30 minutes for a single output. Write where a displaced task will go when an interruption arrives.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Rigid plans can ignore interruptions and real obligations."
+    ],
+    "source_id": "cal-newport/time-blocking"
+  },
+  {
+    "id": "cal-newport/shutdown-ritual",
+    "name": "Shutdown ritual",
+    "trigger_conditions": [
+      "evening",
+      "sleep",
+      "anxiety",
+      "weekend",
+      "switch",
+      "off",
+      "stress",
+      "unfinished",
+      "email",
+      "stop",
+      "shutdown"
+    ],
+    "variables_required": [
+      "unfinished tasks",
+      "calendar",
+      "next action"
+    ],
+    "step_by_step_diagnostic": [
+      "Record unfinished tasks, calendar, next action. Mark missing evidence.",
+      "Where will the unfinished work live after you close the laptop?",
+      "Before leaving work, capture every open loop, check tomorrow’s calendar and reserve a slot for the first task.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Rigid plans can ignore interruptions and real obligations."
+    ],
+    "source_id": "cal-newport/shutdown-ritual"
+  },
+  {
+    "id": "cal-newport/slow-productivity",
+    "name": "Slow productivity",
+    "trigger_conditions": [
+      "burnout",
+      "busy",
+      "hustle",
+      "workload",
+      "overload",
+      "priorities",
+      "projects",
+      "quality",
+      "meetings",
+      "exhaustion"
+    ],
+    "variables_required": [
+      "valuable output",
+      "work hours",
+      "active projects"
+    ],
+    "step_by_step_diagnostic": [
+      "Record valuable output, work hours, active projects. Mark missing evidence.",
+      "What deserves to move more slowly so something important can be finished?",
+      "Choose a deliverable worth finishing. Pause one lower-value project and replace a status meeting with an update.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Rigid plans can ignore interruptions and real obligations."
+    ],
+    "source_id": "cal-newport/slow-productivity"
+  },
+  {
+    "id": "cal-newport/training-concentration",
+    "name": "Training concentration",
+    "trigger_conditions": [
+      "concentration",
+      "distractions",
+      "distracted",
+      "reading",
+      "stamina",
+      "deep",
+      "focus",
+      "resistance"
+    ],
+    "variables_required": [
+      "current focus duration",
+      "distractions",
+      "rest"
+    ],
+    "step_by_step_diagnostic": [
+      "Record current focus duration, distractions, rest. Mark missing evidence.",
+      "When does your attention first start looking for a way out?",
+      "Time one uninterrupted reading session. On the next attempt, try one extra minute before checking messages.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Rigid plans can ignore interruptions and real obligations."
+    ],
+    "source_id": "cal-newport/training-concentration"
+  },
+  {
+    "id": "cal-newport/attention-residue",
+    "name": "Attention residue",
+    "trigger_conditions": [
+      "multitasking",
+      "interruption",
+      "switching",
+      "context",
+      "unfinished",
+      "checking",
+      "notifications",
+      "tasks",
+      "switch",
+      "transitions"
+    ],
+    "variables_required": [
+      "previous task",
+      "next task",
+      "switch time"
+    ],
+    "step_by_step_diagnostic": [
+      "Record previous task, next task, switch time. Mark missing evidence.",
+      "What are you still thinking about from the task you just left?",
+      "Before interrupting a difficult task, write its next move. When you resume, note how long it takes to recover the thread.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Rigid plans can ignore interruptions and real obligations."
+    ],
+    "source_id": "cal-newport/attention-residue"
+  }
+]

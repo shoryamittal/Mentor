@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "warren-buffett/durable-advantage",
+    "title": "Berkshire shareholder letter, 2007",
+    "locator": "Businesses • The Great, the Good and the Gruesome",
+    "url": "https://www.berkshirehathaway.com/letters/2007ltr.pdf",
+    "kind": "source interpretation",
+    "account": "High returns invite rivals. Buffett asks what will protect returns on invested capital as competitors arrive.",
+    "application": "Describe in one sentence why a well-funded competitor could still fail to take this business’s customers."
+  },
+  {
+    "source_id": "warren-buffett/capital-allocation",
+    "title": "Berkshire annual letter, 2014",
+    "locator": "Berkshire • Past, Present and Future",
+    "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
+    "kind": "source interpretation",
+    "account": "Buffett recounts how committing more resources to a declining textile operation compounded his original purchase error.",
+    "application": "Imagine you had the remaining money in cash today. Write which project would earn it if you had no prior stake."
+  },
+  {
+    "source_id": "warren-buffett/correcting-mistakes",
+    "title": "Berkshire shareholder letter, 2024",
+    "locator": "Mistakes • Yes, We Make Them at Berkshire",
+    "url": "https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+    "kind": "source interpretation",
+    "account": "In reviewing his investment and hiring errors, Buffett singles out the cost of waiting to fix a recognized mistake.",
+    "application": "Identify a decision you now believe was wrong. Give a concrete correction an owner and a deadline."
+  },
+  {
+    "source_id": "warren-buffett/the-economics-of-float",
+    "title": "2014 shareholder letter",
+    "locator": "Buffett · opening review of insurance",
+    "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
+    "kind": "source interpretation",
+    "account": "Buffett explains how the interval between collecting premiums and paying claims leaves Berkshire with funds it can invest despite owing money to others.",
+    "application": "On a cash-flow sketch, distinguish money you own from money you hold temporarily for others. Mark when each obligation falls due."
+  },
+  {
+    "source_id": "warren-buffett/price-and-value-in-buybacks",
+    "title": "2011 shareholder letter",
+    "locator": "Share repurchases",
+    "url": "https://www.berkshirehathaway.com/letters/2011ltr.pdf",
+    "kind": "source interpretation",
+    "account": "Buffett argues that repurchases benefit continuing owners only at an appropriate discount to intrinsic value. Spare cash alone cannot settle the decision.",
+    "application": "For a fictional company, estimate what one share represents before and after a repurchase. Repeat at a higher price."
+  }
+]

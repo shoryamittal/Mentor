@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not scale an intervention on an untested narrative alone."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

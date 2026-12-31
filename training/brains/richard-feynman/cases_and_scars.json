@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "richard-feynman/explanatory-compression",
+    "title": "The Feynman Lectures on Physics",
+    "locator": "Vol. I, §1–2 · Matter is made of atoms",
+    "url": "https://www.feynmanlectures.caltech.edu/I_01.html",
+    "kind": "source interpretation",
+    "account": "Feynman asks which single sentence could preserve the most knowledge. He then builds consequences from the atomic hypothesis.",
+    "application": "Write a one-sentence mechanism in ordinary language. Use it to predict one thing a beginner could check."
+  },
+  {
+    "source_id": "richard-feynman/intellectual-honesty",
+    "title": "Cargo Cult Science",
+    "locator": "Caltech, 1974 · scientific integrity",
+    "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+    "kind": "source interpretation",
+    "account": "Feynman asks experimenters to report details that could undermine their interpretation, including explanations a reader might otherwise miss.",
+    "application": "Write the strongest observation against your favorite explanation. Show it alongside the supporting evidence."
+  },
+  {
+    "source_id": "richard-feynman/replicating-a-baseline",
+    "title": "Cargo Cult Science",
+    "locator": "Caltech, 1974 · the rat experiment",
+    "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+    "kind": "source interpretation",
+    "account": "Before changing an experimental condition, Feynman asks whether the original result can be obtained in the new setting.",
+    "application": "Reproduce the old result with today’s setup, then change just one condition. Record both outcomes."
+  },
+  {
+    "source_id": "richard-feynman/inferring-rules-from-observations",
+    "title": "The Feynman Lectures on Physics",
+    "locator": "Vol. I · chapter 2 · chess analogy",
+    "url": "https://www.feynmanlectures.caltech.edu/I_02.html",
+    "kind": "source interpretation",
+    "account": "Feynman compares discovering physical laws to watching an unfamiliar chess game and inferring legal moves from what happens.",
+    "application": "Watch a process three times. Write a rule that fits all three observations and predict the next move before watching it."
+  },
+  {
+    "source_id": "richard-feynman/imagining-a-testable-law",
+    "title": "The Feynman Lectures on Physics",
+    "locator": "Vol. I · chapter 1 · introduction",
+    "url": "https://www.feynmanlectures.caltech.edu/I_01.html",
+    "kind": "source interpretation",
+    "account": "Feynman distinguishes the hints that observations give us from the imaginative leap of proposing a law that can be tested.",
+    "application": "Invent two explanations for the same surprising observation. Design a test where their predictions differ."
+  }
+]

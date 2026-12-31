@@ -56,6 +56,18 @@ export type Turn = {
   verdict?: string;
   live: boolean;
   memory?: string;
+  dossier?: DecisionDossier;
+};
+export type ChairMode = "Recommended" | "Quick Clash" | "Full War Room" | "Custom";
+export type DecisionBrief = {
+  decision: string; options: string[]; metrics: string; constraints: string;
+  success: string; lean: string; seating: ChairMode; custom?: string[];
+};
+export type DecisionDossier = {
+  brief: DecisionBrief;
+  seats: string[];
+  rounds: { title: string; entries: string[] }[];
+  scores: { option: string; score: number; warning?: string }[];
 };
 export type Reply = {
   further?: { title: string; slug: string; kind: string; url: string };
@@ -90,6 +102,7 @@ export type Question = {
   slug?: string;
   chatId: string;
   date: string;
+  brief?: DecisionBrief;
 };
 export type TrainingReport = {
   slug: string;

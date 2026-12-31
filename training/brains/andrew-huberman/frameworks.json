@@ -1,0 +1,155 @@
+[
+  {
+    "id": "andrew-huberman/circadian-timing",
+    "name": "Circadian timing",
+    "trigger_conditions": [
+      "sleep",
+      "tired",
+      "sunlight",
+      "insomnia",
+      "morning",
+      "wake",
+      "schedule",
+      "energy",
+      "circadian",
+      "bedtime"
+    ],
+    "variables_required": [
+      "wake time",
+      "light exposure",
+      "sleep timing"
+    ],
+    "step_by_step_diagnostic": [
+      "Record wake time, light exposure, sleep timing. Mark missing evidence.",
+      "Does your first outdoor light arrive at a consistent time?",
+      "Log your wake time and when you first get outdoors tomorrow. Never look directly at the sun.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A personal observation does not establish a biological cause."
+    ],
+    "source_id": "andrew-huberman/circadian-timing"
+  },
+  {
+    "id": "andrew-huberman/reward-timing",
+    "name": "Reward timing",
+    "trigger_conditions": [
+      "dopamine",
+      "motivation",
+      "games",
+      "addiction",
+      "scrolling",
+      "social",
+      "media",
+      "reward",
+      "pleasure",
+      "phone"
+    ],
+    "variables_required": [
+      "activity",
+      "reward frequency",
+      "engagement"
+    ],
+    "step_by_step_diagnostic": [
+      "Record activity, reward frequency, engagement. Mark missing evidence.",
+      "What happens when you remove the extra reward from the activity?",
+      "Try one short work session without your usual extra reward and record whether starting felt different.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A personal observation does not establish a biological cause."
+    ],
+    "source_id": "andrew-huberman/reward-timing"
+  },
+  {
+    "id": "andrew-huberman/physiological-sigh",
+    "name": "Physiological sigh",
+    "trigger_conditions": [
+      "calm",
+      "stress",
+      "breathing",
+      "anxious",
+      "pressure",
+      "nerves",
+      "panic",
+      "presentation"
+    ],
+    "variables_required": [
+      "current arousal",
+      "comfort",
+      "observed change"
+    ],
+    "step_by_step_diagnostic": [
+      "Record current arousal, comfort, observed change. Mark missing evidence.",
+      "Would a short breathing pause change how you approach the next minute?",
+      "If comfortable, try one gentle breath with a small second inhale and an unforced longer exhale. Stop if uncomfortable.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A personal observation does not establish a biological cause."
+    ],
+    "source_id": "andrew-huberman/physiological-sigh"
+  },
+  {
+    "id": "andrew-huberman/working-memory",
+    "name": "Working memory",
+    "trigger_conditions": [
+      "attention",
+      "memory",
+      "concentrate",
+      "task",
+      "switching",
+      "distraction",
+      "multitasking"
+    ],
+    "variables_required": [
+      "task demands",
+      "items held",
+      "external notes"
+    ],
+    "step_by_step_diagnostic": [
+      "Record task demands, items held, external notes. Mark missing evidence.",
+      "What do you have to hold in mind at the same time?",
+      "Before switching tasks, leave a one-line record of the last decision and the next operation. Check what you can resume from that line.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A personal observation does not establish a biological cause."
+    ],
+    "source_id": "andrew-huberman/working-memory"
+  },
+  {
+    "id": "andrew-huberman/directing-visual-attention",
+    "name": "Directing visual attention",
+    "trigger_conditions": [
+      "visual",
+      "gaze",
+      "screen",
+      "workspace",
+      "wandering",
+      "concentration",
+      "browser",
+      "tabs",
+      "eyes",
+      "eye",
+      "eyesight",
+      "vision",
+      "looking"
+    ],
+    "variables_required": [
+      "visual target",
+      "distractions",
+      "focus duration"
+    ],
+    "step_by_step_diagnostic": [
+      "Record visual target, distractions, focus duration. Mark missing evidence.",
+      "Which competing object keeps pulling your eyes away?",
+      "Hide the windows unrelated to one task. Notice how often your eyes leave the working area in the next few minutes.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A personal observation does not establish a biological cause."
+    ],
+    "source_id": "andrew-huberman/directing-visual-attention"
+  }
+]

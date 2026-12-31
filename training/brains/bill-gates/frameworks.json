@@ -1,0 +1,164 @@
+[
+  {
+    "id": "bill-gates/measurement-loops",
+    "name": "Measurement loops",
+    "trigger_conditions": [
+      "impact",
+      "scale",
+      "improve",
+      "metrics",
+      "software",
+      "technology",
+      "progress",
+      "innovation",
+      "measure",
+      "feedback",
+      "business",
+      "platform",
+      "metric",
+      "program",
+      "intervention",
+      "baseline"
+    ],
+    "variables_required": [
+      "baseline",
+      "measurement",
+      "improvement cycle"
+    ],
+    "step_by_step_diagnostic": [
+      "Record baseline, measurement, improvement cycle. Mark missing evidence.",
+      "Which measurable result would justify expanding the program?",
+      "Define a baseline that matters to the people using the product. Run one change and compare the result against that baseline.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient metric can reward the wrong outcome."
+    ],
+    "source_id": "bill-gates/measurement-loops"
+  },
+  {
+    "id": "bill-gates/improving-instruction",
+    "name": "Improving instruction",
+    "trigger_conditions": [
+      "learn",
+      "school",
+      "education",
+      "teachers",
+      "coding",
+      "teaching",
+      "students",
+      "classroom",
+      "access",
+      "training",
+      "skills",
+      "internet"
+    ],
+    "variables_required": [
+      "teacher feedback",
+      "student outcomes",
+      "support"
+    ],
+    "step_by_step_diagnostic": [
+      "Record teacher feedback, student outcomes, support. Mark missing evidence.",
+      "What feedback would help a teacher improve this exact lesson?",
+      "Ask one teacher to name a lesson that regularly stalls. Observe a single attempt and offer one specific change to test next time.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient metric can reward the wrong outcome."
+    ],
+    "source_id": "bill-gates/improving-instruction"
+  },
+  {
+    "id": "bill-gates/testing-development-narratives",
+    "name": "Testing development narratives",
+    "trigger_conditions": [
+      "global",
+      "poverty",
+      "countries",
+      "giving",
+      "charity",
+      "philanthropy",
+      "aid",
+      "inequality",
+      "development",
+      "trends"
+    ],
+    "variables_required": [
+      "historical trend",
+      "baseline",
+      "comparison"
+    ],
+    "step_by_step_diagnostic": [
+      "Record historical trend, baseline, comparison. Mark missing evidence.",
+      "What do the same indicators show a generation apart?",
+      "Choose a development claim. Compare the same outcome in two periods and check who the average might conceal.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient metric can reward the wrong outcome."
+    ],
+    "source_id": "bill-gates/testing-development-narratives"
+  },
+  {
+    "id": "bill-gates/sharing-what-failed",
+    "name": "Sharing what failed",
+    "trigger_conditions": [
+      "failure",
+      "reporting",
+      "lessons",
+      "learning",
+      "transparency",
+      "communication",
+      "charity",
+      "results",
+      "pilot",
+      "wrong",
+      "share",
+      "setbacks"
+    ],
+    "variables_required": [
+      "failed attempt",
+      "measured result",
+      "shared lesson"
+    ],
+    "step_by_step_diagnostic": [
+      "Record failed attempt, measured result, shared lesson. Mark missing evidence.",
+      "What should another team learn from the part that failed?",
+      "Write a short public lesson from an unsuccessful test. Include what changed, the observed result and what you would try next, leaving out private details.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient metric can reward the wrong outcome."
+    ],
+    "source_id": "bill-gates/sharing-what-failed"
+  },
+  {
+    "id": "bill-gates/challenging-predictions-of-failure",
+    "name": "Challenging predictions of failure",
+    "trigger_conditions": [
+      "education",
+      "reform",
+      "precedent",
+      "skepticism",
+      "impossible",
+      "history",
+      "policy"
+    ],
+    "variables_required": [
+      "prediction",
+      "historical evidence",
+      "alternative outcome"
+    ],
+    "step_by_step_diagnostic": [
+      "Record prediction, historical evidence, alternative outcome. Mark missing evidence.",
+      "What precedent would make a skeptic reconsider the proposal?",
+      "Find a past reform that faced a similar objection. Identify one condition that made it work and check whether that condition exists now.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A convenient metric can reward the wrong outcome."
+    ],
+    "source_id": "bill-gates/challenging-predictions-of-failure"
+  }
+]

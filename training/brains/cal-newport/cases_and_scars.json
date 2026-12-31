@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "cal-newport/time-blocking",
+    "title": "Deep Habits",
+    "locator": "Planning every minute of your work day",
+    "url": "https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/",
+    "kind": "source interpretation",
+    "account": "Newport gives time a job in advance by consulting commitments and task lists. A revised plan still makes the tradeoffs visible.",
+    "application": "Block 30 minutes for a single output. Write where a displaced task will go when an interruption arrives."
+  },
+  {
+    "source_id": "cal-newport/shutdown-ritual",
+    "title": "Drastically Reduce Stress with a Work Shutdown Ritual",
+    "locator": "Schedule Shut Down, Complete",
+    "url": "https://calnewport.com/drastically-reduce-stress-with-a-work-shutdown-ritual/",
+    "kind": "source interpretation",
+    "account": "Newport closes the workday by reconciling tasks and schedules so unfinished work has a trusted place to return to.",
+    "application": "Before leaving work, capture every open loop, check tomorrow’s calendar and reserve a slot for the first task."
+  },
+  {
+    "source_id": "cal-newport/slow-productivity",
+    "title": "Slow Productivity",
+    "locator": "Book overview · busyness",
+    "url": "https://calnewport.com/slow/",
+    "kind": "source interpretation",
+    "account": "Counting visible activity as useful effort rewards long task lists and meetings even when important output stalls.",
+    "application": "Choose a deliverable worth finishing. Pause one lower-value project and replace a status meeting with an update."
+  },
+  {
+    "source_id": "cal-newport/training-concentration",
+    "title": "On the Value of Hard Focus",
+    "locator": "Concentration and endurance",
+    "url": "https://calnewport.com/on-the-value-of-hard-focus/",
+    "kind": "source interpretation",
+    "account": "Newport compares sustained concentration to endurance and suggests gradually extending the time spent concentrating through resistance.",
+    "application": "Time one uninterrupted reading session. On the next attempt, try one extra minute before checking messages."
+  },
+  {
+    "source_id": "cal-newport/attention-residue",
+    "title": "A Productivity Lesson from a Classic Arcade Game",
+    "locator": "Discussion of Sophie Leroy’s research",
+    "url": "https://calnewport.com/a-productivity-lesson-from-a-classic-arcade-game/",
+    "kind": "source interpretation",
+    "account": "Newport draws on Sophie Leroy’s research to explain why a previous task can keep occupying attention after a switch.",
+    "application": "Before interrupting a difficult task, write its next move. When you resume, note how long it takes to recover the thread."
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "jensen-huang/developer-productivity",
+    "name": "Developer productivity",
+    "trigger_conditions": [
+      "GPU",
+      "AI",
+      "code",
+      "productivity",
+      "developer",
+      "computing",
+      "training",
+      "model",
+      "software",
+      "performance",
+      "accelerated"
+    ],
+    "variables_required": [
+      "developer task",
+      "iteration time",
+      "tool constraints"
+    ],
+    "step_by_step_diagnostic": [
+      "Record developer task, iteration time, tool constraints. Mark missing evidence.",
+      "How long does a developer wait between an idea and a verified result?",
+      "Benchmark the time from a changed idea to a verified result. Measure setup and debugging alongside execution.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Component improvements can leave end-to-end performance unchanged."
+    ],
+    "source_id": "jensen-huang/developer-productivity"
+  },
+  {
+    "id": "jensen-huang/building-an-installed-base",
+    "name": "Building an installed base",
+    "trigger_conditions": [
+      "CUDA",
+      "distribution",
+      "ecosystem",
+      "long",
+      "term",
+      "adoption",
+      "strategy",
+      "investment",
+      "startup",
+      "developers",
+      "market",
+      "bet",
+      "platform",
+      "reach",
+      "access"
+    ],
+    "variables_required": [
+      "distribution cost",
+      "installed base",
+      "adoption"
+    ],
+    "step_by_step_diagnostic": [
+      "Record distribution cost, installed base, adoption. Mark missing evidence.",
+      "What could put this capability in developers’ hands before a market exists?",
+      "Identify a distribution channel you already own. Estimate the cost per new active builder if you include the capability by default.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Component improvements can leave end-to-end performance unchanged."
+    ],
+    "source_id": "jensen-huang/building-an-installed-base"
+  },
+  {
+    "id": "jensen-huang/design-from-the-workload",
+    "name": "Design from the workload",
+    "trigger_conditions": [
+      "infrastructure",
+      "data",
+      "center",
+      "reliability",
+      "cloud",
+      "cluster",
+      "cost",
+      "system",
+      "downtime",
+      "workload",
+      "inference",
+      "capacity",
+      "latency"
+    ],
+    "variables_required": [
+      "customer requirement",
+      "workload",
+      "system capacity"
+    ],
+    "step_by_step_diagnostic": [
+      "Record customer requirement, workload, system capacity. Mark missing evidence.",
+      "What does the customer lose when the slowest part of the system fails?",
+      "Specify one customer workload and an acceptable interruption budget. Trace the most likely failure through the stack before buying hardware.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Component improvements can leave end-to-end performance unchanged."
+    ],
+    "source_id": "jensen-huang/design-from-the-workload"
+  },
+  {
+    "id": "jensen-huang/physical-constraints-on-ai",
+    "name": "Physical constraints on AI",
+    "trigger_conditions": [
+      "power",
+      "energy",
+      "infrastructure",
+      "electricity",
+      "hardware",
+      "layers",
+      "economics",
+      "constrain",
+      "shortage",
+      "grid",
+      "megawatts",
+      "data",
+      "center"
+    ],
+    "variables_required": [
+      "energy",
+      "hardware",
+      "operating cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record energy, hardware, operating cost. Mark missing evidence.",
+      "What hardware or power constraint appears first as usage grows?",
+      "Trace a single request down to the machines and power it consumes. Identify which resource limits the next doubling of usage.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Component improvements can leave end-to-end performance unchanged."
+    ],
+    "source_id": "jensen-huang/physical-constraints-on-ai"
+  },
+  {
+    "id": "jensen-huang/resilient-supply-chains",
+    "name": "Resilient supply chains",
+    "trigger_conditions": [
+      "supply",
+      "supplier",
+      "sourcing",
+      "vendor",
+      "bottleneck",
+      "redundancy",
+      "resilience",
+      "procurement"
+    ],
+    "variables_required": [
+      "suppliers",
+      "shared dependencies",
+      "backup capacity"
+    ],
+    "step_by_step_diagnostic": [
+      "Record suppliers, shared dependencies, backup capacity. Mark missing evidence.",
+      "Which dependency would defeat both the primary supplier and its backup?",
+      "Trace two suppliers to their common dependencies. Identify a component or location whose loss would disable both paths.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Component improvements can leave end-to-end performance unchanged."
+    ],
+    "source_id": "jensen-huang/resilient-supply-chains"
+  }
+]

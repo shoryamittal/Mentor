@@ -1,0 +1,151 @@
+[
+  {
+    "id": "peter-attia/backcasting-healthspan",
+    "name": "Backcasting healthspan",
+    "trigger_conditions": [
+      "healthspan",
+      "exercise",
+      "aging",
+      "longevity",
+      "age",
+      "health",
+      "fitness",
+      "future",
+      "training",
+      "decades",
+      "goals"
+    ],
+    "variables_required": [
+      "future activity",
+      "current capacity",
+      "limitations"
+    ],
+    "step_by_step_diagnostic": [
+      "Record future activity, current capacity, limitations. Mark missing evidence.",
+      "What ability do you want to keep in your last decade?",
+      "List three everyday movements you would value at age 85. Note one that is already becoming harder.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A surrogate measure may not predict the outcome that matters."
+    ],
+    "source_id": "peter-attia/backcasting-healthspan"
+  },
+  {
+    "id": "peter-attia/strength-and-function",
+    "name": "Strength and function",
+    "trigger_conditions": [
+      "muscle",
+      "strength",
+      "lifting",
+      "weakness",
+      "mass",
+      "power",
+      "weights",
+      "resistance",
+      "balance"
+    ],
+    "variables_required": [
+      "functional task",
+      "strength",
+      "change"
+    ],
+    "step_by_step_diagnostic": [
+      "Record functional task, strength, change. Mark missing evidence.",
+      "Could function change even if muscle size stayed the same?",
+      "Choose a familiar daily task and log how easily you perform it. Discuss any unexpected loss of function with a clinician.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A surrogate measure may not predict the outcome that matters."
+    ],
+    "source_id": "peter-attia/strength-and-function"
+  },
+  {
+    "id": "peter-attia/long-horizon-prevention",
+    "name": "Long-horizon prevention",
+    "trigger_conditions": [
+      "prevention",
+      "risk",
+      "disease",
+      "heart",
+      "family",
+      "screening",
+      "cardiovascular",
+      "history",
+      "blood"
+    ],
+    "variables_required": [
+      "risk factors",
+      "time horizon",
+      "clinical advice"
+    ],
+    "step_by_step_diagnostic": [
+      "Record risk factors, time horizon, clinical advice. Mark missing evidence.",
+      "What would you want your clinician to know years in advance?",
+      "Write down your known family history and one question about long-term risk for your next appointment.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A surrogate measure may not predict the outcome that matters."
+    ],
+    "source_id": "peter-attia/long-horizon-prevention"
+  },
+  {
+    "id": "peter-attia/checking-study-populations",
+    "name": "Checking study populations",
+    "trigger_conditions": [
+      "sleep",
+      "studies",
+      "evidence",
+      "trial",
+      "sample",
+      "hunger",
+      "research",
+      "appetite"
+    ],
+    "variables_required": [
+      "study population",
+      "comparison",
+      "outcome"
+    ],
+    "step_by_step_diagnostic": [
+      "Record study population, comparison, outcome. Mark missing evidence.",
+      "Who was actually studied, and who was left out?",
+      "Find the sample description of a health study you are considering. Ask a clinician which differences might matter in your situation.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A surrogate measure may not predict the outcome that matters."
+    ],
+    "source_id": "peter-attia/checking-study-populations"
+  },
+  {
+    "id": "peter-attia/questioning-blame",
+    "name": "Questioning blame",
+    "trigger_conditions": [
+      "empathy",
+      "patients",
+      "bias",
+      "blaming",
+      "shame",
+      "compassion",
+      "stigma"
+    ],
+    "variables_required": [
+      "observed condition",
+      "assumptions",
+      "context"
+    ],
+    "step_by_step_diagnostic": [
+      "Record observed condition, assumptions, context. Mark missing evidence.",
+      "What assumption about responsibility is affecting the compassion you show?",
+      "Rewrite a judgment about a health struggle as a respectful question. Discuss the uncertainty with a clinician if it affects care.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A surrogate measure may not predict the outcome that matters."
+    ],
+    "source_id": "peter-attia/questioning-blame"
+  }
+]

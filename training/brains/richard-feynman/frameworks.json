@@ -1,0 +1,154 @@
+[
+  {
+    "id": "richard-feynman/explanatory-compression",
+    "name": "Explanatory compression",
+    "trigger_conditions": [
+      "explain",
+      "understand",
+      "teaching",
+      "study",
+      "learn",
+      "simple",
+      "science",
+      "concepts",
+      "math",
+      "beginner",
+      "school",
+      "complicated"
+    ],
+    "variables_required": [
+      "core idea",
+      "consequences",
+      "example"
+    ],
+    "step_by_step_diagnostic": [
+      "Record core idea, consequences, example. Mark missing evidence.",
+      "How much can you explain with one simple mechanism?",
+      "Write a one-sentence mechanism in ordinary language. Use it to predict one thing a beginner could check.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A simple explanation can omit a condition that changes the result."
+    ],
+    "source_id": "richard-feynman/explanatory-compression"
+  },
+  {
+    "id": "richard-feynman/intellectual-honesty",
+    "name": "Intellectual honesty",
+    "trigger_conditions": [
+      "bias",
+      "truth",
+      "honesty",
+      "research",
+      "data",
+      "assumption",
+      "science",
+      "fool",
+      "evidence",
+      "wrong",
+      "prove",
+      "doubt"
+    ],
+    "variables_required": [
+      "claim",
+      "counterevidence",
+      "alternative explanation"
+    ],
+    "step_by_step_diagnostic": [
+      "Record claim, counterevidence, alternative explanation. Mark missing evidence.",
+      "What could you show a skeptic that might prove you wrong?",
+      "Write the strongest observation against your favorite explanation. Show it alongside the supporting evidence.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A simple explanation can omit a condition that changes the result."
+    ],
+    "source_id": "richard-feynman/intellectual-honesty"
+  },
+  {
+    "id": "richard-feynman/replicating-a-baseline",
+    "name": "Replicating a baseline",
+    "trigger_conditions": [
+      "replicate",
+      "test",
+      "experiment",
+      "control",
+      "comparison",
+      "change",
+      "variables",
+      "method",
+      "results",
+      "baseline"
+    ],
+    "variables_required": [
+      "original result",
+      "new setting",
+      "replication"
+    ],
+    "step_by_step_diagnostic": [
+      "Record original result, new setting, replication. Mark missing evidence.",
+      "Can you reproduce the old result before you change anything?",
+      "Reproduce the old result with today’s setup, then change just one condition. Record both outcomes.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A simple explanation can omit a condition that changes the result."
+    ],
+    "source_id": "richard-feynman/replicating-a-baseline"
+  },
+  {
+    "id": "richard-feynman/inferring-rules-from-observations",
+    "name": "Inferring rules from observations",
+    "trigger_conditions": [
+      "patterns",
+      "chess",
+      "observations",
+      "discovery",
+      "science",
+      "reasoning",
+      "induction"
+    ],
+    "variables_required": [
+      "observations",
+      "candidate rule",
+      "exceptions"
+    ],
+    "step_by_step_diagnostic": [
+      "Record observations, candidate rule, exceptions. Mark missing evidence.",
+      "Which next move would force you to revise your proposed rule?",
+      "Watch a process three times. Write a rule that fits all three observations and predict the next move before watching it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A simple explanation can omit a condition that changes the result."
+    ],
+    "source_id": "richard-feynman/inferring-rules-from-observations"
+  },
+  {
+    "id": "richard-feynman/imagining-a-testable-law",
+    "name": "Imagining a testable law",
+    "trigger_conditions": [
+      "imagination",
+      "hypothesis",
+      "generalization",
+      "discovery",
+      "theory",
+      "conjecture"
+    ],
+    "variables_required": [
+      "hypothesis",
+      "prediction",
+      "test"
+    ],
+    "step_by_step_diagnostic": [
+      "Record hypothesis, prediction, test. Mark missing evidence.",
+      "What could you observe that your favorite explanation cannot accommodate?",
+      "Invent two explanations for the same surprising observation. Design a test where their predictions differ.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A simple explanation can omit a condition that changes the result."
+    ],
+    "source_id": "richard-feynman/imagining-a-testable-law"
+  }
+]

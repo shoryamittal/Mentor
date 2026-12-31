@@ -1,0 +1,162 @@
+[
+  {
+    "id": "alex-hormozi/the-value-equation",
+    "name": "The value equation",
+    "trigger_conditions": [
+      "sales",
+      "offer",
+      "sell",
+      "benefit",
+      "pricing",
+      "prices",
+      "conversion",
+      "price",
+      "business",
+      "improve",
+      "growth",
+      "value"
+    ],
+    "variables_required": [
+      "desired outcome",
+      "confidence",
+      "delay",
+      "effort"
+    ],
+    "step_by_step_diagnostic": [
+      "Record desired outcome, confidence, delay, effort. Mark missing evidence.",
+      "Which cost would the buyer most like you to remove?",
+      "Ask three prospects to name the slowest or hardest part. Rewrite your offer around reducing that one cost.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "More leads do not repair an unprofitable offer."
+    ],
+    "source_id": "alex-hormozi/the-value-equation"
+  },
+  {
+    "id": "alex-hormozi/lead-magnets",
+    "name": "Lead magnets",
+    "trigger_conditions": [
+      "lead",
+      "leads",
+      "attract",
+      "marketing",
+      "audience",
+      "acquisition",
+      "prospects",
+      "clients",
+      "outreach",
+      "pipeline",
+      "content",
+      "free"
+    ],
+    "variables_required": [
+      "narrow problem",
+      "usable result",
+      "next problem"
+    ],
+    "step_by_step_diagnostic": [
+      "Record narrow problem, usable result, next problem. Mark missing evidence.",
+      "Which narrow problem could you fully solve before you ask for a sale?",
+      "Create a one-page diagnostic that delivers a result immediately. Offer it to five qualified prospects and count replies.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "More leads do not repair an unprofitable offer."
+    ],
+    "source_id": "alex-hormozi/lead-magnets"
+  },
+  {
+    "id": "alex-hormozi/risk-reversal",
+    "name": "Risk reversal",
+    "trigger_conditions": [
+      "refund",
+      "guarantee",
+      "risk",
+      "objections",
+      "skeptical",
+      "trust",
+      "customer",
+      "promise",
+      "close",
+      "hesitation"
+    ],
+    "variables_required": [
+      "buyer risk",
+      "conditions",
+      "delivery cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record buyer risk, conditions, delivery cost. Mark missing evidence.",
+      "Who bears the cost if your promise fails?",
+      "Draft a plain-language guarantee, then cost the worst plausible refund month before using it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "More leads do not repair an unprofitable offer."
+    ],
+    "source_id": "alex-hormozi/risk-reversal"
+  },
+  {
+    "id": "alex-hormozi/choosing-a-market",
+    "name": "Choosing a market",
+    "trigger_conditions": [
+      "market",
+      "niche",
+      "demand",
+      "buyer",
+      "customers",
+      "segment",
+      "growth",
+      "targeting"
+    ],
+    "variables_required": [
+      "urgency",
+      "buying power",
+      "reach",
+      "growth"
+    ],
+    "step_by_step_diagnostic": [
+      "Record urgency, buying power, reach, growth. Mark missing evidence.",
+      "Which buyers have an urgent problem, a budget and a way for you to reach them?",
+      "Compare two groups of buyers on those four criteria. Find a real customer to test the rating you are least sure of.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "More leads do not repair an unprofitable offer."
+    ],
+    "source_id": "alex-hormozi/choosing-a-market"
+  },
+  {
+    "id": "alex-hormozi/referrals-as-product-feedback",
+    "name": "Referrals as product feedback",
+    "trigger_conditions": [
+      "referral",
+      "referrals",
+      "recommendations",
+      "advocacy",
+      "renewals",
+      "advertising",
+      "recommend",
+      "recommending",
+      "recommended",
+      "customers",
+      "word-of-mouth"
+    ],
+    "variables_required": [
+      "referrals",
+      "customers",
+      "repeat rate"
+    ],
+    "step_by_step_diagnostic": [
+      "Record referrals, customers, repeat rate. Mark missing evidence.",
+      "What outcome makes a buyer put their reputation behind a referral?",
+      "Review the last five introductions from customers. Ask what result made each customer willing to recommend you.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "More leads do not repair an unprofitable offer."
+    ],
+    "source_id": "alex-hormozi/referrals-as-product-feedback"
+  }
+]

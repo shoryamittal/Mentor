@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "charlie-munger/inversion",
+    "title": "The Psychology of Human Misjudgment",
+    "locator": "Opening discussion · Jacobi",
+    "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+    "kind": "source interpretation",
+    "account": "Munger describes looking for insight by reversing the problem. Asking how to guarantee failure makes preventable errors easier to see.",
+    "application": "List three ways to ensure this goes badly. Install one safeguard against the likeliest one."
+  },
+  {
+    "source_id": "charlie-munger/incentive-bias",
+    "title": "The Psychology of Human Misjudgment",
+    "locator": "Reward and punishment · Federal Express",
+    "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+    "kind": "source interpretation",
+    "account": "In the Federal Express example, changing the reward for shift work changes how quickly packages move. The payoff explains behavior that exhortation did not fix.",
+    "application": "Write down what the current reward actually buys. Compare it with the behavior you say you want."
+  },
+  {
+    "source_id": "charlie-munger/social-proof",
+    "title": "The Psychology of Human Misjudgment",
+    "locator": "Social proof · auctions",
+    "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+    "kind": "source interpretation",
+    "account": "Munger describes bidders treating a previous bid as evidence of value. Other people’s enthusiasm changes the decision even when the asset is unchanged.",
+    "application": "Set an independent limit before looking at another bid, valuation or vote. Record the evidence behind it."
+  },
+  {
+    "source_id": "charlie-munger/subsidiary-autonomy",
+    "title": "Berkshire Hathaway 2014 annual letter",
+    "locator": "Vice Chairman’s Thoughts · point 2",
+    "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
+    "kind": "source interpretation",
+    "account": "Munger describes a structure in which subsidiary leaders run operations with extensive autonomy and a small headquarters.",
+    "application": "Move one recurring decision to the team closest to the work. Specify what still warrants an escalation."
+  },
+  {
+    "source_id": "charlie-munger/reciprocation-bias",
+    "title": "The Psychology of Human Misjudgment",
+    "locator": "Reciprocation tendency",
+    "url": "https://fs.blog/great-talks/psychology-human-misjudgment/",
+    "kind": "source interpretation",
+    "account": "Munger describes how readily people return both favors and slights. The impulse can bias judgment about an unrelated decision.",
+    "application": "Compare two proposals without their authors’ names. Check whether a recent favor would change your ranking."
+  }
+]

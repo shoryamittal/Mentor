@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "nassim-taleb/avoiding-ruin",
+    "title": "The Precautionary Principle",
+    "locator": "Taleb et al. · abstract, 2014",
+    "url": "https://arxiv.org/abs/1410.5787",
+    "kind": "source interpretation",
+    "account": "The paper distinguishes a bounded failure from one capable of destroying the entire system. Repeating an exposure changes what is tolerable.",
+    "application": "Name the event that would end future attempts. Redesign the trial so that event is excluded before weighing upside."
+  },
+  {
+    "source_id": "nassim-taleb/sensitivity-to-shocks",
+    "title": "Mathematical Definition, Mapping, and Detection of (Anti)Fragility",
+    "locator": "Taleb and Douady · abstract, 2012",
+    "url": "https://arxiv.org/abs/1208.1189",
+    "kind": "source interpretation",
+    "account": "Fragility concerns how the downside responds to increased variability. A nonlinear response can make the average case misleading.",
+    "application": "Compare one ordinary disruption with a disruption twice as large. Check whether the damage more than doubles."
+  },
+  {
+    "source_id": "nassim-taleb/fat-tails",
+    "title": "How Much Data Do You Need?",
+    "locator": "Taleb · abstract, 2018",
+    "url": "https://arxiv.org/abs/1802.05495",
+    "kind": "source interpretation",
+    "account": "For heavy-tailed quantities, a sample average can settle much more slowly than intuition based on well-behaved data suggests.",
+    "application": "Remove the single largest observation, recompute the average and flag any conclusion that reverses."
+  },
+  {
+    "source_id": "nassim-taleb/skin-in-the-game",
+    "title": "The Skin In The Game Heuristic",
+    "locator": "Abstract · arXiv 1308.0958",
+    "url": "https://arxiv.org/abs/1308.0958",
+    "kind": "source interpretation",
+    "account": "Taleb and Sandis argue that people whose actions could harm others should bear some exposure to the damage themselves.",
+    "application": "List who benefits from the decision and who bears a failure. Give the decision maker a concrete share of the repair work."
+  },
+  {
+    "source_id": "nassim-taleb/convex-responses",
+    "title": "Working With Convex Responses",
+    "locator": "Abstract · arXiv 2209.14631",
+    "url": "https://arxiv.org/abs/2209.14631",
+    "kind": "source interpretation",
+    "account": "The paper connects a benefit from variability to the local shape of the response. The same average input can produce different average outcomes.",
+    "application": "Use a hypothetical rewards table to compare two equal inputs with one smaller and one larger input of the same total. Compare the average outcomes."
+  }
+]

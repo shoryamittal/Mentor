@@ -71,6 +71,8 @@ import { Trace, Pending, Tension, stance, Accountability } from "./Chamber";
 import { Lab, Constellation } from "./Academy";
 import { Daily, Progress } from "./Ritual";
 import { Share, Listen } from "./Artifact";
+import { BriefForm, Dossier, emptyBrief } from "./DecisionRoom";
+import { missingBrief } from "../server/chair";
 
 async function api<T>(path: string, payload?: unknown): Promise<T> {
   if (
@@ -227,6 +229,8 @@ function App({ data }: { data: Data }) {
   const [active, view] = useState(mentors[0]),
     [direct, choose] = useState(mentors[0]),
     [mode, setMode] = useState<Mode>("Auto");
+  const [briefOn, useBrief] = useState(false);
+  const [brief, setBrief] = useState(emptyBrief);
   const [focus, setFocus] = useState(""),
     [chatId, chat] = useState(""),
     [draft, write] = useState(""),
@@ -420,6 +424,13 @@ function App({ data }: { data: Data }) {
     if (!draft.trim() || busy) return;
     const id = chatId || crypto.randomUUID();
     const question = draft.trim();
+    if (mode === "Roundtable" && briefOn && !challenge) {
+      const missing = missingBrief(brief);
+      if (missing.length) { notify(missing.join(" ")); return; }
+      if (brief.seating === "Custom" && (brief.custom?.length ?? 0) < 2) {
+        notify("Choose at least two mentors."); return;
+      }
+    }
     const tag = question.match(/(?:^|\s)@([\w-]+)/)?.[1]?.toLowerCase();
     const selected =
       !challenge && !queued
@@ -476,6 +487,7 @@ function App({ data }: { data: Data }) {
             question,
             chatId: id,
             date: today,
+          brief: mode === "Roundtable" && briefOn && !challenge ? brief : undefined,
           },
           abort.signal,
           report,
@@ -483,6 +495,7 @@ function App({ data }: { data: Data }) {
       );
       track(challenge ? "cross" : targeted === "Roundtable" ? "round" : "chat");
       write("");
+      if (briefOn && mode === "Roundtable") { setBrief(emptyBrief()); useBrief(false); }
       cross(undefined);
     } catch (error) {
       if (!abort.signal.aborted) notify((error as Error).message);
@@ -580,6 +593,13 @@ function App({ data }: { data: Data }) {
             )}
           </div>
         )}
+        {mode === "Roundtable" && !challenge && <>
+          <label className="brief-toggle">
+            <input type="checkbox" checked={briefOn} onChange={(e) => useBrief(e.target.checked)} />
+            Decision Brief &amp; Chair Intake
+          </label>
+          {briefOn && <BriefForm value={brief} change={setBrief} mentors={mentors} />}
+        </>}
         <textarea
           ref={input}
           rows={2}
@@ -902,7 +922,7 @@ function App({ data }: { data: Data }) {
                           <p>{r.step}</p>
                           <div className="row between wrap">
                             {buttonSave(r.step, m.name)}
-                            {t.replies.length === 3 && (
+                            {t.replies.length >= 3 && (
                               <button
                                 className="text"
                                 disabled={busy}
@@ -965,6 +985,7 @@ function App({ data }: { data: Data }) {
                     </div>
                   </div>
                 )}
+                {t.dossier && <Dossier value={t.dossier} mentors={mentors} />}
                 <small>
                   {t.live
                     ? "AI interpretation"

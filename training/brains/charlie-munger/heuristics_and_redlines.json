@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not rely on popularity or reciprocity as independent evidence."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

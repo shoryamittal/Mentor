@@ -1,0 +1,153 @@
+[
+  {
+    "id": "carl-jung/projection",
+    "name": "Projection",
+    "trigger_conditions": [
+      "anger",
+      "envy",
+      "jealous",
+      "trigger",
+      "projection",
+      "conflict",
+      "others",
+      "relationship",
+      "resentment",
+      "judgment",
+      "trait",
+      "dislike",
+      "irritates",
+      "mirror"
+    ],
+    "variables_required": [
+      "reaction",
+      "observed behavior",
+      "alternative explanation"
+    ],
+    "step_by_step_diagnostic": [
+      "Record reaction, observed behavior, alternative explanation. Mark missing evidence.",
+      "Where might you recognize a trace of what bothers you in the other person?",
+      "Describe the troubling behavior and your reaction separately. Ask where you might express a smaller version of that trait.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "An appealing interpretation can obscure a real external problem."
+    ],
+    "source_id": "carl-jung/projection"
+  },
+  {
+    "id": "carl-jung/persona",
+    "name": "Persona",
+    "trigger_conditions": [
+      "identity",
+      "role",
+      "mask",
+      "work",
+      "people",
+      "pleasing",
+      "approval",
+      "authentic",
+      "performance",
+      "pretending"
+    ],
+    "variables_required": [
+      "public role",
+      "private context",
+      "other roles"
+    ],
+    "step_by_step_diagnostic": [
+      "Record public role, private context, other roles. Mark missing evidence.",
+      "Which part of your public role has followed you home?",
+      "Notice one role you carry into private life. Ask a question where you would usually give an instruction.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "An appealing interpretation can obscure a real external problem."
+    ],
+    "source_id": "carl-jung/persona"
+  },
+  {
+    "id": "carl-jung/individuation",
+    "name": "Individuation",
+    "trigger_conditions": [
+      "self",
+      "growth",
+      "independence",
+      "expectations",
+      "family",
+      "belonging",
+      "becoming",
+      "dream",
+      "integration"
+    ],
+    "variables_required": [
+      "recurring conflict",
+      "personal values",
+      "relationship"
+    ],
+    "step_by_step_diagnostic": [
+      "Record recurring conflict, personal values, relationship. Mark missing evidence.",
+      "Which expectation are you asking someone else to live out for you?",
+      "Name an expectation you place on someone close. Consider what it might look like to develop that capacity yourself.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "An appealing interpretation can obscure a real external problem."
+    ],
+    "source_id": "carl-jung/individuation"
+  },
+  {
+    "id": "carl-jung/word-associations",
+    "name": "Word associations",
+    "trigger_conditions": [
+      "association",
+      "words",
+      "memory",
+      "delay",
+      "reaction",
+      "symbols"
+    ],
+    "variables_required": [
+      "stimulus",
+      "association",
+      "reflection"
+    ],
+    "step_by_step_diagnostic": [
+      "Record stimulus, association, reflection. Mark missing evidence.",
+      "What unexpected memory, if any, came with that word?",
+      "Choose three words from your question and write the first association for each. Treat the result as a question, never a diagnosis.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "An appealing interpretation can obscure a real external problem."
+    ],
+    "source_id": "carl-jung/word-associations"
+  },
+  {
+    "id": "carl-jung/competing-explanations-for-withdrawal",
+    "name": "Competing explanations for withdrawal",
+    "trigger_conditions": [
+      "withdrawn",
+      "introversion",
+      "conflict",
+      "solitude",
+      "isolation",
+      "retreat",
+      "imagination"
+    ],
+    "variables_required": [
+      "observed withdrawal",
+      "possible causes",
+      "missing evidence"
+    ],
+    "step_by_step_diagnostic": [
+      "Record observed withdrawal, possible causes, missing evidence. Mark missing evidence.",
+      "Which explanation have you accepted without testing an alternative?",
+      "Write two possible explanations for a change you have noticed in yourself. Describe an observation that might distinguish them.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "An appealing interpretation can obscure a real external problem."
+    ],
+    "source_id": "carl-jung/competing-explanations-for-withdrawal"
+  }
+]

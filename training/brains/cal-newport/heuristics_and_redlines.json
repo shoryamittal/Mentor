@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not schedule more deep work than your capacity allows."
+  ],
+  "risk_class": "burnout",
+  "risk_cap": 35
+}

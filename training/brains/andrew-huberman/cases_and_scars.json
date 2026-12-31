@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "andrew-huberman/circadian-timing",
+    "title": "Toolkit for Sleep",
+    "locator": "Tool 1 · morning and afternoon light",
+    "url": "https://www.hubermanlab.com/newsletter/toolkit-for-sleep",
+    "kind": "source interpretation",
+    "account": "The sleep toolkit describes outdoor light early in the waking day as a timing cue for the body clock.",
+    "application": "Log your wake time and when you first get outdoors tomorrow. Never look directly at the sun."
+  },
+  {
+    "source_id": "andrew-huberman/reward-timing",
+    "title": "Tools to Manage Dopamine and Improve Motivation & Drive",
+    "locator": "Intermittent rewards",
+    "url": "https://www.hubermanlab.com/newsletter/tools-to-manage-dopamine-and-improve-motivation-and-drive",
+    "kind": "source interpretation",
+    "account": "The newsletter distinguishes occasional rewards from adding a reward to every session. The practical question is whether the activity remains engaging on its own.",
+    "application": "Try one short work session without your usual extra reward and record whether starting felt different."
+  },
+  {
+    "source_id": "andrew-huberman/physiological-sigh",
+    "title": "Breathwork Protocols for Health, Focus & Stress",
+    "locator": "The physiological sigh",
+    "url": "https://www.hubermanlab.com/newsletter/breathwork-protocols-for-health-focus-stress",
+    "kind": "source interpretation",
+    "account": "The protocol describes a paired inhalation followed by a slower exhalation as a brief way to settle acute arousal.",
+    "application": "If comfortable, try one gentle breath with a small second inhale and an unforced longer exhale. Stop if uncomfortable."
+  },
+  {
+    "source_id": "andrew-huberman/working-memory",
+    "title": "Improve Working Memory & Attention",
+    "locator": "Introduction · June 2025",
+    "url": "https://www.hubermanlab.com/newsletter/improve-working-memory-attention",
+    "kind": "source interpretation",
+    "account": "The newsletter describes working memory as the limited ability to hold information for use in an immediate task.",
+    "application": "Before switching tasks, leave a one-line record of the last decision and the next operation. Check what you can resume from that line."
+  },
+  {
+    "source_id": "andrew-huberman/directing-visual-attention",
+    "title": "How to Focus to Change Your Brain",
+    "locator": "Visual attention and mental focus",
+    "url": "https://www.hubermanlab.com/episode/how-to-focus-to-change-your-brain",
+    "kind": "source interpretation",
+    "account": "Huberman connects where we direct our gaze with what receives mental attention. The exercise is a way to observe that connection in everyday work.",
+    "application": "Hide the windows unrelated to one task. Notice how often your eyes leave the working area in the next few minutes."
+  }
+]

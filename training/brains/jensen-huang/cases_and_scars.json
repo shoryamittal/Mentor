@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "jensen-huang/developer-productivity",
+    "title": "Accelerating AI with GPUs",
+    "locator": "NVIDIA, 2016 · programmability",
+    "url": "https://blogs.nvidia.com/blog/accelerating-ai-artificial-intelligence-gpus/",
+    "kind": "source interpretation",
+    "account": "Huang connects the usefulness of accelerated hardware to how quickly researchers can program it and try new architectures.",
+    "application": "Benchmark the time from a changed idea to a verified result. Measure setup and debugging alongside execution."
+  },
+  {
+    "source_id": "jensen-huang/building-an-installed-base",
+    "title": "Lex Fridman Podcast #494",
+    "locator": "09:55 · putting CUDA on GeForce",
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "kind": "source interpretation",
+    "account": "Huang describes absorbing a large near-term cost to distribute CUDA through an existing product line, creating a base for future developers.",
+    "application": "Identify a distribution channel you already own. Estimate the cost per new active builder if you include the capability by default."
+  },
+  {
+    "source_id": "jensen-huang/design-from-the-workload",
+    "title": "Lex Fridman Podcast #494",
+    "locator": "49:43 · data center availability",
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "kind": "source interpretation",
+    "account": "Huang traces data-center requirements back to the end customer’s availability needs. An individual component is only one part of that service.",
+    "application": "Specify one customer workload and an acceptable interruption budget. Trace the most likely failure through the stack before buying hardware."
+  },
+  {
+    "source_id": "jensen-huang/physical-constraints-on-ai",
+    "title": "AI Is a 5-Layer Cake",
+    "locator": "Opening · infrastructure",
+    "url": "https://blogs.nvidia.com/blog/ai-5-layer-cake/",
+    "kind": "source interpretation",
+    "account": "Huang frames AI as infrastructure with physical and economic requirements, including energy and hardware.",
+    "application": "Trace a single request down to the machines and power it consumes. Identify which resource limits the next doubling of usage."
+  },
+  {
+    "source_id": "jensen-huang/resilient-supply-chains",
+    "title": "Jensen Huang · The Man Behind NVIDIA",
+    "locator": "1:21:00 · supply chains",
+    "url": "https://singjupost.com/jensen-huang-the-man-behind-nvidia-april-2026-transcript/",
+    "kind": "source interpretation",
+    "account": "Huang links supply-chain resilience to both diversity and redundancy. An apparent backup can still share a single point of failure.",
+    "application": "Trace two suppliers to their common dependencies. Identify a component or location whose loss would disable both paths."
+  }
+]

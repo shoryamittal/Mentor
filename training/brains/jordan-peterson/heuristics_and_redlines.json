@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not prescribe a major life change without considering its costs."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

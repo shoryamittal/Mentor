@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Cap an option when a credible irreversible loss has no effective mitigation."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

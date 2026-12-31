@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "jocko-willink/extreme-ownership",
+    "title": "What Is Extreme Ownership?",
+    "locator": "Leadership principles · ownership",
+    "url": "https://echelonfront.com/what-is-extreme-ownership/",
+    "kind": "source interpretation",
+    "account": "The leader owns the response to a breakdown, including what must be communicated up and down the chain.",
+    "application": "Name the instruction you left unclear, send the correction and confirm the team heard the same objective."
+  },
+  {
+    "source_id": "jocko-willink/decentralized-command",
+    "title": "Decentralized Command",
+    "locator": "Gettysburg · the end state",
+    "url": "https://echelonfront.com/decentralized-command-gettysburg/",
+    "kind": "source interpretation",
+    "account": "Delegation works when the person closest to the problem understands the mission, purpose and desired end state.",
+    "application": "Give one teammate the outcome, limits and escalation condition. Ask them to explain their plan before they act."
+  },
+  {
+    "source_id": "jocko-willink/prioritize-and-execute",
+    "title": "What Is Extreme Ownership?",
+    "locator": "The 4 Laws of Combat · priorities",
+    "url": "https://echelonfront.com/what-is-extreme-ownership/",
+    "kind": "source interpretation",
+    "account": "Competing demands draw on the same scarce people and time. Prioritization directs those resources to the immediate problem.",
+    "application": "Name the most dangerous unresolved issue, announce one priority and set a time to reassess."
+  },
+  {
+    "source_id": "jocko-willink/tactical-detachment",
+    "title": "How to Become Resilient, Forge Your Identity and Lead Others",
+    "locator": "Detachment during a disagreement",
+    "url": "https://www.hubermanlab.com/episode/jocko-willink-how-to-become-resilient-forge-your-identity-and-lead-others",
+    "kind": "source interpretation",
+    "account": "Willink describes deliberately changing his physical stance to get perspective during a confrontation and hear the other side.",
+    "application": "Relax your hands and step back before you reply. Repeat the concern you heard and check it with the speaker."
+  },
+  {
+    "source_id": "jocko-willink/earning-a-hearing",
+    "title": "How to Become Resilient, Forge Your Identity and Lead Others",
+    "locator": "Building a relationship before a disagreement",
+    "url": "https://www.hubermanlab.com/episode/jocko-willink-how-to-become-resilient-forge-your-identity-and-lead-others",
+    "kind": "source interpretation",
+    "account": "Willink describes building a relationship through smaller conversations so disagreement can lead toward a solution.",
+    "application": "Before giving difficult feedback, discuss a shared problem that feels less charged. Ask how the other person sees it."
+  }
+]

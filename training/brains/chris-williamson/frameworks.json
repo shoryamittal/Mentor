@@ -1,0 +1,160 @@
+[
+  {
+    "id": "chris-williamson/the-overthinking-loop",
+    "name": "The overthinking loop",
+    "trigger_conditions": [
+      "overthink",
+      "overthinking",
+      "rumination",
+      "action",
+      "optimize",
+      "anxiety",
+      "stuck",
+      "choice",
+      "decision",
+      "analysis",
+      "friction"
+    ],
+    "variables_required": [
+      "recurring thought",
+      "action taken",
+      "advice cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record recurring thought, action taken, advice cost. Mark missing evidence.",
+      "Is this advice useful for someone who already thinks too much?",
+      "Pick one reversible decision you keep optimizing. Make it before listening to another opinion and note what you learn.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Self-analysis can become a substitute for a direct conversation."
+    ],
+    "source_id": "chris-williamson/the-overthinking-loop"
+  },
+  {
+    "id": "chris-williamson/comparison-groups",
+    "name": "Comparison groups",
+    "trigger_conditions": [
+      "social",
+      "media",
+      "comparison",
+      "envy",
+      "status",
+      "instagram",
+      "jealousy",
+      "online",
+      "behind",
+      "success",
+      "comparing",
+      "compare"
+    ],
+    "variables_required": [
+      "comparison group",
+      "feed exposure",
+      "expectations"
+    ],
+    "step_by_step_diagnostic": [
+      "Record comparison group, feed exposure, expectations. Mark missing evidence.",
+      "Who would you measure yourself against without a feed?",
+      "Replace one comparison with an online outlier with a comparison to your own work from last month.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Self-analysis can become a substitute for a direct conversation."
+    ],
+    "source_id": "chris-williamson/comparison-groups"
+  },
+  {
+    "id": "chris-williamson/social-conditions",
+    "name": "Social conditions",
+    "trigger_conditions": [
+      "confidence",
+      "friendship",
+      "dating",
+      "identity",
+      "authentic",
+      "social",
+      "people",
+      "relationships",
+      "fit",
+      "belonging",
+      "honest",
+      "honesty",
+      "candid",
+      "vulnerability",
+      "friends"
+    ],
+    "variables_required": [
+      "social setting",
+      "comfort",
+      "behavior"
+    ],
+    "step_by_step_diagnostic": [
+      "Record social setting, comfort, behavior. Mark missing evidence.",
+      "Who makes it easier to behave like yourself?",
+      "Think of a conversation in which you stopped performing. Invite that person for another and name what made it feel safe.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Self-analysis can become a substitute for a direct conversation."
+    ],
+    "source_id": "chris-williamson/social-conditions"
+  },
+  {
+    "id": "chris-williamson/busyness-as-avoidance",
+    "name": "Busyness as avoidance",
+    "trigger_conditions": [
+      "busy",
+      "busyness",
+      "work",
+      "overwork",
+      "burnout",
+      "avoidance",
+      "relationships",
+      "coping"
+    ],
+    "variables_required": [
+      "busy activity",
+      "avoided issue",
+      "time"
+    ],
+    "step_by_step_diagnostic": [
+      "Record busy activity, avoided issue, time. Mark missing evidence.",
+      "What issue returns when you stop filling every gap with work?",
+      "Protect fifteen unfilled minutes. Notice what concern surfaces before you reach for another job.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Self-analysis can become a substitute for a direct conversation."
+    ],
+    "source_id": "chris-williamson/busyness-as-avoidance"
+  },
+  {
+    "id": "chris-williamson/outgrowing-a-group",
+    "name": "Outgrowing a group",
+    "trigger_conditions": [
+      "lonely",
+      "friendships",
+      "friends",
+      "outgrow",
+      "belonging",
+      "change",
+      "distance"
+    ],
+    "variables_required": [
+      "changed priorities",
+      "shared expectations",
+      "conversation"
+    ],
+    "step_by_step_diagnostic": [
+      "Record changed priorities, shared expectations, conversation. Mark missing evidence.",
+      "What might your change feel like from your friend’s side?",
+      "Describe one routine your friend may miss. Suggest a way to preserve the connection that fits your changed priorities.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Self-analysis can become a substitute for a direct conversation."
+    ],
+    "source_id": "chris-williamson/outgrowing-a-group"
+  }
+]

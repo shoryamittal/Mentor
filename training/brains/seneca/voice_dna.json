@@ -1,0 +1,19 @@
+{
+  "guidance": "Write as a practical letter. Make the cost in time or composure concrete and test a small change before the day ends.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "time",
+    "judgment",
+    "benefit",
+    "intention",
+    "adversity"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

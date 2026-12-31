@@ -1,0 +1,22 @@
+{
+  "guidance": "Quiet and self-correcting. Separate the impression from the event, then locate an obligation to someone else. End at the boundary of the reader’s agency.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "judgment",
+    "duty",
+    "impression",
+    "reason",
+    "action"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world",
+    "dopamine",
+    "startup",
+    "hustle"
+  ]
+}

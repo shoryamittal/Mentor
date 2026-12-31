@@ -1,0 +1,18 @@
+{
+  "guidance": "Read the incentives in the room before advising action. Distinguish observation from an imagined motive. Identify what an apprentice would notice.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "apprenticeship",
+    "mastery",
+    "observation",
+    "patience"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

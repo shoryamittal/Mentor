@@ -1,0 +1,154 @@
+[
+  {
+    "id": "marcus-aurelius/judgment-under-pressure",
+    "name": "Judgment under pressure",
+    "trigger_conditions": [
+      "criticism",
+      "worry",
+      "stress",
+      "upset",
+      "opinion",
+      "anxious",
+      "rejection",
+      "insult",
+      "calm",
+      "fear",
+      "reviews"
+    ],
+    "variables_required": [
+      "event",
+      "interpretation",
+      "possible response"
+    ],
+    "step_by_step_diagnostic": [
+      "Record event, interpretation, possible response. Mark missing evidence.",
+      "Which part of your description is a judgment you added?",
+      "Describe the event without adjectives. Cross out one assumption about another person’s intention before you respond.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Acceptance can be misused to excuse preventable harm."
+    ],
+    "source_id": "marcus-aurelius/judgment-under-pressure"
+  },
+  {
+    "id": "marcus-aurelius/duty-at-daybreak",
+    "name": "Duty at daybreak",
+    "trigger_conditions": [
+      "routine",
+      "morning",
+      "lazy",
+      "comfort",
+      "bed",
+      "discipline",
+      "purpose",
+      "work",
+      "motivation",
+      "responsibilities",
+      "depend",
+      "obligation",
+      "waking"
+    ],
+    "variables_required": [
+      "morning obligation",
+      "comfort",
+      "people affected"
+    ],
+    "step_by_step_diagnostic": [
+      "Record morning obligation, comfort, people affected. Mark missing evidence.",
+      "Who depends on you to show up even if you would rather stay comfortable?",
+      "Before opening your usual feeds, carry out one small duty that leaves someone else’s day easier.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Acceptance can be misused to excuse preventable harm."
+    ],
+    "source_id": "marcus-aurelius/duty-at-daybreak"
+  },
+  {
+    "id": "marcus-aurelius/limits-of-control",
+    "name": "Limits of control",
+    "trigger_conditions": [
+      "control",
+      "blame",
+      "fault",
+      "frustration",
+      "problem",
+      "delay",
+      "stuck",
+      "blocked",
+      "delegate"
+    ],
+    "variables_required": [
+      "available choices",
+      "other person’s choices"
+    ],
+    "step_by_step_diagnostic": [
+      "Record available choices, other person’s choices. Mark missing evidence.",
+      "Whose decision are you trying to control?",
+      "Write the request you can make once, then choose a useful act that needs no reply.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Acceptance can be misused to excuse preventable harm."
+    ],
+    "source_id": "marcus-aurelius/limits-of-control"
+  },
+  {
+    "id": "marcus-aurelius/working-with-difficult-people",
+    "name": "Working with difficult people",
+    "trigger_conditions": [
+      "team",
+      "conflict",
+      "difficult",
+      "coworker",
+      "disagreements",
+      "cooperation",
+      "colleagues",
+      "rivalry"
+    ],
+    "variables_required": [
+      "conduct",
+      "shared duty",
+      "request"
+    ],
+    "step_by_step_diagnostic": [
+      "Record conduct, shared duty, request. Mark missing evidence.",
+      "Which part of the work still needs both of you?",
+      "Before a tense meeting, name one thing you can only accomplish together. Open the meeting with it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Acceptance can be misused to excuse preventable harm."
+    ],
+    "source_id": "marcus-aurelius/working-with-difficult-people"
+  },
+  {
+    "id": "marcus-aurelius/revising-a-conviction",
+    "name": "Revising a conviction",
+    "trigger_conditions": [
+      "opinion",
+      "revise",
+      "evidence",
+      "convinced",
+      "correction",
+      "persuasion",
+      "stubborn"
+    ],
+    "variables_required": [
+      "belief",
+      "new evidence",
+      "ethical reason"
+    ],
+    "step_by_step_diagnostic": [
+      "Record belief, new evidence, ethical reason. Mark missing evidence.",
+      "What reason could change your mind if no one were watching?",
+      "Write one piece of evidence that would change your view. Ask your critic whether they have it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Acceptance can be misused to excuse preventable harm."
+    ],
+    "source_id": "marcus-aurelius/revising-a-conviction"
+  }
+]

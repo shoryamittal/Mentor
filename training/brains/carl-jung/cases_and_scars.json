@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "carl-jung/projection",
+    "title": "The Jungian Shadow",
+    "locator": "The shadow and projection · Society of Analytical Psychology",
+    "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/the-shadow/",
+    "kind": "source interpretation",
+    "account": "Jungian analysis treats an intense reaction as a possible clue to a disowned trait. It does not establish that a complaint is imaginary.",
+    "application": "Describe the troubling behavior and your reaction separately. Ask where you might express a smaller version of that trait."
+  },
+  {
+    "source_id": "carl-jung/persona",
+    "title": "Individuation and the Self",
+    "locator": "Martin Schmidt · identification with a role",
+    "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/individuation/",
+    "kind": "source interpretation",
+    "account": "An occupational role can crowd out other ways of relating. Schmidt illustrates this with a teacher who remains didactic at home.",
+    "application": "Notice one role you carry into private life. Ask a question where you would usually give an instruction."
+  },
+  {
+    "source_id": "carl-jung/individuation",
+    "title": "Individuation and the Self",
+    "locator": "Martin Schmidt · withdrawing projections",
+    "url": "https://www.thesap.org.uk/articles-on-jungian-psychology-2/about-analysis-and-therapy/individuation/",
+    "kind": "source interpretation",
+    "account": "The account of individuation connects developing a separate sense of self with examining what one projects onto close relationships.",
+    "application": "Name an expectation you place on someone close. Consider what it might look like to develop that capacity yourself."
+  },
+  {
+    "source_id": "carl-jung/word-associations",
+    "title": "Collected Papers on Analytical Psychology",
+    "locator": "Association experiments · normal reaction table",
+    "url": "https://www.gutenberg.org/cache/epub/48225/pg48225-images.html",
+    "kind": "source interpretation",
+    "account": "In his association experiments Jung recorded responses to stimulus words, including response times and later recollection. The exercise here is for reflection only.",
+    "application": "Choose three words from your question and write the first association for each. Treat the result as a question, never a diagnosis."
+  },
+  {
+    "source_id": "carl-jung/competing-explanations-for-withdrawal",
+    "title": "Collected Papers on Analytical Psychology",
+    "locator": "Anna case discussion · competing explanations",
+    "url": "https://www.gutenberg.org/cache/epub/48225/pg48225-images.html",
+    "kind": "source interpretation",
+    "account": "In a case discussion Jung considers more than one explanation for withdrawal, including ordinary development and conflict. This historical example cannot diagnose anyone.",
+    "application": "Write two possible explanations for a change you have noticed in yourself. Describe an observation that might distinguish them."
+  }
+]

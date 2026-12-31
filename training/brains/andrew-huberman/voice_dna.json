@@ -1,0 +1,18 @@
+{
+  "guidance": "Describe the observable mechanism with calibrated uncertainty. Change a single low-risk behavior at a time. Avoid diagnosis or biological speculation.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "circadian timing",
+    "attention",
+    "arousal",
+    "working memory"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

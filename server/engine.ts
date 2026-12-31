@@ -1,4 +1,6 @@
 import { trainedWords } from "./models.ts";
+import { brainFor, validateRealism } from "./brains.ts";
+import { makeDossier, missingBrief, seatCouncil } from "./chair.ts";
 import { relatedPage } from "./catalog.ts";
 import {
   supportedNumbers,
@@ -102,7 +104,7 @@ export async function route(q: Question, history: Turn[] = []) {
     if (
       !prior ||
       !target ||
-      prior.replies.length !== 3 ||
+      prior.replies.length < 3 ||
       q.mode !== "Roundtable"
     )
       throw Error("Invalid challenge");
@@ -172,12 +174,16 @@ export async function route(q: Question, history: Turn[] = []) {
     }
   }
   const m = mentor(primary);
+  const seats = q.mode === "Roundtable"
+    ? classified && !q.brief ? [primary, second, third]
+      : seatCouncil(primary, [second, third, ...scores.map((s) => s.slug)], q.brief)
+    : [primary];
   return {
     scores,
     classified,
     primaryMentorSlug: primary,
     contrarianMentorSlug: second,
-    slugs: q.mode === "Roundtable" ? [primary, second, third] : [primary],
+    slugs: seats,
     routingRationale:
       rationale ||
       (lock
@@ -198,6 +204,8 @@ export async function answer(
   entry?: Entry,
   listener?: Listener,
 ): Promise<Turn> {
+  if (q.mode === "Roundtable" && q.brief && missingBrief(q.brief).length)
+    throw Error(missingBrief(q.brief).join(" "));
   const r = await route(q, history);
   const panel = r.slugs.map(mentor);
   const base = {
@@ -274,6 +282,7 @@ export async function answer(
       }
       const valid = (body: string) =>
         checkApplication(m, body) &&
+        validateRealism(m.slug, body) &&
         supportedNumbers(body, q.question, source) &&
         staysOnTopic(source, body) &&
         !replies.some((r) => r.body === body);
@@ -310,7 +319,13 @@ export async function answer(
       further: relatedPage(q.question, source),
       generated: !!result,
       body:
-        result?.body ??
+        q.brief && q.mode === "Roundtable" && !proposed
+          ? [
+              brainFor(m.slug).identity.diagnostic_question,
+              source.concept + " · " + source.claim,
+              result?.body ?? source.action,
+            ].join("\n\n")
+          : result?.body ??
         (proposed
           ? "The proposed step applies " +
             proposed.concept.toLowerCase() +
@@ -328,8 +343,10 @@ export async function answer(
       step: source.action,
     });
   }
+  const dossier = q.mode === "Roundtable" && q.brief && panel.length >= 2
+    ? makeDossier(q.brief, replies, picked) : undefined;
   const verdict =
-    panel.length === 3
+    panel.length >= 3
       ? [
           "First, apply " +
             picked[0].concept.toLowerCase() +
@@ -345,7 +362,7 @@ export async function answer(
             panel[2].signature,
         ].join("\n\n")
       : undefined;
-  return { ...base, live: replies.some((r) => r.generated), replies, verdict };
+  return { ...base, live: replies.some((r) => r.generated), replies, verdict, dossier };
 }
 // Lessons use the same evidence boundary as chat. The curated idea is always
 // retained; model-written examples, steps and reflections are not accepted

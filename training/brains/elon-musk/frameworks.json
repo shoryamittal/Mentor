@@ -1,0 +1,161 @@
+[
+  {
+    "id": "elon-musk/first-principles",
+    "name": "First principles",
+    "trigger_conditions": [
+      "first",
+      "principles",
+      "build",
+      "design",
+      "manufacturing",
+      "product",
+      "cost",
+      "engineering",
+      "innovation",
+      "robot",
+      "physics",
+      "simplify",
+      "battery"
+    ],
+    "variables_required": [
+      "required motion",
+      "physical limits",
+      "design assumptions"
+    ],
+    "step_by_step_diagnostic": [
+      "Record required motion, physical limits, design assumptions. Mark missing evidence.",
+      "What would the design require if we started from the physical constraint?",
+      "Name the minimum capability the device must deliver. Estimate its physical inputs and sketch a prototype that tests the largest assumption.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A theoretical design can neglect production and operating constraints."
+    ],
+    "source_id": "elon-musk/first-principles"
+  },
+  {
+    "id": "elon-musk/capacity-from-replacement-rates",
+    "name": "Capacity from replacement rates",
+    "trigger_conditions": [
+      "scale",
+      "capacity",
+      "demand",
+      "factory",
+      "volume",
+      "production",
+      "growth",
+      "cars",
+      "supply",
+      "fleet",
+      "manufacturing"
+    ],
+    "variables_required": [
+      "fleet size",
+      "lifetime",
+      "production rate"
+    ],
+    "step_by_step_diagnostic": [
+      "Record fleet size, lifetime, production rate. Mark missing evidence.",
+      "Can the factory cover replacement demand and planned fleet growth at its measured output per shift?",
+      "Divide the installed fleet by average service life to estimate annual replacements. Add expected net fleet growth, then compare demand with measured output per shift times available shifts.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A theoretical design can neglect production and operating constraints."
+    ],
+    "source_id": "elon-musk/capacity-from-replacement-rates"
+  },
+  {
+    "id": "elon-musk/engineering-uncertainty",
+    "name": "Engineering uncertainty",
+    "trigger_conditions": [
+      "AI",
+      "model",
+      "claims",
+      "truth",
+      "accuracy",
+      "forecast",
+      "error",
+      "uncertainty",
+      "predictions",
+      "confidence",
+      "software"
+    ],
+    "variables_required": [
+      "uncertainty",
+      "observations",
+      "confidence"
+    ],
+    "step_by_step_diagnostic": [
+      "Record uncertainty, observations, confidence. Mark missing evidence.",
+      "How wrong can the estimate be before the design fails?",
+      "Attach a plausible error range to your key estimate. Specify a measurement that would force a design change.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A theoretical design can neglect production and operating constraints."
+    ],
+    "source_id": "elon-musk/engineering-uncertainty"
+  },
+  {
+    "id": "elon-musk/matching-supply-to-peaks",
+    "name": "Matching supply to peaks",
+    "trigger_conditions": [
+      "electricity",
+      "energy",
+      "storage",
+      "power",
+      "demand",
+      "spikes",
+      "peaks",
+      "renewable",
+      "battery",
+      "grid"
+    ],
+    "variables_required": [
+      "hourly demand",
+      "generation",
+      "storage"
+    ],
+    "step_by_step_diagnostic": [
+      "Record hourly demand, generation, storage. Mark missing evidence.",
+      "Which hour breaks a design that looks adequate on a daily average?",
+      "Plot demand and supply hour by hour on the busiest day. Identify the largest shortfall and a possible buffer.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A theoretical design can neglect production and operating constraints."
+    ],
+    "source_id": "elon-musk/matching-supply-to-peaks"
+  },
+  {
+    "id": "elon-musk/budgeting-for-failed-attempts",
+    "name": "Budgeting for failed attempts",
+    "trigger_conditions": [
+      "runway",
+      "prototype",
+      "attempts",
+      "launches",
+      "funding",
+      "capital",
+      "failure",
+      "startup",
+      "trials"
+    ],
+    "variables_required": [
+      "budget",
+      "attempt cost",
+      "remaining attempts"
+    ],
+    "step_by_step_diagnostic": [
+      "Record budget, attempt cost, remaining attempts. Mark missing evidence.",
+      "After a failed attempt, is there enough money and time to use what you learned?",
+      "Separate the cost of one trial from the cost of staying in business between trials. Work out how many failed attempts your current budget can cover.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "A theoretical design can neglect production and operating constraints."
+    ],
+    "source_id": "elon-musk/budgeting-for-failed-attempts"
+  }
+]

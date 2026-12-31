@@ -1,4 +1,5 @@
 import { affinity, trainedWords } from "./models.ts";
+import { frameworkFit } from "./brains.ts";
 import { secondaryTerms } from "./catalog.ts";
 import profiles from "./canon.json" with { type: "json" };
 import type { Mentor, Question, Turn, Entry, Reading } from "../src/shared.ts";
@@ -41,7 +42,7 @@ function train(slug: string) {
       labels: new Set(terms(reading.tags + " " + reading.concept)),
     };
   });
-  return (question: string, history: Turn[]) => {
+  return (question: string, history: Turn[], useFramework = false) => {
     const previous = history.flatMap((t) =>
       t.replies.filter((r) => r.slug === slug),
     );
@@ -64,7 +65,7 @@ function train(slug: string) {
             (labels.has(w) ? 1 : 0)
           );
         }, 0);
-        return { reading, score, fit: affinity(slug, question, reading) };
+        return { reading, score, fit: affinity(slug, question, reading), framework: frameworkFit(question, reading) };
       })
       .sort((a, b) => b.score - a.score);
     if (different && last)
@@ -75,7 +76,8 @@ function train(slug: string) {
     if (choices.every((c) => c.score === 0) && last)
       return library.find((s) => s.id === last) ?? library[0];
     // Keep explicit topic matches dominant. A trained affinity may break close ties.
-    choices.sort((a, b) => b.score + 0.18 * b.fit - (a.score + 0.18 * a.fit));
+    const weighted = (c: typeof choices[number]) => c.score + 0.18 * c.fit + (useFramework ? 0.15 * c.framework : 0);
+    choices.sort((a, b) => weighted(b) - weighted(a));
     return choices[0].reading;
   };
 }
@@ -88,7 +90,7 @@ export function selectReading(m: Mentor, q: Question, history: Turn[]) {
     if (!pinned) throw Error("Wrong mentor for reading");
     return pinned;
   }
-  return classifiers.get(m.slug)!(q.question, history);
+  return classifiers.get(m.slug)!(q.question, history, !!q.brief);
 }
 export function contextFor(
   m: Mentor,

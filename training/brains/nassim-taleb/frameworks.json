@@ -1,0 +1,167 @@
+[
+  {
+    "id": "nassim-taleb/avoiding-ruin",
+    "name": "Avoiding ruin",
+    "trigger_conditions": [
+      "risk",
+      "risky",
+      "ruin",
+      "survival",
+      "loss",
+      "permanent",
+      "debt",
+      "gamble",
+      "quit",
+      "catastrophic",
+      "financial",
+      "bankruptcy",
+      "irreversible",
+      "bet",
+      "wagering",
+      "losing",
+      "everything"
+    ],
+    "variables_required": [
+      "loss size",
+      "repeat exposure",
+      "recovery capacity"
+    ],
+    "step_by_step_diagnostic": [
+      "Record loss size, repeat exposure, recovery capacity. Mark missing evidence.",
+      "What loss would leave you unable to try again?",
+      "Name the event that would end future attempts. Redesign the trial so that event is excluded before weighing upside.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Averages can hide rare losses and nonlinear effects."
+    ],
+    "source_id": "nassim-taleb/avoiding-ruin"
+  },
+  {
+    "id": "nassim-taleb/sensitivity-to-shocks",
+    "name": "Sensitivity to shocks",
+    "trigger_conditions": [
+      "fragile",
+      "antifragile",
+      "volatility",
+      "uncertainty",
+      "shock",
+      "resilient",
+      "variation",
+      "stress",
+      "asymmetric",
+      "double",
+      "doubling",
+      "stressors",
+      "magnitude"
+    ],
+    "variables_required": [
+      "shock size",
+      "downside",
+      "response shape"
+    ],
+    "step_by_step_diagnostic": [
+      "Record shock size, downside, response shape. Mark missing evidence.",
+      "Does doubling the shock more than double the harm?",
+      "Compare one ordinary disruption with a disruption twice as large. Check whether the damage more than doubles.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Averages can hide rare losses and nonlinear effects."
+    ],
+    "source_id": "nassim-taleb/sensitivity-to-shocks"
+  },
+  {
+    "id": "nassim-taleb/fat-tails",
+    "name": "Fat tails",
+    "trigger_conditions": [
+      "data",
+      "evidence",
+      "statistics",
+      "averages",
+      "forecasts",
+      "predict",
+      "sample",
+      "history",
+      "luck",
+      "rare",
+      "events"
+    ],
+    "variables_required": [
+      "tail exposure",
+      "sample size",
+      "uncertainty"
+    ],
+    "step_by_step_diagnostic": [
+      "Record tail exposure, sample size, uncertainty. Mark missing evidence.",
+      "How much of your conclusion depends on the single largest observation?",
+      "Remove the single largest observation, recompute the average and flag any conclusion that reverses.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Averages can hide rare losses and nonlinear effects."
+    ],
+    "source_id": "nassim-taleb/fat-tails"
+  },
+  {
+    "id": "nassim-taleb/skin-in-the-game",
+    "name": "Skin in the game",
+    "trigger_conditions": [
+      "accountability",
+      "harm",
+      "agent",
+      "incentives",
+      "downside",
+      "transfer",
+      "responsibility",
+      "consequences"
+    ],
+    "variables_required": [
+      "decision maker",
+      "affected people",
+      "shared exposure"
+    ],
+    "step_by_step_diagnostic": [
+      "Record decision maker, affected people, shared exposure. Mark missing evidence.",
+      "Who can walk away with the upside while others face the damage?",
+      "List who benefits from the decision and who bears a failure. Give the decision maker a concrete share of the repair work.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Averages can hide rare losses and nonlinear effects."
+    ],
+    "source_id": "nassim-taleb/skin-in-the-game"
+  },
+  {
+    "id": "nassim-taleb/convex-responses",
+    "name": "Convex responses",
+    "trigger_conditions": [
+      "convexity",
+      "uneven",
+      "variance",
+      "volatility",
+      "payoff",
+      "variation",
+      "nonlinear",
+      "input",
+      "curve",
+      "changing",
+      "curvature"
+    ],
+    "variables_required": [
+      "upside",
+      "limited loss",
+      "variation"
+    ],
+    "step_by_step_diagnostic": [
+      "Record upside, limited loss, variation. Mark missing evidence.",
+      "Does spreading the inputs out help or hurt at this point on the curve?",
+      "Use a hypothetical rewards table to compare two equal inputs with one smaller and one larger input of the same total. Compare the average outcomes.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Averages can hide rare losses and nonlinear effects."
+    ],
+    "source_id": "nassim-taleb/convex-responses"
+  }
+]

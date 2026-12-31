@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not spend the entire budget on one untested attempt."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

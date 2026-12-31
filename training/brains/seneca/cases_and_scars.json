@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "seneca/time-as-property",
+    "title": "On the Shortness of Life",
+    "locator": "I · Aubrey Stewart translation",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "kind": "source interpretation",
+    "account": "Seneca locates much of life’s apparent shortage in the way people distribute their time. A full calendar can conceal a poor allocation.",
+    "application": "Account for yesterday’s hours as carefully as expenses. Reclaim one unexamined commitment for a chosen use."
+  },
+  {
+    "source_id": "seneca/delay-before-judgment",
+    "title": "On Anger",
+    "locator": "II.29 · Aubrey Stewart translation",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "kind": "source interpretation",
+    "account": "Delay lets the first heat of anger pass before deciding whether an offense occurred and what it deserves.",
+    "application": "Draft the response without sending it. Reread it after a walk and remove the line written only to wound."
+  },
+  {
+    "source_id": "seneca/adversity-and-character",
+    "title": "On Providence",
+    "locator": "On testing character · Aubrey Stewart translation",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "kind": "source interpretation",
+    "account": "Seneca argues that some capacities become knowable only in a trial. There is no need to manufacture danger to discover them.",
+    "application": "Identify one capacity a difficulty has already made you practice. Use it deliberately in one safe situation today."
+  },
+  {
+    "source_id": "seneca/intention-behind-a-gift",
+    "title": "On Benefits",
+    "locator": "Book I · intention and gift",
+    "url": "https://www.gutenberg.org/cache/epub/3794/pg3794-images.html",
+    "kind": "source interpretation",
+    "account": "Seneca locates the benefit in the intention of the giver and distinguishes that intention from the object handed over.",
+    "application": "Recall a small favor. Thank the giver for the care or effort that made it possible."
+  },
+  {
+    "source_id": "seneca/help-before-the-request",
+    "title": "On Benefits",
+    "locator": "On anticipating a request · Aubrey Stewart",
+    "url": "https://www.gutenberg.org/cache/epub/3794/pg3794-images.html",
+    "kind": "source interpretation",
+    "account": "Seneca values noticing a need soon enough to spare someone the difficulty of asking for help.",
+    "application": "Offer one specific, low-pressure form of help. Leave the other person free to decline it."
+  }
+]

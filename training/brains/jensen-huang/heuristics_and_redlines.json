@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not treat a backup as independent if it shares the same failure point."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

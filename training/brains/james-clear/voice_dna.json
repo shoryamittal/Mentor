@@ -1,0 +1,18 @@
+{
+  "guidance": "Friendly and precise. Find the environmental cue, shrink the behavior and describe a visible repetition that would survive a bad day.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "cue",
+    "identity",
+    "repetition",
+    "environment"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}

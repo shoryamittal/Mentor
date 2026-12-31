@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "elon-musk/first-principles",
+    "title": "Lex Fridman Podcast #438",
+    "locator": "42:42 · robot hand design",
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "kind": "source interpretation",
+    "account": "In describing the robot arm, Musk starts with the motion required and explains why the actuators and sensors were redesigned from physical principles.",
+    "application": "Name the minimum capability the device must deliver. Estimate its physical inputs and sketch a prototype that tests the largest assumption."
+  },
+  {
+    "source_id": "elon-musk/capacity-from-replacement-rates",
+    "title": "Lex Fridman Podcast #438",
+    "locator": "38:40 · production and vehicle lifetime",
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "kind": "source interpretation",
+    "account": "Musk uses fleet size and vehicle lifetime to estimate annual replacement demand at steady state. Actual factory throughput needs a separate check.",
+    "application": "Divide the installed fleet by average service life to estimate annual replacements. Add expected net fleet growth, then compare demand with measured output per shift times available shifts."
+  },
+  {
+    "source_id": "elon-musk/engineering-uncertainty",
+    "title": "Lex Fridman Podcast #400",
+    "locator": "37:02 · acknowledged error",
+    "url": "https://lexfridman.com/elon-musk-4-transcript/",
+    "kind": "source interpretation",
+    "account": "When discussing model accuracy, Musk distinguishes the aspiration to give a correct answer from being confidently wrong about its uncertainty.",
+    "application": "Attach a plausible error range to your key estimate. Specify a measurement that would force a design change."
+  },
+  {
+    "source_id": "elon-musk/matching-supply-to-peaks",
+    "title": "Tesla Master Plan Part 3",
+    "locator": "Electricity supply · planning assumptions",
+    "url": "https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf",
+    "kind": "source interpretation",
+    "account": "Tesla’s plan models generation and storage against hourly demand. It provides an engineering example from the company, without assigning individual authorship.",
+    "application": "Plot demand and supply hour by hour on the busiest day. Identify the largest shortfall and a possible buffer."
+  },
+  {
+    "source_id": "elon-musk/budgeting-for-failed-attempts",
+    "title": "ENCORE Award interview",
+    "locator": "Early SpaceX launches",
+    "url": "https://singjupost.com/elon-musk-tesla-motors-ceo-36th-annual-encore-award-event-transcript/",
+    "kind": "source interpretation",
+    "account": "Musk describes budgeting for several early launch attempts at SpaceX. The story illustrates how capital limits the number of chances to learn.",
+    "application": "Separate the cost of one trial from the cost of staying in business between trials. Work out how many failed attempts your current budget can cover."
+  }
+]

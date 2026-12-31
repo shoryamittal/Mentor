@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "robert-greene/apprenticeship",
+    "title": "Mastery",
+    "locator": "Publisher’s description · apprenticeship",
+    "url": "https://www.penguinrandomhouse.com/books/302099/mastery-by-robert-greene/",
+    "kind": "source interpretation",
+    "account": "Greene’s account of mastery gives sustained contact with an experienced practitioner a special role in learning tacit knowledge.",
+    "application": "Watch a skilled person revise a piece of work. Ask what they saw that you overlooked and reproduce the correction."
+  },
+  {
+    "source_id": "robert-greene/strategic-empathy",
+    "title": "The Laws of Human Nature",
+    "locator": "Publisher’s description · motives",
+    "url": "https://www.penguinrandomhouse.com/books/317474/the-laws-of-human-nature-by-robert-greene/",
+    "kind": "source interpretation",
+    "account": "Greene pairs distance from your own emotional reaction with attention to the incentives and behavior behind another person’s public stance.",
+    "application": "Write the other party’s desired outcome in their terms. Find one observable behavior that would test your reading."
+  },
+  {
+    "source_id": "robert-greene/life-s-task",
+    "title": "Huberman Lab interview",
+    "locator": "Finding your purpose · early interests",
+    "url": "https://www.hubermanlab.com/episode/robert-greene-a-process-for-finding-achieving-your-unique-purpose",
+    "kind": "source interpretation",
+    "account": "Greene describes how the expectations of adults and peers can gradually drown out early interests.",
+    "application": "List three things you pursued before recognition mattered. Schedule a short experiment around the one that still pulls you."
+  },
+  {
+    "source_id": "robert-greene/developing-mastery",
+    "title": "Hidden Powers & My Book “Mastery”",
+    "locator": "Opening argument",
+    "url": "https://powerseductionandwar.com/hidden-powers-my-next-book-mastery-part-1/",
+    "kind": "source interpretation",
+    "account": "Greene disputes the idea that mastery is reserved for exceptional intellects. He looks for a process others can follow.",
+    "application": "Choose a skill that looks effortless in an expert. Identify one visible operation and reproduce it slowly."
+  },
+  {
+    "source_id": "robert-greene/mastering-impatience",
+    "title": "A Theory of Control",
+    "locator": "Impatience and gratification",
+    "url": "https://powerseductionandwar.com/a-theory-of-control/",
+    "kind": "source interpretation",
+    "account": "Greene identifies the demand for immediate gratification as an obstacle to self-command.",
+    "application": "Name what you expect to gain by forcing a decision today. Compare that with one useful fact you could learn by waiting."
+  }
+]

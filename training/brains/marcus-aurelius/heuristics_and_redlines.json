@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not treat another person’s reaction as controllable."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

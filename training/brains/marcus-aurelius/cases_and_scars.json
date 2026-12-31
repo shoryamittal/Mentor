@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "marcus-aurelius/judgment-under-pressure",
+    "title": "Meditations",
+    "locator": "IV.3 · George Long translation",
+    "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
+    "kind": "source interpretation",
+    "account": "A retreat is available in the examination of a judgment. Separate the disturbance added by interpretation from the external event.",
+    "application": "Describe the event without adjectives. Cross out one assumption about another person’s intention before you respond."
+  },
+  {
+    "source_id": "marcus-aurelius/duty-at-daybreak",
+    "title": "Meditations",
+    "locator": "V.1 · George Long translation",
+    "url": "https://classics.mit.edu/Antoninus/meditations.5.five.html",
+    "kind": "source interpretation",
+    "account": "The morning argument with oneself turns on the work a human being owes to others, even when comfort is appealing.",
+    "application": "Before opening your usual feeds, carry out one small duty that leaves someone else’s day easier."
+  },
+  {
+    "source_id": "marcus-aurelius/limits-of-control",
+    "title": "Meditations",
+    "locator": "Book VIII · blame and action",
+    "url": "https://classics.mit.edu/Antoninus/meditations.8.eight.html",
+    "kind": "source interpretation",
+    "account": "When another person controls the outcome, blame misses the remaining possibilities of persuasion and action.",
+    "application": "Write the request you can make once, then choose a useful act that needs no reply."
+  },
+  {
+    "source_id": "marcus-aurelius/working-with-difficult-people",
+    "title": "Meditations",
+    "locator": "II.1 · George Long translation",
+    "url": "https://classics.mit.edu/Antoninus/meditations.2.two.html",
+    "kind": "source interpretation",
+    "account": "Marcus begins his day expecting difficult encounters and reminds himself of the common work that still binds him to others.",
+    "application": "Before a tense meeting, name one thing you can only accomplish together. Open the meeting with it."
+  },
+  {
+    "source_id": "marcus-aurelius/revising-a-conviction",
+    "title": "Meditations",
+    "locator": "IV.12 · George Long translation",
+    "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
+    "kind": "source interpretation",
+    "account": "Marcus makes room for correction when the reason for changing one’s mind is grounded in what is right, even under social pressure.",
+    "application": "Write one piece of evidence that would change your view. Ask your critic whether they have it."
+  }
+]

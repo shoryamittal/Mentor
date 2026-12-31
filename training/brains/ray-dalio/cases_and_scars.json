@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "ray-dalio/facing-reality",
+    "title": "Principles for Success",
+    "locator": "Episode 2 · Embrace Reality and Deal with It",
+    "url": "https://www.principles.com/principles-for-success/",
+    "kind": "source interpretation",
+    "account": "Dalio presents confronting uncomfortable reality as a prerequisite to pursuing what you actually want.",
+    "application": "Compare a written prediction with what happened and identify the observation you were most tempted to discount."
+  },
+  {
+    "source_id": "ray-dalio/systems-design",
+    "title": "Principles for Success",
+    "locator": "Episode 5 · Everything Is a Machine",
+    "url": "https://www.principles.com/principles-for-success/",
+    "kind": "source interpretation",
+    "account": "Looking down on a system from above makes it possible to redesign the process producing the result.",
+    "application": "Sketch one input, the decision rule and its output. Change one rule and state which result should move."
+  },
+  {
+    "source_id": "ray-dalio/radical-open-mindedness",
+    "title": "Principles for Success",
+    "locator": "Episode 7 · Be Radically Open-Minded",
+    "url": "https://www.principles.com/principles-for-success/",
+    "kind": "source interpretation",
+    "account": "Dalio connects openness with detecting opportunities and dangers that a single perspective misses.",
+    "application": "Ask someone with a strong record in this area to identify the weakest assumption in your plan. Write their objection in terms they accept."
+  },
+  {
+    "source_id": "ray-dalio/debt-service-pressure",
+    "title": "Modern Wisdom 976",
+    "locator": "08:51 · debt service",
+    "url": "https://podscripts.co/podcasts/modern-wisdom/976-ray-dalio-the-changing-world-order-how-countries-go-broke",
+    "kind": "source interpretation",
+    "account": "Dalio explains how servicing a growing debt burden relative to income can squeeze other spending.",
+    "application": "Draw the monthly inflows and required payments of a hypothetical business. Recalculate its remaining room after a revenue drop."
+  },
+  {
+    "source_id": "ray-dalio/weighing-expertise",
+    "title": "How to Build a Company Where the Best Ideas Win",
+    "locator": "Believability-weighted votes",
+    "url": "https://singjupost.com/ray-dalio-how-to-build-a-company-where-the-best-ideas-win-transcript/",
+    "kind": "source interpretation",
+    "account": "Dalio describes weighing a view by demonstrated expertise in the particular question. An expert-weighted vote can disagree with a head count.",
+    "application": "Record a team’s prediction before the meeting. Compare the majority view with the view of people who have been accurate on similar calls."
+  }
+]

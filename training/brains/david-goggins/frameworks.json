@@ -1,0 +1,155 @@
+[
+  {
+    "id": "david-goggins/the-cookie-jar",
+    "name": "The cookie jar",
+    "trigger_conditions": [
+      "endurance",
+      "resilience",
+      "exhausted",
+      "doubt",
+      "quit",
+      "quitting",
+      "courage",
+      "setbacks",
+      "confidence",
+      "motivation"
+    ],
+    "variables_required": [
+      "past effort",
+      "current obstacle",
+      "safe next step"
+    ],
+    "step_by_step_diagnostic": [
+      "Record past effort, current obstacle, safe next step. Mark missing evidence.",
+      "What have you already survived that answers today’s doubt?",
+      "Name one hard thing you finished and the exact action that got you through it. Repeat that action on a safe task today.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Repetition can reinforce mistakes or cause harm without recovery."
+    ],
+    "source_id": "david-goggins/the-cookie-jar"
+  },
+  {
+    "id": "david-goggins/repetition-under-friction",
+    "name": "Repetition under friction",
+    "trigger_conditions": [
+      "study",
+      "learning",
+      "hard",
+      "exams",
+      "focus",
+      "repeat",
+      "memory",
+      "skill",
+      "school",
+      "writing"
+    ],
+    "variables_required": [
+      "material",
+      "errors",
+      "repetitions"
+    ],
+    "step_by_step_diagnostic": [
+      "Record material, errors, repetitions. Mark missing evidence.",
+      "Which detail still disappears when you shut the book?",
+      "Close your notes and reconstruct one difficult idea from memory. Check the missing part and write it again.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Repetition can reinforce mistakes or cause harm without recovery."
+    ],
+    "source_id": "david-goggins/repetition-under-friction"
+  },
+  {
+    "id": "david-goggins/testing-a-perceived-limit",
+    "name": "Testing a perceived limit",
+    "trigger_conditions": [
+      "limits",
+      "fear",
+      "discipline",
+      "uncomfortable",
+      "excuses",
+      "mental",
+      "toughness",
+      "avoid",
+      "procrastinating",
+      "challenge",
+      "comfort",
+      "zone",
+      "discomfort"
+    ],
+    "variables_required": [
+      "perceived limit",
+      "physical condition",
+      "safe boundary"
+    ],
+    "step_by_step_diagnostic": [
+      "Record perceived limit, physical condition, safe boundary. Mark missing evidence.",
+      "Where are you treating discomfort as a verdict on your ability?",
+      "Pick one uncomfortable, safe conversation you keep avoiding. Write the first sentence and make the call.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Repetition can reinforce mistakes or cause harm without recovery."
+    ],
+    "source_id": "david-goggins/testing-a-perceived-limit"
+  },
+  {
+    "id": "david-goggins/reconstructing-a-page",
+    "name": "Reconstructing a page",
+    "trigger_conditions": [
+      "notes",
+      "textbooks",
+      "textbook",
+      "writing",
+      "recall",
+      "page",
+      "memorizing",
+      "revision"
+    ],
+    "variables_required": [
+      "page",
+      "recall",
+      "errors"
+    ],
+    "step_by_step_diagnostic": [
+      "Record page, recall, errors. Mark missing evidence.",
+      "Which part of the page disappears when you shut the book?",
+      "Choose a tough page. Close the book, rebuild its layout from memory and check which details you left out.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Repetition can reinforce mistakes or cause harm without recovery."
+    ],
+    "source_id": "david-goggins/reconstructing-a-page"
+  },
+  {
+    "id": "david-goggins/accountability-mirror",
+    "name": "Accountability mirror",
+    "trigger_conditions": [
+      "accountability",
+      "mirror",
+      "excuses",
+      "promises",
+      "self",
+      "honesty",
+      "discipline"
+    ],
+    "variables_required": [
+      "stated commitment",
+      "actual behavior",
+      "next action"
+    ],
+    "step_by_step_diagnostic": [
+      "Record stated commitment, actual behavior, next action. Mark missing evidence.",
+      "Which promise is missing from yesterday’s actions?",
+      "Write a promise you made to yourself and a factual record of yesterday’s behavior. Choose one small action to close the gap without insulting yourself.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Repetition can reinforce mistakes or cause harm without recovery."
+    ],
+    "source_id": "david-goggins/accountability-mirror"
+  }
+]

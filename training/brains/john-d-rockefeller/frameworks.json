@@ -1,0 +1,176 @@
+[
+  {
+    "id": "john-d-rockefeller/ledger-a",
+    "name": "Ledger A",
+    "trigger_conditions": [
+      "budget",
+      "cash",
+      "ledger",
+      "tracking",
+      "expenses",
+      "spending",
+      "saving",
+      "receipts",
+      "accounting",
+      "income",
+      "money",
+      "personal",
+      "finance",
+      "bookkeeping"
+    ],
+    "variables_required": [
+      "receipts",
+      "spending",
+      "giving"
+    ],
+    "step_by_step_diagnostic": [
+      "Record receipts, spending, giving. Mark missing evidence.",
+      "Which expense or gift would disappear from an account kept from memory?",
+      "Make three columns for money received, spent and given. Enter yesterday’s transactions from the receipts, then compare them with what you remember.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Cost reduction can obscure harm to workers or customers."
+    ],
+    "source_id": "john-d-rockefeller/ledger-a"
+  },
+  {
+    "id": "john-d-rockefeller/markets-for-byproducts",
+    "name": "Markets for by-products",
+    "trigger_conditions": [
+      "waste",
+      "factory",
+      "refinery",
+      "refining",
+      "leftover",
+      "scraps",
+      "reuse",
+      "byproduct",
+      "byproducts",
+      "production",
+      "manufacturing",
+      "distribution",
+      "margin",
+      "efficiency"
+    ],
+    "variables_required": [
+      "secondary outputs",
+      "buyer demand",
+      "distribution cost"
+    ],
+    "step_by_step_diagnostic": [
+      "Record secondary outputs, buyer demand, distribution cost. Mark missing evidence.",
+      "What leaves your operation as waste but could solve a problem for another buyer?",
+      "Name one discarded output. Ask a potential buyer what it would need to be useful, then include collection and delivery in your cost estimate.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Cost reduction can obscure harm to workers or customers."
+    ],
+    "source_id": "john-d-rockefeller/markets-for-byproducts"
+  },
+  {
+    "id": "john-d-rockefeller/distributed-risk",
+    "name": "Distributed risk",
+    "trigger_conditions": [
+      "fire",
+      "disaster",
+      "resilience",
+      "insurance",
+      "risk",
+      "dependency",
+      "backup",
+      "reserve",
+      "site",
+      "warehouse",
+      "concentrate",
+      "redundancy",
+      "single",
+      "point",
+      "outage"
+    ],
+    "variables_required": [
+      "locations",
+      "shared exposure",
+      "reserves"
+    ],
+    "step_by_step_diagnostic": [
+      "Record locations, shared exposure, reserves. Mark missing evidence.",
+      "What could one incident take down at the same time?",
+      "Map two operations that appear independent. Find the address, supplier or service they share and test one way to keep operating without it.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Cost reduction can obscure harm to workers or customers."
+    ],
+    "source_id": "john-d-rockefeller/distributed-risk"
+  },
+  {
+    "id": "john-d-rockefeller/firsthand-reports",
+    "name": "Firsthand reports",
+    "trigger_conditions": [
+      "inspection",
+      "audit",
+      "optimistic",
+      "forecast",
+      "operations",
+      "report",
+      "investigate",
+      "verify",
+      "firsthand",
+      "visit",
+      "assumption",
+      "independent",
+      "evidence"
+    ],
+    "variables_required": [
+      "reported result",
+      "firsthand evidence",
+      "discrepancy"
+    ],
+    "step_by_step_diagnostic": [
+      "Record reported result, firsthand evidence, discrepancy. Mark missing evidence.",
+      "Which reassuring claim have you never checked in person?",
+      "Ask someone outside the project to observe one normal shift. Have them separate observations from conclusions and report one fact that challenges your forecast.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Cost reduction can obscure harm to workers or customers."
+    ],
+    "source_id": "john-d-rockefeller/firsthand-reports"
+  },
+  {
+    "id": "john-d-rockefeller/conditional-gifts",
+    "name": "Conditional gifts",
+    "trigger_conditions": [
+      "philanthropy",
+      "charity",
+      "donation",
+      "giving",
+      "donors",
+      "fund",
+      "grant",
+      "matching",
+      "nonprofit",
+      "fundraising",
+      "support",
+      "foundation",
+      "gifts"
+    ],
+    "variables_required": [
+      "gift terms",
+      "other donors",
+      "oversight"
+    ],
+    "step_by_step_diagnostic": [
+      "Record gift terms, other donors, oversight. Mark missing evidence.",
+      "Who will keep supporting this effort when the first grant runs out?",
+      "Ask the organization how it retains first-time donors. Compare an unrestricted gift with a match and check whether the match would exclude a group with fewer resources.",
+      "Compare the proposed action with the observed outcome before repeating it."
+    ],
+    "failure_modes": [
+      "Cost reduction can obscure harm to workers or customers."
+    ],
+    "source_id": "john-d-rockefeller/conditional-gifts"
+  }
+]

@@ -1309,3 +1309,25 @@ dialog.share {
 .consent button:hover {
   background: var(--soft);
 }
+.decision-brief, .decision-dossier {
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: .75rem 0;
+}
+.decision-brief label { display: grid; gap: .3rem; margin: .6rem 0; }
+.decision-brief fieldset label, .brief-toggle { display: flex; align-items: center; gap: .5rem; }
+.decision-brief input:not([type=checkbox]), .decision-brief select, .decision-brief textarea {
+  width: 100%; padding: .5rem; color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 6px;
+}
+.decision-brief fieldset { max-height: 14rem; overflow: auto; }
+.decision-dossier summary { cursor: pointer; padding: .5rem 0; }
+@media print {
+  body:has(.decision-dossier) * { visibility: hidden; }
+  body:has(.decision-dossier) .decision-dossier,
+  body:has(.decision-dossier) .decision-dossier * { visibility: visible; }
+  .decision-dossier { position: absolute; inset: 0 auto auto 0; width: 95%; color: black; background: white; }
+  .dossier-actions { display: none !important; }
+  .decision-dossier details > * { display: block; }
+}

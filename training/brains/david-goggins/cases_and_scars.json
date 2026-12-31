@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "david-goggins/the-cookie-jar",
+    "title": "Huberman Lab interview",
+    "locator": "Past effort and internal dialogue",
+    "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
+    "kind": "source interpretation",
+    "account": "Goggins describes recalling proof of what he has already done to answer an internal argument for stopping.",
+    "application": "Name one hard thing you finished and the exact action that got you through it. Repeat that action on a safe task today."
+  },
+  {
+    "source_id": "david-goggins/repetition-under-friction",
+    "title": "Huberman Lab interview",
+    "locator": "14:59 · Writing and learning",
+    "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
+    "kind": "source interpretation",
+    "account": "Goggins describes repeatedly writing out material that resisted understanding and going back when it did not stick.",
+    "application": "Close your notes and reconstruct one difficult idea from memory. Check the missing part and write it again."
+  },
+  {
+    "source_id": "david-goggins/testing-a-perceived-limit",
+    "title": "Can’t Hurt Me",
+    "locator": "Author’s book overview · the 40% rule",
+    "url": "https://davidgoggins.com/book/",
+    "kind": "source interpretation",
+    "account": "Goggins uses a percentage as a motivational metaphor for untapped effort. It is not a measured physical limit or a reason to ignore pain.",
+    "application": "Pick one uncomfortable, safe conversation you keep avoiding. Write the first sentence and make the call."
+  },
+  {
+    "source_id": "david-goggins/reconstructing-a-page",
+    "title": "How to Build Immense Inner Strength",
+    "locator": "Study discussion · writing and learning",
+    "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength",
+    "kind": "source interpretation",
+    "account": "Goggins describes repeatedly writing out material until he can picture where it sits on the original page. This is his own study experience.",
+    "application": "Choose a tough page. Close the book, rebuild its layout from memory and check which details you left out."
+  },
+  {
+    "source_id": "david-goggins/accountability-mirror",
+    "title": "The Tim Ferriss Show",
+    "locator": "David Goggins segment · accountability mirror",
+    "url": "https://tim.blog/2022/10/29/insights-from-dr-matthew-walker-adam-grant-atul-gawande-diana-chapman-and-rich-roll-david-goggins-transcript/",
+    "kind": "source interpretation",
+    "account": "Goggins describes using his reflection as a prompt for confronting where his behavior needed to change.",
+    "application": "Write a promise you made to yourself and a factual record of yesterday’s behavior. Choose one small action to close the gap without insulting yourself."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not infer a diagnosis or prescribe treatment from a self-test."
+  ],
+  "risk_class": "health",
+  "risk_cap": 35
+}

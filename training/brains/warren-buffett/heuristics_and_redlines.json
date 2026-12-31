@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not commit capital to an outcome you cannot reasonably evaluate."
+  ],
+  "risk_class": "capital",
+  "risk_cap": 35
+}

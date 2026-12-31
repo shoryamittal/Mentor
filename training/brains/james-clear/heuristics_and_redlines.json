@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "Do not build a routine that requires ideal conditions every day."
+  ],
+  "risk_class": "control",
+  "risk_cap": 35
+}

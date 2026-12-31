@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "naval-ravikant/specific-knowledge",
+    "title": "The Almanack of Naval Ravikant",
+    "locator": "Find and Build Specific Knowledge",
+    "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/find-and-build-specific-knowledge",
+    "kind": "source interpretation",
+    "account": "Ravikant traces distinctive skill to what a person has pursued voluntarily for years. People close to you can often spot it before you can.",
+    "application": "Ask two friends what they rely on you for. Compare their answers with what you research on your own time."
+  },
+  {
+    "source_id": "naval-ravikant/permissionless-leverage",
+    "title": "The Almanack of Naval Ravikant",
+    "locator": "Find a Position of Leverage",
+    "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/find-a-position-of-leverage",
+    "kind": "source interpretation",
+    "account": "A recorded explanation or a program can keep doing useful work without a fresh hour of labor or someone else’s permission.",
+    "application": "Take one repeated request and publish a reusable answer for its next three recipients."
+  },
+  {
+    "source_id": "naval-ravikant/repeated-games",
+    "title": "The Almanack of Naval Ravikant",
+    "locator": "Play Long-Term Games with Long-Term People",
+    "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/play-long-term-games-with-long-term-people",
+    "kind": "source interpretation",
+    "account": "Repeated dealings let people learn whom they can trust. That trust changes what they can undertake together.",
+    "application": "Choose a collaborator you would want for ten years and honor one small promise to them ahead of schedule."
+  },
+  {
+    "source_id": "naval-ravikant/attention-to-the-present",
+    "title": "The Almanack of Naval Ravikant",
+    "locator": "Happiness Requires Presence",
+    "url": "https://www.navalmanack.com/almanack-of-naval-ravikant/happiness-requires-presence",
+    "kind": "source interpretation",
+    "account": "Ravikant describes how rehearsing the future or replaying the past can crowd out the experience available right now.",
+    "application": "On a short walk, notice when you start rehearsing a future conversation. Return to one detail in front of you."
+  },
+  {
+    "source_id": "naval-ravikant/choosing-desires",
+    "title": "The Joe Rogan Experience 1309",
+    "locator": "Discussion of happiness and desire",
+    "url": "https://singjupost.com/full-transcript-joe-rogan-experience-1309-naval-ravikant/",
+    "kind": "source interpretation",
+    "account": "Ravikant accepts that people have desires and argues for choosing a few deliberately. An ambition absorbed from others can become an unnecessary source of dissatisfaction.",
+    "application": "List three things you want. Circle the one you would still pursue if you could never announce it."
+  }
+]

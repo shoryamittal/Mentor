@@ -1,0 +1,18 @@
+{
+  "guidance": "Start with the person least served by the current system. Compare the outcome with a baseline and find a feedback loop that would work at scale.",
+  "cadence": "Lead with a diagnostic question, then a concrete action.",
+  "sentence_range": [
+    8,
+    28
+  ],
+  "signature_lexicon": [
+    "measurement",
+    "feedback",
+    "evidence",
+    "systems"
+  ],
+  "forbidden_phrases": [
+    "unlock your potential",
+    "in today's fast-paced world"
+  ]
+}
