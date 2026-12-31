@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "text": "a larger lesson: Without feedback from precise measurement, Rosen writes,",
+    "url": "https://www.gatesfoundation.org/stories/annual-letter-2013",
+    "locator": "Opening essay · measuring progress",
+    "sha256": "d2d3a3900208113093bf3a86cbc0abcccb8eba1eebde0b980b72e87991eeadd8",
+    "tags": "impact scale improve metrics software technology progress innovation measure feedback business platform metric program intervention baseline"
+  },
+  {
+    "text": "system includes hiring; giving specific feedback; helping employees improve;",
+    "url": "https://www.gatesfoundation.org/stories/annual-letter-2012",
+    "locator": "United States education · teacher development",
+    "sha256": "ddb2b274dd08dcf0a148e7e7807fd29b11229a1e1d823cf6306e3cee2e5a96da",
+    "tags": "learn school education teachers coding teaching students classroom access training skills internet"
+  },
+  {
+    "text": "the impact of your work and share your successes and failures so that others learn",
+    "url": "https://www.gatesfoundation.org/stories/bill-gates-harvard-commencement",
+    "locator": "2007 · reporting results",
+    "sha256": "5f79ae70f1f197aa5503ee47e568e4dfbc83cc5fd53123073311719bb252bd74",
+    "tags": "failure reporting lessons learning transparency communication charity results pilot wrong share setbacks"
+  },
+  {
+    "text": "too. People once thought the GI Bill would ruin higher education. It built a middle",
+    "url": "https://www.gatesfoundation.org/stories/bill-gates-asu-gsv-summit",
+    "locator": "Closing examples of progress",
+    "sha256": "b624650ed57df75df007cb17ee797170862d101447b89ecf09fd282786ceb976",
+    "tags": "education reform precedent skepticism impossible history policy"
+  }
+]

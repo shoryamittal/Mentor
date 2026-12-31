@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "text": "in the forearm. And all the actuators are designed from scratch, from physics first",
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "locator": "42:42 · robot hand design",
+    "sha256": "d587a076c771d82779d3c217900ab265b11c2d386ef191180440c5bf35526e75",
+    "tags": "first principles build design manufacturing product cost engineering innovation robot physics simplify battery"
+  },
+  {
+    "text": "which makes sense because the life of a vehicle is about 20 years. So, at steady",
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "locator": "38:40 · production and vehicle lifetime",
+    "sha256": "d587a076c771d82779d3c217900ab265b11c2d386ef191180440c5bf35526e75",
+    "tags": "scale capacity demand factory volume production growth cars supply fleet manufacturing"
+  },
+  {
+    "text": "about the answers with acknowledged error. So that there was always, you don’t",
+    "url": "https://lexfridman.com/elon-musk-4-transcript/",
+    "locator": "37:02 · acknowledged error",
+    "sha256": "fb10cd9276dcf02a2d28c0bff3df5dbc768b539677fe9921f64329904701ae9a",
+    "tags": "AI model claims truth accuracy forecast error uncertainty predictions confidence software"
+  },
+  {
+    "text": "three launch failures, or to withstand two launch failures, and have the third one",
+    "url": "https://singjupost.com/elon-musk-tesla-motors-ceo-36th-annual-encore-award-event-transcript/",
+    "locator": "Early SpaceX launches",
+    "sha256": "c43ee684d337c2192b40592d4df2a31c774eccb471f1e2d21b736f7c20e2950b",
+    "tags": "runway prototype attempts launches funding capital failure startup trials"
+  }
+]

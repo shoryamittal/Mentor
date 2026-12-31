@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "text": "are paramount. The programmability and richness of NVIDIA’s CUDA platform",
+    "url": "https://blogs.nvidia.com/blog/accelerating-ai-artificial-intelligence-gpus/",
+    "locator": "NVIDIA, 2016 · programmability",
+    "sha256": "5d10e4e7dbf500cec77984d95575c6afc65d0e445c35ccfca6b1de0b5f1780fb",
+    "tags": "GPU AI code productivity developer computing training model software performance accelerated"
+  },
+  {
+    "text": "by step by step we… Well, the putting CUDA on GeForce, that was a strategic decision",
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "locator": "09:55 · putting CUDA on GeForce",
+    "sha256": "0f84ea84c85b23dc8eac3eac066babf2a14bd405b772280c9912c354ab5b1570",
+    "tags": "CUDA distribution ecosystem long term adoption strategy investment startup developers market bet platform reach access"
+  },
+  {
+    "text": "with the end customer. The end customer puts requirements on the data centers that",
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "locator": "49:43 · data center availability",
+    "sha256": "0f84ea84c85b23dc8eac3eac066babf2a14bd405b772280c9912c354ab5b1570",
+    "tags": "infrastructure data center reliability cloud cluster cost system downtime workload inference capacity latency"
+  },
+  {
+    "text": "and the internet. AI runs on real hardware, real energy and real economics. It takes",
+    "url": "https://blogs.nvidia.com/blog/ai-5-layer-cake/",
+    "locator": "Opening · infrastructure",
+    "sha256": "31edc078b8fd8ad7daf96f80172ecdf782b76893f5465f62f31b44b6bef2e608",
+    "tags": "power energy infrastructure electricity hardware layers economics constrain shortage grid megawatts data center"
+  },
+  {
+    "text": "a resilient supply chain has diversity and redundancy. And so to the best of your",
+    "url": "https://singjupost.com/jensen-huang-the-man-behind-nvidia-april-2026-transcript/",
+    "locator": "1:21:00 · supply chains",
+    "sha256": "6d2d54e456ce0166c8f1e48997b9a807a4aa42d55f7a2ae6b1fbd64b8df82661",
+    "tags": "supply supplier sourcing vendor bottleneck redundancy resilience procurement"
+  }
+]

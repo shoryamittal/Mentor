@@ -29,3 +29,9 @@ matching training snapshot. Resolve those provenance gaps before treating
 the quote bank as fully verified. After reviewing the audit, use
 `python scripts/check_quotes.py --write` and recompile the brains.
 Snapshots belong in the ignored `training/cache/` directory.
+
+To fetch just the snapshots referenced by the reading audit, run
+`python scripts/cache_quote_sources.py`. It accepts only matching pinned
+digests and reports unavailable pages. The checked-in audit currently contains
+69 matching excerpts out of 120. The remaining 51 must not be treated as
+verified quotes. A matching snapshot establishes text provenance, not authorship.

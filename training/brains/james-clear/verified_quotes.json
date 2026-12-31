@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "text": "a new habit is to identify a current habit you already do each day and then stack",
+    "url": "https://jamesclear.com/habit-stacking",
+    "locator": "The habit stacking formula",
+    "sha256": "5b1b2d1f7500973f8f20559688f91f5a12f73dfef244d3268d2805d2f6f97c55",
+    "tags": "routine habit schedule cue daily consistency consistent writing breakfast coffee morning"
+  },
+  {
+    "text": "2. Prove it to yourself with small wins. First, decide who you want to be. This",
+    "url": "https://jamesclear.com/identity-based-habits",
+    "locator": "Two steps to change your identity",
+    "sha256": "ac7c9d91e298a2a9ccd0107ad7c410e95029596a1fd3d8f9f4231a8a3799835f",
+    "tags": "identity person self confidence belief become prove motivation goal"
+  },
+  {
+    "text": "Fatigue and Boost Willpower 1. Plan daily decisions the night before. There will",
+    "url": "https://jamesclear.com/willpower-decision-fatigue",
+    "locator": "Plan daily decisions the night before",
+    "sha256": "5fcf7129563f79ce3966c0b7ba16685427e8ce2c49f3d0c5a598612e96ebcdc8",
+    "tags": "decision fatigue choices tired planning routine automate preparation"
+  },
+  {
+    "text": "past. The simple truth is our environment often shapes our behavior. Many readers are",
+    "url": "https://jamesclear.com/one-sentence-habits",
+    "locator": "Environment Design, Part I",
+    "sha256": "ae2c88e8c973653570cb22f0ab5102f9101714ea11aabf12fbd5052c5f19bdbe",
+    "tags": "cues environment layout visibility room visible desk kitchen friction"
+  }
+]

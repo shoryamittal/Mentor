@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "text": "we lose a great deal of it: life is long enough to carry out the most important",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "locator": "I · Aubrey Stewart translation",
+    "sha256": "1f58006b6006fc4ef65d9dbdb0c62d5454107c897be184e8b9420fe47e0492fb",
+    "tags": "time waste age mortality busy life regrets schedule urgency delay distractions"
+  },
+  {
+    "text": "this conduct? XXIX. The greatest remedy for anger is delay: beg anger to grant",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "locator": "II.29 · Aubrey Stewart translation",
+    "sha256": "1f58006b6006fc4ef65d9dbdb0c62d5454107c897be184e8b9420fe47e0492fb",
+    "tags": "anger angry emotion temper insult email stress frustration argument hurt react"
+  },
+  {
+    "text": "without meeting an antagonist: no one will know your powers, not even you yourself.",
+    "url": "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+    "locator": "On testing character · Aubrey Stewart translation",
+    "sha256": "1f58006b6006fc4ef65d9dbdb0c62d5454107c897be184e8b9420fe47e0492fb",
+    "tags": "adversity failure loss character challenge courage difficulty setbacks trial resilience hardship strength strengths"
+  },
+  {
+    "text": "is done or given, but in the mind of the doer or giver. How great the distinction",
+    "url": "https://www.gutenberg.org/cache/epub/3794/pg3794-images.html",
+    "locator": "Book I · intention and gift",
+    "sha256": "f797dc9b294717946f16123e399b506fe7b478aaf011c26bc56699a6d57917be",
+    "tags": "gifts gratitude kindness benefits giving help motives favors"
+  },
+  {
+    "text": "asking; you may be sure that a benefit which comes unasked will be delightful and will",
+    "url": "https://www.gutenberg.org/cache/epub/3794/pg3794-images.html",
+    "locator": "On anticipating a request · Aubrey Stewart",
+    "sha256": "f797dc9b294717946f16123e399b506fe7b478aaf011c26bc56699a6d57917be",
+    "tags": "support asking request generosity burden kindness helping"
+  }
+]

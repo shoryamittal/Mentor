@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "text": "and examine the link to nonlinear effects. We integrate model error (and",
+    "url": "https://arxiv.org/abs/1208.1189",
+    "locator": "Taleb and Douady · abstract, 2012",
+    "sha256": "989968eca06011947eea4f9e6191cf09c6c1a6f89597aefd1f5771363fa92b68",
+    "tags": "fragile antifragile volatility uncertainty shock resilient variation stress asymmetric double doubling stressors magnitude"
+  },
+  {
+    "text": "others,1) it helps assess the sample size needed to establish a comparative $n$",
+    "url": "https://arxiv.org/abs/1802.05495",
+    "locator": "Taleb · abstract, 2018",
+    "sha256": "88168f7c3f8abd956a7920acd7ca00028f63f4469c92f8094e836e8c32a0e007",
+    "tags": "data evidence statistics averages forecasts predict sample history luck rare events"
+  },
+  {
+    "text": "should be required to be exposed to some damage, regardless of context. While",
+    "url": "https://arxiv.org/abs/1308.0958",
+    "locator": "Abstract · arXiv 1308.0958",
+    "sha256": "966d5610be77d6f866c60ae6b3b3d2f38479f1359e702aac12370234a7b161d7",
+    "tags": "accountability harm agent incentives downside transfer responsibility consequences"
+  },
+  {
+    "text": "property for local beneficial convex responses and the generalization of",
+    "url": "https://arxiv.org/abs/2209.14631",
+    "locator": "Abstract · arXiv 2209.14631",
+    "sha256": "bad3ff6a0ff6cad8b3691ebf1d7f98e2c0f243978b7c5086b63f242b50f7a696",
+    "tags": "convexity uneven variance volatility payoff variation nonlinear input curve changing curvature"
+  }
+]

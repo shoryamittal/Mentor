@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "text": "come only from the opinion which is within. The other is that all these",
+    "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
+    "locator": "IV.3 · George Long translation",
+    "sha256": "aa8bdb254dcf080db2d0f48ea53d261afdee8e65a681a67af07f630f4d7bf99b",
+    "tags": "criticism worry stress upset opinion anxious rejection insult calm fear reviews"
+  },
+  {
+    "text": "be present- I am rising to the work of a human being. Why then am I dissatisfied if I",
+    "url": "https://classics.mit.edu/Antoninus/meditations.5.five.html",
+    "locator": "V.1 · George Long translation",
+    "sha256": "827c2282742f96da18daf913bea8f35386c625e1837cdd4dd88e36d2dcec89fc",
+    "tags": "routine morning lazy comfort bed discipline purpose work motivation responsibilities depend obligation waking"
+  },
+  {
+    "text": "or the gods? Both are foolish. Thou must blame nobody. For if thou canst, correct that",
+    "url": "https://classics.mit.edu/Antoninus/meditations.8.eight.html",
+    "locator": "Book VIII · blame and action",
+    "sha256": "5e3df841d25d39ab1183a70e2dca59670fa1fc2480103b0bc790572962fce629",
+    "tags": "control blame fault frustration problem delay stuck blocked delegate"
+  },
+  {
+    "text": "nor hate him, For we are made for co-operation, like feet, like hands, like",
+    "url": "https://classics.mit.edu/Antoninus/meditations.2.two.html",
+    "locator": "II.1 · George Long translation",
+    "sha256": "1276f040f1f4d855de3928d8c140f012506eaab1cdc3497ab3ca0f9c4f33db0a",
+    "tags": "team conflict difficult coworker disagreements cooperation colleagues rivalry"
+  },
+  {
+    "text": "the use of men; the other, to change thy opinion, if there is any one at hand who",
+    "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
+    "locator": "IV.12 · George Long translation",
+    "sha256": "aa8bdb254dcf080db2d0f48ea53d261afdee8e65a681a67af07f630f4d7bf99b",
+    "tags": "opinion revise evidence convinced correction persuasion stubborn"
+  }
+]

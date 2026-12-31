@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "text": "that you think might make it invalid—not only what you think is right about",
+    "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+    "locator": "Caltech, 1974 · scientific integrity",
+    "sha256": "fc5fd4dfc8910c2cc023c7b8828f4270324b007078c81a106aaa0b8c9536ba63",
+    "tags": "bias truth honesty research data assumption science fool evidence wrong prove doubt"
+  },
+  {
+    "text": "that it was necessary first to repeat in her laboratory the experiment of the other",
+    "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+    "locator": "Caltech, 1974 · the rat experiment",
+    "sha256": "fc5fd4dfc8910c2cc023c7b8828f4270324b007078c81a106aaa0b8c9536ba63",
+    "tags": "replicate test experiment control comparison change variables method results baseline"
+  }
+]

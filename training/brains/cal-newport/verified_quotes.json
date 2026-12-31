@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "text": "day. First, I make sure my master task lists are up to date. During the day I tend",
+    "url": "https://calnewport.com/drastically-reduce-stress-with-a-work-shutdown-ritual/",
+    "locator": "Schedule Shut Down, Complete",
+    "sha256": "8db28d6d40186b17c6b7807c1b7906a978211dbc790ecffe923bf4f12e5aa246",
+    "tags": "evening sleep anxiety weekend switch off stress unfinished email stop shutdown"
+  },
+  {
+    "text": "She has no training in keeping her concentration locked even after resistance",
+    "url": "https://calnewport.com/on-the-value-of-hard-focus/",
+    "locator": "Concentration and endurance",
+    "sha256": "a0f1bac8d431f4dc1ca39be9bca293da48d03ef4d33c7960662cf7dec12c582e",
+    "tags": "concentration distractions distracted reading stamina deep focus resistance"
+  },
+  {
+    "text": "worker should know about: attention residue . The Most Important Theory You’re",
+    "url": "https://calnewport.com/a-productivity-lesson-from-a-classic-arcade-game/",
+    "locator": "Discussion of Sophie Leroy’s research",
+    "sha256": "1546a7977313e326158630073d7b99ce5c1486e5051790cd72e3b04affe08042",
+    "tags": "multitasking interruption switching context unfinished checking notifications tasks switch transitions"
+  }
+]
